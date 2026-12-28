@@ -47,6 +47,10 @@ Isso basta para uma guitarra. Para as outras peças e para os filtros:
 - **Cor no filtro:** uma entrada em `dados/cores.json`, com a família da cor.
 - **Pedal no montador:** a largura em milímetros em `dados/pedais.json`.
 
+### Prévia para demonstrar
+
+`Abrir previa.bat` abre o site numa janela e faz um passeio sozinho, de pouco mais de um minuto; no fim a janela fica aberta para usar. O roteiro está em `previa/passeio.mjs` (cada cena é um bloco em `cenas`) e usa o Playwright com o Chrome já instalado. Para gravar o mesmo passeio em `previa/previa.mp4`: `node previa/passeio.mjs --gravar`. O passeio não manda mensagem nenhuma.
+
 ### Guitarra que gira e aproxima
 
 Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Quem desenha é `site/giro.js`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.

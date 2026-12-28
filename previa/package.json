@@ -1,0 +1,8 @@
+{
+  "name": "previa-high-voltage",
+  "private": true,
+  "type": "module",
+  "description": "Passeio pelo site da High Voltage, ao vivo ou em video",
+  "scripts": { "ver": "node passeio.mjs", "gravar": "node passeio.mjs --gravar" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

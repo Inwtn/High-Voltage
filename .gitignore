@@ -3,3 +3,5 @@ dados/copias/
 .claude/
 recortes-antes-e-agora.jpg
 node_modules/
+# video da previa: grava de novo com node previa/passeio.mjs --gravar
+previa/previa.mp4
