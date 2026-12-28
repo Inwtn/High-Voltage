@@ -1,0 +1,76 @@
+# Site da High Voltage
+
+Precisa do Node (nodejs.org). Para publicar, precisa também do Git para Windows (git-scm.com/download/win), instalado com as opções padrão.
+
+## No dia a dia: o painel
+
+Dê dois cliques em **Abrir painel.bat**. O navegador abre o painel e a janela preta precisa ficar aberta enquanto você usa.
+
+- **Mudar preço:** escreva na própria lista e aperte Enter. O valor do Pix é calculado sozinho.
+- **Vendeu:** clique em Vendida. A peça sai da página inicial e do catálogo, e a página dela continua no ar como "Vendida".
+- **Peça nova:** clique em Nova peça, ponha uma foto e o modelo. O resto pode vir depois. Foto de guitarra aparece inteira, sem corte: tire em pé, com a mão e o corpo dentro do quadro.
+- **O que falta:** o filtro mostra as peças sem preço, sem ano, sem texto ou com foto provisória.
+- **Loja:** aviso no topo, destaque da página inicial, horário, WhatsApp, desconto do Pix e parcelas.
+
+Errou? Há um "Desfazer" depois de mudar preço ou marcar como vendida. As 30 últimas versões de cada arquivo ficam em `dados/copias/`.
+
+O que você salva muda o site **neste computador**. Para ir ao ar, clique em Publicar.
+
+## Publicar
+
+O botão mostra antes tudo o que vem do painel do site e tudo o que vai deste computador. Nada é enviado até você clicar em "Pôr no ar".
+
+- **Conta:** na primeira vez, o GitHub abre uma janela para entrar. Precisa ser a conta dona do repositório do site ou uma convidada por ela como colaboradora. A senha fica com o Windows, não com o painel.
+- **O painel antigo (`/admin/`) continua valendo.** Peça cadastrada ou vendida por lá aparece no site novo sozinha, e vem para este computador na próxima vez que você publicar. Se a mesma informação mudou nos dois, fica a deste computador, e a tela avisa.
+- **Orçamentos e etiquetas com QR Code** continuam funcionando. Etiqueta de peça que saiu leva ao catálogo.
+- **Voltar ao site antigo:** na primeira publicação, uma cópia do site antigo fica guardada no ramo `site-antigo`. O botão "Voltar ao site antigo" põe as páginas dele no ar com o estoque de hoje.
+- **Use um computador só.** Se outro publicou depois deste, o painel avisa e não envia.
+- **Para testar** sem mexer no site da loja, crie um repositório vazio no GitHub e use "Trocar o endereço".
+
+Não apague `dados/no-ar.json`: é por ele que o painel sabe o que mudou de cada lado.
+
+## Para quem mexe no código
+
+Abra `dados/produtos.json`, ache a peça pelo `codigo`, mude `preco` e rode `node construir.mjs`. Sem preço, use `null`: a página mostra "Preço no WhatsApp".
+
+`node construir.mjs` refaz as páginas em `site/`. `node servir.mjs` mostra o site em http://localhost:4173.
+
+### Pôr uma peça nova sem o painel
+
+1. Copie o bloco de uma peça parecida em `dados/produtos.json` e troque os dados. `codigo` e `slug` não podem repetir. Quanto menor o `pos`, mais no começo a peça aparece em Novidades.
+2. Ponha as fotos em `site/fotos/` como `<codigo>-1.webp`, `<codigo>-2.webp`…, com o código em minúsculas. De cada uma faça também a versão de 640 px de altura: `<codigo>-1-p.webp`.
+3. Rode `node construir.mjs`.
+
+Isso basta para uma guitarra. Para as outras peças e para os filtros:
+
+- **Foto sem fundo de cada peça:** `site/recortes/<codigo>.webp` e `<codigo>-p.webp` (até 460 px de altura; nas guitarras, até 1100). Sem ele, entra a primeira foto.
+- **Cor no filtro:** uma entrada em `dados/cores.json`, com a família da cor.
+- **Pedal no montador:** a largura em milímetros em `dados/pedais.json`.
+
+### Guitarra que gira e aproxima
+
+Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Quem desenha é `site/giro.js`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.
+
+- Girar: arrastar com o mouse ou com o dedo, ou as setas do teclado.
+- Zoom: roda do mouse (com a página no topo), dois dedos no celular, clique duplo, os botões + e − ou as teclas + − 0. Com zoom, arrastar para cima ou para baixo desliza pela guitarra, e Shift + arrastar leva para qualquer lado.
+- A Ibanez HVG-0036 e a Gibson ES-225T HVG-0002 giram só até os lados: falta a foto de trás.
+- Uma guitarra nova entra no site com a foto parada. O volume dela é montado à parte, a partir das fotos, e não sai do painel.
+
+As duas faces vêm das fotos da loja. A espessura, a lateral e o relevo das peças de metal são aproximados, e o pedaço da mão que o suporte cobria foi completado.
+
+### Como o Publicar funciona
+
+`publicar.mjs` faz um commit só no repositório de `dados/publicar.json`. `sincronizar.mjs` junta os dois painéis. `no-github.mjs` roda dentro do GitHub, no lugar do gerador antigo, quando alguém salva uma peça em `/admin/`.
+
+### Visual
+
+Tudo fica em `site/estilo.css`; as cores estão nas primeiras linhas. A letra é a Special Gothic, livre para uso comercial (SIL Open Font License), e fica em `site/fontes/`. `dados/letras.json` guarda a largura de cada letra dela: é com isso que o gerador faz os títulos encherem a linha.
+
+A parede da página inicial tem três filas. Cada guitarra ganha o espaço da largura dela e aparece inteira; para isso ela precisa da foto sem fundo, que se põe pelo painel. Sem ela, entra a foto normal, também sem corte.
+
+O logo do topo (`site/logo-linha.webp`) é o HV vermelho da loja, tirado de `site/logo.png`, que é pequeno (320 px). Se houver o arquivo original, vale trocar.
+
+### O que é aproximado
+
+- As larguras em `dados/pedais.json` são estimadas, não medidas.
+- As famílias de cor em `dados/cores.json` foram escolhidas olhando as fotos.

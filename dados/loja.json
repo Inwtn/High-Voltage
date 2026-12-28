@@ -1,0 +1,32 @@
+{
+ "nome": "High Voltage Custom Shop",
+ "dominio": "https://highvoltageguitarshop.com",
+ "desde": 2011,
+ "whatsapp": "5511994735899",
+ "telefone": "(11) 99473-5899",
+ "email": "highvoltageguitarshop@gmail.com",
+ "endereco": "Rua Cristiano Viana, 524",
+ "bairro": "Pinheiros, São Paulo – SP",
+ "cep": "05411-000",
+ "horario": {
+  "semana": [
+   10,
+   18
+  ],
+  "sabado": [
+   10,
+   17
+  ]
+ },
+ "instagram": "https://www.instagram.com/highvoltagecustomshop/",
+ "facebook": "https://www.facebook.com/HVoltageCustomShop",
+ "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Cristiano+Viana+524+Pinheiros+S%C3%A3o+Paulo",
+ "descontoPix": 0.12,
+ "parcelas": 10,
+ "aviso": "",
+ "destaque": {
+  "codigo": "HVG-0002",
+  "titulo": "Uma Gibson de 1956, com a pintura craquelada pelo tempo",
+  "texto": "Captação, elétrica e pintura são originais. O nut e os trastes foram trocados por desgaste, e a ponte Tune-o-Matic entrou ainda nos anos 50. Vai com o case original Alligator."
+ }
+}

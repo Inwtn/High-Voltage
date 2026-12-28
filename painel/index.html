@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel da High Voltage</title><link rel="icon" href="/logo.png"><link rel="stylesheet" href="painel.css"><script src="painel.js" defer></script></head>
+<body><header class="topo"><img src="/logo-linha.webp" alt="High Voltage" width="148" height="44">
+<nav aria-label="Painel"><button data-aba="pecas" aria-current="page">Peças</button><button data-aba="vendidas">Vendidas</button><button data-aba="loja">Loja</button></nav>
+<a href="/" target="site">Ver o site</a><button class="leve" id="nova">Nova peça</button><button class="btn" id="publicar">Publicar</button></header>
+<main>
+<section id="pecas"><div class="filtros"><label class="campo busca"><span>Procurar</span><input type="search" id="q" placeholder="Nome ou código"></label>
+<label class="campo"><span>Mostrar</span><select id="cat"></select></label><label class="campo"><span>O que falta</span><select id="falta"></select></label></div>
+<p id="conta" aria-live="polite"></p><ul id="lista"></ul></section>
+<section id="vendidas" hidden><h1>Vendidas</h1><p class="dica">A página de uma peça vendida continua no ar como “Vendida”, com um botão para o cliente pedir uma parecida. Ela sai da parede e do catálogo.</p><ul id="lista-v"></ul></section>
+<section id="loja" hidden><h1>Loja</h1><form id="f-loja"></form></section>
+</main>
+<dialog id="pub"><form id="f-pub" method="dialog"></form></dialog>
+<dialog id="ficha"><form id="f-peca" method="dialog"></form></dialog>
+<div id="recado" role="status" hidden></div>
+<datalist id="marcas"></datalist><datalist id="itens"></datalist></body></html>

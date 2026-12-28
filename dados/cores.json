@@ -1,0 +1,211 @@
+{
+ "_": "familia = filtro de cor do acervo. cor e fundo são do visual antigo e não aparecem mais no site. A ordem aqui é a ordem da parede por cor.",
+ "HVG-0023": {
+  "cor": "#e4483a",
+  "fundo": "#f58c7c",
+  "familia": "Vermelho"
+ },
+ "HVG-0026": {
+  "cor": "#a5121f",
+  "fundo": "#ee7468",
+  "familia": "Vermelho"
+ },
+ "HVG-0027": {
+  "cor": "#8a1726",
+  "fundo": "#e2606e",
+  "familia": "Vermelho"
+ },
+ "HVG-0032": {
+  "cor": "#5c0f1c",
+  "fundo": "#d0667a",
+  "familia": "Vermelho"
+ },
+ "HVG-0050": {
+  "cor": "#6b2a17",
+  "fundo": "#d98a5f",
+  "familia": "Natural"
+ },
+ "HVG-0037": {
+  "cor": "#d0581a",
+  "fundo": "#ff9a47",
+  "familia": "Sunburst"
+ },
+ "HVG-0012": {
+  "cor": "#a63f16",
+  "fundo": "#f7a640",
+  "familia": "Sunburst"
+ },
+ "HVG-0046": {
+  "cor": "#c9701d",
+  "fundo": "#f9b75c",
+  "familia": "Sunburst"
+ },
+ "HVG-0002": {
+  "cor": "#d98a14",
+  "fundo": "#f2a62a",
+  "familia": "Sunburst",
+  "alta": true
+ },
+ "HVG-0022": {
+  "cor": "#b8571b",
+  "fundo": "#f5b23e",
+  "familia": "Sunburst"
+ },
+ "HVG-0016": {
+  "cor": "#d4881c",
+  "fundo": "#ffcb62",
+  "familia": "Amarelo e dourado"
+ },
+ "HVG-0001": {
+  "cor": "#d99a2b",
+  "fundo": "#f0bb4f",
+  "familia": "Amarelo e dourado"
+ },
+ "HVG-0051": {
+  "cor": "#b8892f",
+  "fundo": "#ecc95f",
+  "familia": "Amarelo e dourado"
+ },
+ "HVG-0031": {
+  "cor": "#e8c987",
+  "fundo": "#d9a93f",
+  "familia": "Amarelo e dourado"
+ },
+ "HVG-0013": {
+  "cor": "#8a4a17",
+  "fundo": "#d9a05a",
+  "familia": "Sunburst"
+ },
+ "HVG-0019": {
+  "cor": "#7a4214",
+  "fundo": "#d8a868",
+  "familia": "Sunburst"
+ },
+ "HVG-0006": {
+  "cor": "#7a4a26",
+  "fundo": "#c99469",
+  "familia": "Natural"
+ },
+ "HVG-0048": {
+  "cor": "#9a6634",
+  "fundo": "#e0b784",
+  "familia": "Natural"
+ },
+ "HVG-0025": {
+  "cor": "#dcb98a",
+  "fundo": "#b27b47",
+  "familia": "Natural"
+ },
+ "HVG-0004": {
+  "cor": "#f4f3ef",
+  "fundo": "#6fae9a",
+  "familia": "Branco e creme"
+ },
+ "HVG-0009": {
+  "cor": "#0f8a9a",
+  "fundo": "#58c9c4",
+  "familia": "Azul"
+ },
+ "HVG-0047": {
+  "cor": "#12506b",
+  "fundo": "#6fc0cf",
+  "familia": "Azul"
+ },
+ "HVG-0036": {
+  "cor": "#0f4f74",
+  "fundo": "#5fb2d6",
+  "familia": "Azul"
+ },
+ "HVG-0010": {
+  "cor": "#123a63",
+  "fundo": "#4f95cf",
+  "familia": "Azul"
+ },
+ "HVG-0014": {
+  "cor": "#1f4a9c",
+  "fundo": "#7ba6e8",
+  "familia": "Azul"
+ },
+ "HVG-0049": {
+  "cor": "#1d2a3d",
+  "fundo": "#8aa6cc",
+  "familia": "Azul"
+ },
+ "HVG-0030": {
+  "cor": "#e6ddc9",
+  "fundo": "#7d8a94",
+  "familia": "Branco e creme"
+ },
+ "HVG-0033": {
+  "cor": "#7c6a4c",
+  "fundo": "#b9a5c4",
+  "familia": "Natural"
+ },
+ "HVG-0029": {
+  "cor": "#f2efe8",
+  "fundo": "#b98d3a",
+  "familia": "Branco e creme"
+ },
+ "HVG-0003": {
+  "cor": "#ead9bd",
+  "fundo": "#b98f6b",
+  "familia": "Branco e creme"
+ },
+ "HVG-0028": {
+  "cor": "#efe9d8",
+  "fundo": "#94a39b",
+  "familia": "Branco e creme"
+ },
+ "HVG-0020": {
+  "cor": "#121212",
+  "fundo": "#d8d4c8",
+  "familia": "Preto e cinza"
+ },
+ "HVG-0052": {
+  "cor": "#6f6b68",
+  "fundo": "#c9c4bf",
+  "familia": "Preto e cinza"
+ },
+ "HVG-0015": {
+  "cor": "#151515",
+  "fundo": "#b5b3ac",
+  "familia": "Preto e cinza"
+ },
+ "HVG-0017": {
+  "cor": "#161616",
+  "fundo": "#a3a7ab",
+  "familia": "Preto e cinza"
+ },
+ "HVG-0011": {
+  "cor": "#161616",
+  "fundo": "#8f8f8c",
+  "familia": "Preto e cinza"
+ },
+ "HVA-0001": {
+  "fundo": "#ffa45c"
+ },
+ "HVA-0002": {
+  "fundo": "#d9b04c"
+ },
+ "HVA-0003": {
+  "fundo": "#c79a72"
+ },
+ "HVA-0004": {
+  "fundo": "#b3aca0"
+ },
+ "HVA-0005": {
+  "fundo": "#ff8a2b"
+ },
+ "HVA-0006": {
+  "fundo": "#c4bfb4"
+ },
+ "HVX-0001": {
+  "fundo": "#a9d3e6"
+ },
+ "HVX-0002": {
+  "fundo": "#f4c9a0"
+ },
+ "HVX-0003": {
+  "fundo": "#f4b5a6"
+ }
+}
