@@ -1,9 +1,10 @@
 // Gera o site inteiro a partir de dados/. Uso: node construir.mjs
 // Sem dependências. Os endereços das páginas são os mesmos do site atual.
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { gunzipSync } from 'node:zlib';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), SITE = process.env.SITE || path.join(AQUI, 'site'), DADOS = process.env.DADOS || path.join(AQUI, 'dados');
 const ler = f => JSON.parse(fs.readFileSync(path.join(DADOS, f), 'utf8'));
 const loja = ler('loja.json'), cores = ler('cores.json'), medidas = ler('medidas.json'), pedais = ler('pedais.json'), letras = ler('letras.json');
+const soFrente = f => { try { const b = gunzipSync(fs.readFileSync(f)); return b.toString('latin1', 0, 4) === 'HV3E' && (b.readUInt32LE(36) & 1) === 1; } catch { return false; } }; // o volume da guitarra guarda se existe foto de trás
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const et = s => e(s).replace(/\//g, '/<wbr>'); // título: pode quebrar depois da barra
 const rs = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
@@ -155,7 +156,7 @@ for (const x of [...P, ...VENDIDAS]) {
   const outras = mesma.map(y => [nota(y), y]).sort((a, b) => b[0] - a[0]).slice(0, 4).map(y => y[1]);
   const ref = x.notas.some(t => t.startsWith('Foto de referência'));
   const garantia = x.garantias.find(t => t.startsWith('Disponível')) || '';
-  const giro = ['malha.bin', 'frente.webp', 'verso.webp'].every(f => fs.existsSync(path.join(SITE, 'giro', x.codigo.toLowerCase(), f))) ? `../giro/${x.codigo.toLowerCase()}/` : '', semVerso = giro && ['frente', 'verso'].map(f => fs.readFileSync(path.join(SITE, 'giro', x.codigo.toLowerCase(), f + '.webp'))).reduce((a, b) => a.equals(b)); // guitarra que gira; sem foto de trás, os dois arquivos são iguais
+  const giro = ['malha.bin', 'frente.webp', 'verso.webp'].every(f => fs.existsSync(path.join(SITE, 'giro', x.codigo.toLowerCase(), f))) ? `../giro/${x.codigo.toLowerCase()}/` : '', semVerso = giro && soFrente(path.join(SITE, 'giro', x.codigo.toLowerCase(), 'malha.bin')); // guitarra que gira; o volume guarda se existe foto de trás
   pagina({
     arq: x.url, r: '../', atual: x.categoria, classe: 'produto', espera: 'palco-fim', scripts: giro ? '<script src="../giro.js" defer></script>' : '', img: `fotos/${foto(x, 0)}.webp`,
     titulo: `${x.nome} | High Voltage Custom Shop`, desc: `${x.nome}. ${x.preco ? `${rs(x.preco)}, ou ${rs(x.pix)} no Pix.` : 'Preço no WhatsApp.'} ${ref || x.categoria === 'acessorios' ? 'Ficha técnica no site.' : 'Fotos da peça e ficha técnica.'} Loja em Pinheiros, São Paulo.`,
