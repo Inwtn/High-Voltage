@@ -14,20 +14,28 @@ const [s1, s2] = loja.horario.semana, [b1, b2] = loja.horario.sabado, PIX = Math
 const foto = (x, i) => x.fotos[i]?.site || `${x.codigo.toLowerCase()}-${i + 1}`; // nome do arquivo em site/fotos, sem extensão
 const CAT = { guitarras: 'Guitarras', pedais: 'Pedais', amplificadores: 'Amplificadores', acessorios: 'Cordas' };
 
+/* ---------- controles de amplificador ---------- */
+// Botão giratório: cada opção é um radio de verdade; o ponteiro só acompanha a escolha (estilo.css, .ordem).
+const seletor = (nome, legenda, ops, marcada = 0) => `<fieldset class="ordem ordem--${ops.length}"><legend>${legenda}</legend>${ops.map(([v, t], i) => `<label><input type="radio" name="${nome}" value="${v}"${i === marcada ? ' checked' : ''}><span>${t}</span></label>`).join('')}<svg class="knob" viewBox="0 0 120 96" aria-hidden="true"><defs><radialGradient id="kb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5b554c"/><stop offset=".55" stop-color="#26231f"/><stop offset="1" stop-color="#0c0b0a"/></radialGradient><linearGradient id="kp" x1="0" x2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ece0c4"/><stop offset="1" stop-color="#a8987a"/></linearGradient></defs>${(ops.length === 3 ? [-86, 0, 86] : [-86, -32, 32, 86]).map(g => `<path d="M60 14V20" stroke="#ece6d8" stroke-width="2.4" transform="rotate(${g} 60 56)"/>`).join('')}<g class="knob__pega"><circle cx="60" cy="56" r="27" fill="url(#kb)" stroke="#000"/><g class="knob__gira"><path d="M60 24C62 24 63 26 64 30L69 47C74 50 75 60 71 69 68 77 65 80 60 80 55 80 52 77 49 69 45 60 46 50 51 47L56 30C57 26 58 24 60 24Z" fill="url(#kp)" stroke="#6d6048" stroke-width=".8"/><path d="M60 28V52" stroke="#16130f" stroke-width="2.6" stroke-linecap="round"/></g></g></svg></fieldset>`;
+// Chavinha de duas posições do "Separar para tocar": para cima, está separada.
+const chave = '<svg class="chave" viewBox="0 0 30 46" aria-hidden="true"><defs><linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#77736c"/><stop offset=".35" stop-color="#f4f1ea"/><stop offset=".6" stop-color="#b9b4aa"/><stop offset="1" stop-color="#55514b"/></linearGradient></defs><path d="M15 10 26 16.5V29.5L15 36 4 29.5V16.5Z" fill="url(#cr)" stroke="#0a0a09"/><circle cx="15" cy="23" r="7" fill="#1b1917"/><path class="chave__haste" d="M12.6 23 11.4 41C11.4 46 18.6 46 18.6 41L17.4 23Z" fill="url(#cr)" stroke="#0a0a09" stroke-width=".7"/></svg>';
+
 /* ---------- título de cartaz ---------- */
-// Quebra o texto em linhas e dá a cada uma a letra (larga ou estreita) e o tamanho que enchem a coluna inteira.
+// Quebra o texto em linhas e dá a cada uma o tamanho que enche a coluna inteira.
 // alvo = altura desejada do bloco em relação à largura; teto = maior letra permitida, em % da largura.
-const mede = (t, f) => [...t.toUpperCase()].reduce((s, c) => s + (letras[f][c] ?? .7), 0);
+const mede = t => { const c = [...t.toUpperCase()]; return c.reduce((s, x) => s + (letras.r[x] ?? .7), 0) + (letras.ini[c[0]] ?? 0) + (letras.fim[c.at(-1)] ?? 0); };
+const acento = t => /[áàâãéêíóôõúü]/i.test(t), desce = t => /[çq,]/i.test(t); // letra com acento ou com ponta para baixo pede mais entrelinha
+const JUNTO = /^(les paul|chet atkins|custom shop|michael angelo|hollow body|tone box|high voltage)$/i, parte = l => l.slice(1).filter((x, i) => JUNTO.test(l[i].t.split(' ').at(-1) + ' ' + x.t.split(' ')[0])).length; // nomes que não se partem de uma linha para a outra
 function linhasCartaz(texto, alvo, max, teto) {
   const p = texto.split(/\s+/).filter(Boolean), n = p.length; let melhor = null;
   const tenta = (i, l) => {
-    if (i === n) { const t = l.map(x => x.s), alt = t.reduce((a, b) => a + b * .0082, 0), falta = l.reduce((a, x) => a + Math.max(0, 1 - x.cheio), 0), nota = Math.abs(alt - alvo) * 2 + falta * 2.5 + Math.max(0, Math.max(...t) / Math.min(...t) - 2.2) * .5; if (!melhor || nota < melhor.nota) melhor = { nota, l: [...l] }; return; }
+    if (i === n) { const t = l.map(x => x.s), alt = l.reduce((a, x) => a + x.s / 100 * (.9 + (acento(x.t) ? .17 : 0) + (desce(x.t) ? .13 : 0)), 0), falta = l.reduce((a, x) => a + Math.max(0, 1 - x.cheio), 0), nota = Math.abs(alt - alvo) * 2 + falta * 2.5 + Math.max(0, Math.max(...t) / Math.min(...t) - 2.2) * .5 + parte(l) * .4; if (!melhor || nota < melhor.nota) melhor = { nota, l: [...l] }; return; }
     if (l.length === max) return;
-    for (let j = i + 1; j <= n; j++) { if (l.length === max - 1 && j < n) continue; const t = p.slice(i, j).join(' '); for (const f of ['l', 'c']) { const cheia = 99.4 / mede(t, f), s = Math.min(teto, cheia); l.push({ t, f, s, cheio: s / cheia }); tenta(j, l); l.pop(); } }
+    for (let j = i + 1; j <= n; j++) { if (l.length === max - 1 && j < n) continue; const t = p.slice(i, j).join(' '); const cheia = 99.4 / (mede(t) + .056) /* .056 é a sombra */, s = Math.min(teto, cheia); l.push({ t, s, cheio: s / cheia }); tenta(j, l); l.pop(); }
   };
-  tenta(0, []); return melhor.l.map(x => `<span class="ln${x.f === 'l' ? ' lg' : ''}${/[áàâãéêíóôõúü]/i.test(x.t) ? ' ac' : ''}${/[çq,]/i.test(x.t) ? ' ced' : ''}" style="--t:${x.s.toFixed(2)}cqw">${e(x.t)} </span>`).join('');
+  tenta(0, []); return melhor.l.map(x => `<span class="ln${acento(x.t) ? ' ac' : ''}${desce(x.t) ? ' ced' : ''}" style="--t:${x.s.toFixed(2)}cqw">${e(x.t)} </span>`).join('');
 }
-const cartaz = (tag, texto, { alvo = .5, max = 4, teto = 40, cel, extra = '' } = {}) => `<${tag} class="cartaz"${extra}>${cel ? `<span class="lar">${linhasCartaz(texto, alvo, max, teto)}</span><span class="cel">${linhasCartaz(texto, cel, 4, 40)}</span>` : linhasCartaz(texto, alvo, max, teto)}</${tag}>`;
+const cartaz = (tag, texto, { alvo = .5, max = 4, teto = 19, cel, extra = '' } = {}) => `<${tag} class="cartaz"${extra}>${cel ? `<span class="lar">${linhasCartaz(texto, alvo, max, teto)}</span><span class="cel">${linhasCartaz(texto, cel, 4, teto)}</span>` : linhasCartaz(texto, alvo, max, teto)}</${tag}>`;
 
 /* ---------- dados ---------- */
 const PAIS = { EUA: 'Estados Unidos', Coreia: 'Coreia do Sul', 'Brasil (Londrina, PR)': 'Brasil', 'Reino Unido': 'Inglaterra' };
@@ -47,7 +55,7 @@ const P = ler('produtos.json').map(montar);
 const VENDIDAS = fs.existsSync(path.join(DADOS, 'vendidas.json')) ? ler('vendidas.json').map(x => ({ ...montar(x), vendida: true })) : [];
 const G = P.filter(x => x.categoria === 'guitarras'), ordemCor = Object.keys(cores);
 const lugar = x => { const i = ordemCor.indexOf(x.codigo); return i < 0 ? 999 : i; };
-const porCor = [...G].sort((a, b) => lugar(a) - lugar(b)), porFila = Math.ceil(G.length / 3);
+const porCor = [...G].sort((a, b) => lugar(a) - lugar(b)), nFilas = Math.max(1, Math.round(G.length / 9)), porFila = Math.ceil(G.length / nFilas);
 // largura e altura de um .webp, lidas do próprio arquivo
 const medida = arq => { try { const b = fs.readFileSync(path.join(SITE, arq)), t = b.toString('latin1', 12, 16); if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (t === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 16383), 1 + (v >> 14 & 16383)]; } return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; } catch { return [3, 4]; } };
 const n = c => P.filter(x => x.categoria === c).length;
@@ -57,7 +65,7 @@ const preco = x => x.preco ? rs(x.preco) : 'Preço no WhatsApp';
 /* ---------- partes ---------- */
 const icone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.1Z"/></svg>';
 const rec = (x, r, extra = '', grande) => `<img${x.recorte ? '' : ' class="foto"'} src="${r}${x.img}${grande ? '' : '-p'}.webp" alt="${e(x.titulo)}${x.sub ? ', ' + e(x.sub) : ''}"${x.med ? ` width="${x.med.w}" height="${x.med.h}"` : ''} ${extra}>`;
-const botaoSep = x => `<button class="sep" type="button" data-sep="${x.codigo}" data-nome="${e(x.titulo)}" data-preco="${x.preco || ''}" data-url="${x.url}" data-img="${x.img}-p.webp" data-antes="${x.categoria === 'acessorios' ? 'Separar para buscar' : 'Separar para tocar'}" data-depois="${x.categoria === 'guitarras' ? 'Separada' : 'Separado'}" aria-pressed="false"><span>${x.categoria === 'acessorios' ? 'Separar para buscar' : 'Separar para tocar'}</span></button>`;
+const botaoSep = x => `<button class="sep" type="button" data-sep="${x.codigo}" data-nome="${e(x.titulo)}" data-preco="${x.preco || ''}" data-url="${x.url}" data-img="${x.img}-p.webp" data-antes="${x.categoria === 'acessorios' ? 'Separar para buscar' : 'Separar para tocar'}" data-depois="${x.categoria === 'guitarras' ? 'Separada' : 'Separado'}" aria-pressed="false">${chave}<span>${x.categoria === 'acessorios' ? 'Separar para buscar' : 'Separar para tocar'}</span></button>`;
 const peca = (x, r) => `<li class="peca peca--${x.categoria}${x.alta}" data-cat="${x.categoria}" data-marca="${e(x.marca)}" data-familia="${e(x.familia || '')}" data-efeito="${e(x.efeito)}" data-origem="${e(x.origem)}" data-preco="${x.preco || ''}" data-ano="${x.ano}" data-busca="${e([x.titulo, x.sub, x.nome, x.codigo, x.tipo, x.familia, x.ano].filter(Boolean).join(' ').toLowerCase())}">
 <a href="${r}${x.url}"><span class="peca__txt"><b>${et(x.modelo)}</b><span>${e([x.marca, x.categoria === 'guitarras' ? x.sub : (x.tipo || x.sub)].filter(Boolean).join(', '))}</span>${x.ano ? `<span>${x.ano}</span>` : ''}</span>${rec(x, r, 'loading="lazy" decoding="async"')}<span class="peca__preco">${preco(x)}</span></a></li>`;
 
@@ -69,7 +77,7 @@ const pagina = ({ arq, titulo, desc, corpo, img, ld, r = '', atual = '', classe 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>${e(titulo)}</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${e(titulo)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="pt_BR">${img ? `<meta property="og:image" content="${loja.dominio}/${img}">` : ''}
-<meta name="theme-color" content="#0d0d0b"><link rel="icon" href="${r}logo.png"><link rel="preload" href="${r}fontes/sg-exp.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}estilo.css"><script src="${r}transicao.js"></script>${espera ? `<link rel="expect" href="#${espera}" blocking="render">` : ''}
+<meta name="theme-color" content="#0d0d0b"><link rel="icon" href="${r}logo.png"><link rel="preload" href="${r}fontes/rye.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${r}fontes/rokkitt.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}estilo.css"><script src="${r}transicao.js"></script>${espera ? `<link rel="expect" href="#${espera}" blocking="render">` : ''}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}<script src="${r}loja.js" defer blocking="render"></script>${scripts}</head>
 <body class="${classe}" data-raiz="${r}" data-zap="${loja.whatsapp}" data-horas="${s1}-${s2}-${b1}-${b2}" data-pix="${loja.descontoPix}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -95,27 +103,27 @@ const vitrine = ['HVP-0002', 'HVP-0026', 'HVP-0023', 'HVP-0029', 'HVP-0027', 'HV
 pagina({
   arq: 'index.html', classe: 'inicio', espera: 'filas-fim', img: `fotos/${foto(es || G[0], 0)}.webp`,
   titulo: 'High Voltage Custom Shop: guitarras Custom Shop e vintage em Pinheiros, São Paulo',
-  desc: `${G.length} guitarras Custom Shop, vintage e boutique, ${n('pedais')} pedais e amplificadores valvulados. Loja física em Pinheiros, São Paulo, desde 2011.`,
+  desc: `Guitarras Custom Shop, vintage e boutique, pedais e amplificadores valvulados. Loja física em Pinheiros, São Paulo, desde 2011.`,
   ld: { '@context': 'https://schema.org', '@type': 'MusicStore', name: loja.nome, url: loja.dominio + '/', image: loja.dominio + '/logo.png', telephone: '+55 11 99473-5899', email: loja.email, address: { '@type': 'PostalAddress', streetAddress: loja.endereco, addressLocality: 'São Paulo', addressRegion: 'SP', postalCode: loja.cep, addressCountry: 'BR' }, openingHours: [`Mo-Fr ${s1}:00-${s2}:00`, `Sa ${b1}:00-${b2}:00`], sameAs: [loja.instagram, loja.facebook], foundingDate: '2011' },
   corpo: `
-<section class="parede" aria-labelledby="t-parede"><div class="parede__topo">${cartaz('h1', 'A parede da High Voltage', { alvo: .06, max: 1, cel: .62, extra: ' id="t-parede"' })}
-<p>Loja em Pinheiros desde ${loja.desde}, com ${G.length} guitarras à venda. Escolha uma para ver de perto.</p>
-<fieldset class="ordem"><legend>Arrumar por</legend>${[['cor', 'Cor'], ['ano', 'Ano'], ['preco', 'Preço'], ['marca', 'Marca']].map(([v, t], i) => `<label><input type="radio" name="ordem" value="${v}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset></div>
-<div class="filas" id="filas">${[0, 1, 2].map(i => `<div class="fila">${porCor.slice(i * porFila, (i + 1) * porFila).map(vaga).join('')}</div>`).join('')}</div><i id="filas-fim" hidden></i></section>
+<section class="parede" aria-labelledby="t-parede"><div class="parede__topo">${cartaz('h1', 'A parede da High Voltage', { alvo: .06, max: 1, cel: .22, extra: ' id="t-parede"' })}
+<p>Loja em Pinheiros desde ${loja.desde}. Escolha uma guitarra para ver de perto.</p>
+${seletor('ordem', 'Arrumar por', [['cor', 'Cor'], ['ano', 'Ano'], ['preco', 'Preço'], ['marca', 'Marca']])}</div>
+<div class="filas" id="filas">${Array.from({ length: nFilas }, (_, i) => `<div class="fila">${porCor.slice(i * porFila, (i + 1) * porFila).map(vaga).join('')}</div>`).join('')}</div><i id="filas-fim" hidden></i></section>
 
 ${es ? `<section class="perto${(([w, h]) => w > h ? '' : ' perto--pe')(medida(`fotos/${foto(es, 0)}.webp`))}"><a class="perto__foto" href="${es.url}"><img src="fotos/${foto(es, 0)}.webp" alt="${e(es.nome)}" loading="lazy" ${(([w, h]) => `width="${w}" height="${h}"`)(medida(`fotos/${foto(es, 0)}.webp`))}></a>
-<div class="perto__txt">${cartaz('h2', dq.titulo || es.titulo, { alvo: .72 })}
+<div class="perto__txt">${cartaz('h2', dq.titulo || es.titulo, { alvo: .55 })}
 ${dq.texto ? `<p>${e(dq.texto)}</p>` : ''}
 <p class="perto__preco">${preco(es)}${es.preco ? `<small>${rs(es.pix)} no Pix</small>` : ''}</p>
 <div class="acoes"><a class="btn" href="${es.url}">Ver ${es.categoria === 'guitarras' ? 'a' : 'o'} ${e(es.modelo)}</a>${botaoSep(es)}</div></div></section>` : '' /* sem peça escolhida, ou se ela foi vendida, o destaque some */}
 
-<section class="chamada-board cartaz-claro"><div class="chamada-board__txt">${cartaz('h2', 'Monte seu pedalboard', { alvo: .32, max: 2, cel: .55 })}<p>São ${n('pedais')} pedais na loja. Arraste, troque a ordem, veja a soma e mande a lista pelo WhatsApp.</p><div class="acoes"><a class="btn" href="pedalboard.html">Montar meu board</a><a class="lk" href="catalogo.html?cat=pedais">Ver todos os pedais</a></div></div>
+<section class="chamada-board cartaz-claro"><div class="chamada-board__txt">${cartaz('h2', 'Monte seu pedalboard', { alvo: .27, max: 2, cel: .3 })}<p>São ${n('pedais')} pedais na loja. Arraste, troque a ordem, veja a soma e mande a lista pelo WhatsApp.</p><div class="acoes"><a class="btn" href="pedalboard.html">Montar meu board</a><a class="lk" href="catalogo.html?cat=pedais">Ver todos os pedais</a></div></div>
 <a class="vitrine" href="pedalboard.html" aria-label="Abrir o montador de pedalboard">${vitrine.map(x => rec(x, '', `loading="lazy" style="--mm:${x.mm}"`)).join('')}</a></section>
 
 <section class="faixa-amps" aria-labelledby="t-amps"><h2 id="t-amps">Amplificadores e gabinetes</h2><ul class="grade grade--amps">${P.filter(x => x.categoria === 'amplificadores').sort((a, b) => b.preco - a.preco).map(x => peca(x, '')).join('')}</ul></section>
 
 <section class="loja" id="loja"><img class="loja__foto" src="loja.webp" alt="Parede de guitarras e amplificadores da loja" loading="lazy" width="960" height="1280">
-<div class="loja__txt">${cartaz('h2', loja.endereco, { alvo: .55 })}<p>Loja física em Pinheiros desde 2011, com luthieria na própria loja. Separe as guitarras que quer tocar, escolha o dia e a gente conversa pelo WhatsApp.</p>
+<div class="loja__txt">${cartaz('h2', loja.endereco, { alvo: .3 })}<p>Loja física em Pinheiros desde 2011, com luthieria na própria loja. Separe as guitarras que quer tocar, escolha o dia e a gente conversa pelo WhatsApp.</p>
 <p class="hoje" data-hoje>Segunda a sexta, ${s1}h às ${s2}h. Sábado, ${b1}h às ${b2}h.</p>
 <div class="acoes"><a class="btn" href="visita.html">Marcar uma visita</a><a class="lk" href="${e(loja.mapa)}" target="_blank" rel="noopener">Como chegar</a></div></div></section>
 
@@ -130,16 +138,16 @@ const fam = [...new Set(ordemCor.map(c => cores[c].familia).filter(Boolean))];
 const amostra = { Vermelho: '#c8202c', Natural: '#a8713d', Sunburst: '#e08a1e', 'Amarelo e dourado': '#ecc04a', 'Branco e creme': '#f1ead9', Azul: '#1f6fa8', 'Preto e cinza': '#1a1a1a' };
 pagina({
   arq: 'catalogo.html', classe: 'acervo', espera: 'grade-fim', titulo: 'Acervo: guitarras, pedais e amplificadores à venda | High Voltage Custom Shop',
-  desc: `${P.length} peças à venda em Pinheiros: guitarras Custom Shop e vintage, amplificadores valvulados, pedais e cordas. Filtre por cor, marca, efeito e preço.`,
+  desc: `À venda em Pinheiros: guitarras Custom Shop e vintage, amplificadores valvulados, pedais e cordas. Filtre por cor, marca, efeito e preço.`,
   corpo: `<div class="acervo__topo"><h1 data-titulo>Acervo</h1><form id="filtros" role="search">
-<div class="abas" role="group" aria-label="Categoria">${[['', 'Tudo', P.length], ...ordemCat.map(c => [c, CAT[c], n(c)])].map(([v, t, q]) => `<label><input type="radio" name="cat" value="${v}"${v ? '' : ' checked'}><span>${t} <small>${q}</small></span></label>`).join('')}</div>
+<div class="abas" role="group" aria-label="Categoria">${[['', 'Tudo'], ...ordemCat.map(c => [c, CAT[c]])].map(([v, t]) => `<label><input type="radio" name="cat" value="${v}"${v ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div>
 <div class="campos"><label class="campo campo--busca"><span>Buscar</span><input type="search" name="q" placeholder="Modelo, ano, código"></label>
 <label class="campo"><span>Marca</span><select name="marca"><option value="">Todas</option>${op(conta(P, 'marca').sort((a, b) => a[0].localeCompare(b[0])).map(([m, q]) => [m, `${m} (${q})`]))}</select></label>
 <label class="campo" data-so="pedais"><span>Efeito</span><select name="efeito"><option value="">Todos</option>${op(conta(P, 'efeito').sort((a, b) => b[1] - a[1]).map(([m, q]) => [m, `${m} (${q})`]))}</select></label>
 <label class="campo"><span>Preço</span><select name="faixa"><option value="">Qualquer</option>${op([['0-2000', 'Até R$ 2 mil'], ['2000-10000', 'R$ 2 mil a 10 mil'], ['10000-20000', 'R$ 10 mil a 20 mil'], ['20000-50000', 'R$ 20 mil a 50 mil'], ['50000-', 'Acima de R$ 50 mil'], ['sem', 'Preço no WhatsApp']])}</select></label>
 <label class="campo"><span>Ordem</span><select name="ordem">${op([['', 'Novidades'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['ano', 'Mais antigas']])}</select></label></div>
 <fieldset class="amostras" data-so="guitarras"><legend>Cor do acabamento</legend>${fam.map(f => `<label><input type="checkbox" name="cor" value="${e(f)}"><span><i style="background:${amostra[f]}"></i>${e(f)}</span></label>`).join('')}</fieldset></form></div>
-<p class="acervo__conta"><span data-total aria-live="polite">${P.length} peças</span> <span class="ligados" data-ligados></span><button type="button" data-limpar hidden>Limpar tudo</button></p>
+<p class="acervo__conta"><span data-total aria-live="polite"></span> <span class="ligados" data-ligados></span><button type="button" data-limpar hidden>Limpar tudo</button></p>
 <ul class="grade" id="grade">${todos.map(x => peca(x, '')).join('\n')}</ul><i id="grade-fim" hidden></i>
 <div class="vazio" hidden><p>Nada com esses filtros agora. A loja pode avisar quando chegar.</p><a class="btn" data-avise href="${zap('Olá, High Voltage! Me avisem quando chegar: ')}" target="_blank" rel="noopener">Pedir aviso no WhatsApp</a></div>` });
 
@@ -196,7 +204,7 @@ pagina({
 <form id="venda"><div class="dupla"><label class="campo"><span>Marca</span><input name="Marca" id="v-marca" required></label><label class="campo"><span>Modelo</span><input name="Modelo" id="v-modelo" required></label></div>
 <label class="campo"><span>Ano, se souber</span><input name="Ano" id="v-ano" inputmode="numeric"></label>
 <label class="campo"><span>Estado</span><textarea name="Estado" id="v-estado" rows="3" placeholder="Marcas de uso, peças trocadas, case"></textarea></label>
-<fieldset class="ordem"><legend>O que você prefere?</legend>${['Consignar', 'Vender', 'Entender as duas'].map((t, i) => `<label><input type="radio" name="Interesse" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset>
+${seletor('Interesse', 'O que você prefere?', ['Consignar', 'Vender', 'Entender as duas'].map(t => [t, t]))}
 <label class="campo"><span>Seu nome</span><input name="Nome" id="v-nome" autocomplete="given-name"></label>
 <button class="btn" type="submit">${icone}Continuar no WhatsApp</button><p class="miudo">Nada é salvo no site.</p></form></section></div>` });
 
@@ -205,7 +213,7 @@ const dadosPed = P.filter(x => x.categoria === 'pedais').map(x => ({ c: x.codigo
 pagina({
   arq: 'pedalboard.html', atual: 'board', classe: 'board', titulo: 'Monte seu pedalboard | High Voltage Custom Shop', desc: `Monte um pedalboard com os ${dadosPed.length} pedais da loja, veja a soma e mande a lista pelo WhatsApp.`,
   scripts: '<script src="pedalboard.js" defer></script>',
-  corpo: `<h1 class="so-leitor">Monte seu pedalboard</h1><section class="mesa"><div class="mesa__topo"><fieldset class="ordem"><legend>Tamanho do board</legend>${[['46x32', '46 × 32 cm'], ['61x32', '61 × 32 cm'], ['81x41', '81 × 41 cm']].map(([v, t], i) => `<label><input type="radio" name="tam" value="${v}"${i === 1 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><button type="button" class="lk" id="limpar">Esvaziar</button></div>
+  corpo: `<h1 class="so-leitor">Monte seu pedalboard</h1><section class="mesa"><div class="mesa__topo">${seletor('tam', 'Tamanho do board', [['46x32', '46 × 32 cm'], ['61x32', '61 × 32 cm'], ['81x41', '81 × 41 cm']], 1)}<button type="button" class="lk" id="limpar">Esvaziar</button></div>
 <div class="prancha-area"><div class="prancha" id="prancha" aria-label="Pedalboard"><svg id="cabos" aria-hidden="true"></svg><p class="prancha__dica" id="dica">Toque em um pedal da prateleira para colocar aqui</p></div></div>
 <div class="mesa__pe"><p id="soma" aria-live="polite"></p><a class="btn" id="enviar" href="#" target="_blank" rel="noopener">${icone}Mandar a lista</a></div></section>
 <section class="prateleira" aria-labelledby="t-prat"><div class="prateleira__topo"><h2 id="t-prat">Prateleira</h2><div class="abas" role="group" aria-label="Efeito" id="efeitos"></div></div><ul id="prat"></ul><p class="miudo">Os tamanhos são aproximados. Confirme as medidas com a loja antes de comprar o board. O cabo segue a ordem do sinal, da direita para a esquerda.</p></section>

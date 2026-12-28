@@ -65,9 +65,9 @@ As duas faces vêm das fotos da loja. A espessura, a lateral e o relevo das peç
 
 ### Visual
 
-Tudo fica em `site/estilo.css`; as cores estão nas primeiras linhas. A letra é a Special Gothic, livre para uso comercial (SIL Open Font License), e fica em `site/fontes/`. `dados/letras.json` guarda a largura de cada letra dela: é com isso que o gerador faz os títulos encherem a linha.
+Tudo fica em `site/estilo.css`; as cores estão nas primeiras linhas. Os títulos usam a Rye (da Sorkin Type), com sombra vinho; todo o resto usa a Rokkitt (de Vernon Adams). As duas vieram do Google Fonts, são livres para uso comercial (SIL Open Font License) e ficam em `site/fontes/`. O painel continua com a Special Gothic (`sg.woff2`). `dados/letras.json` guarda a largura de cada letra da Rye: é com isso que o gerador deixa as linhas de um título com a mesma largura. Para um título maior ou menor, mude `--larg`; a cor da letra é `--titulo` e a da sombra é `--somb`. Os controles imitam um amplificador e são feitos em `construir.mjs`: `seletor()` é o botão giratório (aceita 3 ou 4 opções) e `chave` é a chavinha do "Separar para tocar"; a placa de latão dos botões é só estilo (`.btn`).
 
-A parede da página inicial tem três filas. Cada guitarra ganha o espaço da largura dela e aparece inteira; para isso ela precisa da foto sem fundo, que se põe pelo painel. Sem ela, entra a foto normal, também sem corte.
+A parede da página inicial tem cerca de nove guitarras por fila. Cada guitarra ganha o espaço da largura dela, com um respiro entre elas, e aparece inteira; para isso ela precisa da foto sem fundo, que se põe pelo painel. Sem ela, entra a foto normal, também sem corte.
 
 O logo do topo (`site/logo-linha.webp`) é o HV vermelho da loja, tirado de `site/logo.png`, que é pequeno (320 px). Se houver o arquivo original, vale trocar.
 

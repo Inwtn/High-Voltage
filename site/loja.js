@@ -45,6 +45,9 @@
       : h < ini ? `Hoje abre às ${ini}h e vai até ${fim}h.` : h < fim ? `Hoje até ${fim}h.` : 'Já fechou por hoje. ' + sempre) + ' Em feriado, confirme no WhatsApp.';
   }
 
+  /* ---------- botão giratório: clicar no ponteiro passa para a próxima opção ---------- */
+  $$('.knob__pega').forEach(k => k.addEventListener('click', () => { const r = $$('input', k.closest('.ordem')); r[(r.findIndex(i => i.checked) + 1) % r.length].click(); }));
+
   /* ---------- a parede ---------- */
   const filas = $('#filas');
   if (filas) {
@@ -115,10 +118,11 @@
         if (!a) p.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
         else if (a.left !== d.left || a.top !== d.top) p.animate([{ transform: `translate(${a.left - d.left}px,${a.top - d.top}px)` }, { transform: 'none' }], { duration: 420, easing: SUAVE });
       }
-      $('[data-titulo]').textContent = nomes[cat]; $('[data-total]').textContent = q === 1 ? '1 peça' : `${q} peças`; $('.vazio').hidden = q > 0;
+      $('[data-titulo]').textContent = nomes[cat]; $('.vazio').hidden = q > 0;
       const u = new URLSearchParams(); for (const k of ['cat', 'q', 'marca', 'efeito', 'faixa', 'ordem']) if (g.get(k)) u.set(k, g.get(k)); if (cores.length) u.set('cor', cores.join('|'));
       // resumo do que está ligado, cada um com o seu x
       const ligados = [['q', g.get('q') && `“${g.get('q')}”`], ['marca', g.get('marca')], ['efeito', g.get('efeito')], ['faixa', faixa && form.elements.faixa.selectedOptions[0].textContent], ...cores.map(c => ['cor', c, c])].filter(x => x[1]);
+      $('[data-total]').textContent = !ligados.length ? '' : q === 1 ? '1 peça' : `${q} peças`; // só conta quando há filtro ligado
       $('[data-ligados]').replaceChildren(...ligados.map(([k, t, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', `Tirar filtro ${t}`); b.addEventListener('click', () => { if (v) $$('input[name=cor]', form).find(i => i.value === v).checked = false; else form.elements[k].value = ''; filtrar(); }); return b; }));
       $('[data-limpar]').hidden = ligados.length < 2;
       $('[data-avise]').href = zap(`Olá, High Voltage! Me avisem quando chegar: ${[nomes[cat] !== 'Acervo' && nomes[cat], g.get('marca'), g.get('efeito'), ...cores, g.get('q')].filter(Boolean).join(', ')}`);
