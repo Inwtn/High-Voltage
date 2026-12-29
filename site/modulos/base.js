@@ -1,4 +1,4 @@
-import { milhar } from './dom.js';
+import { esperar, milhar } from './dom.js';
 
 const { zap, horas, pix } = document.body.dataset;
 const [abreSemana, fechaSemana, abreSabado, fechaSabado] = horas.split('-').map(Number);
@@ -19,6 +19,17 @@ export const SUAVE = 'cubic-bezier(.2,.8,.2,1)';
 
 export const deslocamento = (antes, depois) => `translate(${antes.left - depois.left}px,${antes.top - depois.top}px)`;
 export const mudouDeLugar = (antes, depois) => antes.left !== depois.left || antes.top !== depois.top;
+
+const ESPERA_MAXIMA_DA_FOTO = 700;
+const fotos = new Map();
+
+export function carregarFoto(url) {
+  if (!fotos.has(url)) fotos.set(url, Object.assign(new Image(), { src: url }));
+  return fotos.get(url).decode().catch(() => {});
+}
+
+/** Só segue com a foto grande já aberta, para ela nunca aparecer borrada e trocar depois. */
+export const fotoPronta = url => Promise.race([carregarFoto(url), esperar(ESPERA_MAXIMA_DA_FOTO)]);
 
 export const agoraEmSaoPaulo = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
 

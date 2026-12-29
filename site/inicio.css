@@ -52,20 +52,13 @@
   --tela: clamp(540px, calc(100svh - var(--topo)), 1300px);
   height: max(var(--tela), 54vw);
 }
-/* o piso escurece até a cor da página: não existe linha entre o estúdio e o que vem depois */
-.estudio__quadro::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 24%;
-  background: linear-gradient(#0d0d0b00, #0d0d0b4d 35%, #0d0d0bc2 70%, #0d0d0b 97%);
-  pointer-events: none;
-}
+/* a cena some aos poucos até ficar transparente: não sobra borda entre o estúdio e o que vem depois */
 .estudio__quadro {
   position: absolute;
   inset: 0;
   container-type: size;
   overflow: clip;
+  mask: linear-gradient(#000 62%, #000d 72%, #0008 82%, #0003 91%, #0000 98%);
 }
 .estudio__cena {
   position: absolute;
@@ -223,6 +216,7 @@
 }
 .retrato--larga {
   flex: 0 1 800px;
+  mask: linear-gradient(#0000, #0003 9%, #0009 20%, #000 34%);
 }
 .retrato--menor {
   flex: 0 1 330px;

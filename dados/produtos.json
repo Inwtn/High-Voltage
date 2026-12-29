@@ -1125,8 +1125,19 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0074-2",
+    "referencia": true,
+    "credito": {
+     "autor": "Kuriosatempel",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Boss_CE-2_Chorus.jpg",
+     "licenca": "CC BY-SA 4.0",
+     "termos": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
     "arquivo": "fotos/HVP-0074-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/boss_ce_2_chorus_1_8cdde2e9814f.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/boss_ce_2_chorus_1_8cdde2e9814f.webp",
+    "site": "hvp-0074-1"
    }
   ],
   "pos": -110,
@@ -1176,8 +1187,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0073-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0073-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/pedal_verde_limao_com_trevo_1_40b4c13c773d.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/pedal_verde_limao_com_trevo_1_40b4c13c773d.webp",
+    "site": "hvp-0073-1"
    }
   ],
   "pos": -109,
@@ -1227,8 +1243,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0072-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0072-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/toxic_twins_1_a6522564b100.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/toxic_twins_1_a6522564b100.webp",
+    "site": "hvp-0072-1"
    }
   ],
   "pos": -108,
@@ -1282,8 +1303,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0071-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0071-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/warm_audio_foxy_tone_box_1_404bd125f925.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/warm_audio_foxy_tone_box_1_404bd125f925.webp",
+    "site": "hvp-0071-1"
    }
   ],
   "pos": -107,
@@ -1337,8 +1363,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0070-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0070-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/positive_grid_bias_distortion_1_a97860f707e4.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/positive_grid_bias_distortion_1_a97860f707e4.webp",
+    "site": "hvp-0070-1"
    }
   ],
   "pos": -106,
@@ -1392,8 +1423,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0069-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0069-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/strymon_timeline_1_9ac2d34bbb27.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/strymon_timeline_1_9ac2d34bbb27.webp",
+    "site": "hvp-0069-1"
    }
   ],
   "pos": -105,
@@ -1447,8 +1483,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0068-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0068-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/strymon_ola_1_9ca3effce0d8.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/strymon_ola_1_9ca3effce0d8.webp",
+    "site": "hvp-0068-1"
    }
   ],
   "pos": -104,
@@ -1502,8 +1543,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0067-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0067-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/vertex_ultraphonix_1_7489896c0d1e.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/vertex_ultraphonix_1_7489896c0d1e.webp",
+    "site": "hvp-0067-1"
    }
   ],
   "pos": -103,
@@ -1553,8 +1599,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0066-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0066-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/t_rex_pedal_com_estrela_assinado_1_39e2dda612ce.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/t_rex_pedal_com_estrela_assinado_1_39e2dda612ce.webp",
+    "site": "hvp-0066-1"
    }
   ],
   "pos": -102,
@@ -1608,8 +1659,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0065-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0065-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/fender_bubbler_chorus_1_52dd9a6f7047.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/fender_bubbler_chorus_1_52dd9a6f7047.webp",
+    "site": "hvp-0065-1"
    }
   ],
   "pos": -101,
@@ -1757,8 +1813,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0062-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0062-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/pedal_verde_limao_pequeno_1_5748f65d7840.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/pedal_verde_limao_pequeno_1_5748f65d7840.webp",
+    "site": "hvp-0062-1"
    }
   ],
   "pos": -98,
@@ -1812,8 +1873,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0061-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0061-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/xotic_sp_compressor_1_916db5172663.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/xotic_sp_compressor_1_916db5172663.webp",
+    "site": "hvp-0061-1"
    }
   ],
   "pos": -97,
@@ -1867,8 +1933,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0060-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0060-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/wampler_dual_fusion_1_f028c46d4dbf.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/wampler_dual_fusion_1_f028c46d4dbf.webp",
+    "site": "hvp-0060-1"
    }
   ],
   "pos": -96,
@@ -1922,8 +1993,13 @@
   "historia": [],
   "fotos": [
    {
+    "site": "hvp-0059-2",
+    "referencia": true
+   },
+   {
     "arquivo": "fotos/HVP-0059-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/voodoo_lab_sparkle_drive_mod_1_77cc5fd39864.webp"
+    "original": "https://highvoltageguitarshop.com/img/prod/voodoo_lab_sparkle_drive_mod_1_77cc5fd39864.webp",
+    "site": "hvp-0059-1"
    }
   ],
   "pos": -95,
@@ -1952,7 +2028,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -1972,8 +2048,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0058-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/electro_harmonix_tone_tattoo_1_734426073f7a.webp"
+    "site": "hvp-0058-2",
+    "referencia": true
    }
   ],
   "pos": -94,
@@ -2001,7 +2077,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2021,8 +2097,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0057-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/future_impact_v4_1_ec582b8e8cf4.webp"
+    "site": "hvp-0057-2",
+    "referencia": true
    }
   ],
   "pos": -93,
@@ -2051,7 +2127,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2075,8 +2151,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0056-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/joemeek_optical_compressor_1_62b72c33824b.webp"
+    "site": "hvp-0056-2",
+    "referencia": true
    }
   ],
   "pos": -92,
@@ -2105,7 +2181,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2129,8 +2205,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0055-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/boss_rc_30_loop_station_1_6fffeaef72c4.webp"
+    "site": "hvp-0055-2",
+    "referencia": true
    }
   ],
   "pos": -91,
@@ -2159,7 +2235,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2183,8 +2259,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0054-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/walrus_audio_mako_d1_1_fce1daf8266d.webp"
+    "site": "hvp-0054-2",
+    "referencia": true
    }
   ],
   "pos": -90,
@@ -2213,7 +2289,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2237,8 +2313,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0053-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/tc_electronic_hall_of_fame_1_289f538f9a9d.webp"
+    "site": "hvp-0053-2",
+    "referencia": true
    }
   ],
   "pos": -89,
@@ -2266,7 +2342,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2290,8 +2366,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0052-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/ah_1_distortion_1_e89307454d29.webp"
+    "site": "hvp-0052-2",
+    "referencia": true
    }
   ],
   "pos": -88,
@@ -2319,7 +2395,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2339,8 +2415,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0051-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/musket_1_7123684be19e.webp"
+    "site": "hvp-0051-2",
+    "referencia": true
    }
   ],
   "pos": -87,
@@ -2423,7 +2499,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2447,8 +2523,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0048-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/ibanez_ts808hw_tube_screamer_handwired_1_dc42292c54f1.webp"
+    "site": "hvp-0048-2",
+    "referencia": true
    }
   ],
   "pos": -85,
@@ -2477,7 +2553,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2501,8 +2577,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0047-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/strymon_bigsky_1_b6e0d4316309.webp"
+    "site": "hvp-0047-2",
+    "referencia": true
    }
   ],
   "pos": -84,
@@ -2531,7 +2607,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2555,8 +2631,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0046-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/strymon_deco_1_63732b3abb2d.webp"
+    "site": "hvp-0046-2",
+    "referencia": true
    }
   ],
   "pos": -83,
@@ -2585,7 +2661,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2609,8 +2685,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0045-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/ibanez_tube_screamer_1_a4b9db3c0a53.webp"
+    "site": "hvp-0045-2",
+    "referencia": true
    }
   ],
   "pos": -82,
@@ -2639,7 +2715,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2663,8 +2739,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0044-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/mxr_octavio_1_37c2742d13d6.webp"
+    "site": "hvp-0044-2",
+    "referencia": true
    }
   ],
   "pos": -81,
@@ -2693,7 +2769,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2717,8 +2793,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0043-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/mxr_analog_chorus_1_fb56d1859b7d.webp"
+    "site": "hvp-0043-2",
+    "referencia": true
    }
   ],
   "pos": -80,
@@ -2747,7 +2823,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2771,8 +2847,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0042-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/boss_dd_3_digital_delay_1_e1630140dce3.webp"
+    "site": "hvp-0042-2",
+    "referencia": true
    }
   ],
   "pos": -79,
@@ -2800,7 +2876,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2824,8 +2900,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0041-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/royalist_1_3a09c3e92833.webp"
+    "site": "hvp-0041-2",
+    "referencia": true
    }
   ],
   "pos": -78,
@@ -2854,7 +2930,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2878,8 +2954,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0040-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/electro_harmonix_english_muffin_1_ef8bc6a9df13.webp"
+    "site": "hvp-0040-2",
+    "referencia": true
    }
   ],
   "pos": -77,
@@ -2908,7 +2984,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2932,8 +3008,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0039-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/electro_harmonix_stereo_pulsar_1_7460db44e5cd.webp"
+    "site": "hvp-0039-2",
+    "referencia": true
    }
   ],
   "pos": -76,
@@ -2962,7 +3038,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -2986,8 +3062,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0038-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/electro_harmonix_octave_multiplexer_1_6a926abda83c.webp"
+    "site": "hvp-0038-2",
+    "referencia": true
    }
   ],
   "pos": -75,
@@ -3016,7 +3092,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3040,8 +3116,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0037-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/fender_blender_1_1b86bbf2bb6e.webp"
+    "site": "hvp-0037-2",
+    "referencia": true
    }
   ],
   "pos": -74,
@@ -3070,7 +3146,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3090,8 +3166,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0036-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/jhs_cheese_ball_1_4feba24c176f.webp"
+    "site": "hvp-0036-2",
+    "referencia": true
    }
   ],
   "pos": -73,
@@ -3120,7 +3196,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3144,8 +3220,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0035-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/jhs_moonshine_1_d5ec31cc0b11.webp"
+    "site": "hvp-0035-2",
+    "referencia": true
    }
   ],
   "pos": -72,
@@ -3174,7 +3250,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3198,8 +3274,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0034-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/jhs_muffuletta_1_a650bd6616f0.webp"
+    "site": "hvp-0034-2",
+    "referencia": true
    }
   ],
   "pos": -71,
@@ -3228,7 +3304,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3248,8 +3324,8 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0033-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/jhs_pedal_creme_1_dce1ccbb622c.webp"
+    "site": "hvp-0033-2",
+    "referencia": true
    }
   ],
   "pos": -70,
@@ -3278,7 +3354,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3302,8 +3378,14 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0032-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/boss_os_2_overdrive_distortion_1_4deba6774484.webp"
+    "site": "hvp-0032-2",
+    "referencia": true,
+    "credito": {
+     "autor": "Kuriosatempel",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Boss_OS-2_Overdrive_Distortion.jpg",
+     "licenca": "CC BY-SA 4.0",
+     "termos": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
    }
   ],
   "pos": -69,
@@ -3332,7 +3414,7 @@
    "Conheça a peça na loja: Rua Cristiano Viana, 524, Pinheiros (seg a sex 10h–18h, sáb 10h–17h)"
   ],
   "notas": [
-   "Foto de referência, recortada de uma foto geral; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
+   "Foto de referência do modelo; as fotos individuais do pedal serão feitas em seguida. Os campos em branco não foram confirmados; peça os detalhes no WhatsApp."
   ],
   "ficha": [
    {
@@ -3356,8 +3438,14 @@
   "historia": [],
   "fotos": [
    {
-    "arquivo": "fotos/HVP-0031-1.webp",
-    "original": "https://highvoltageguitarshop.com/img/prod/boss_rc_2_loop_station_1_35e9bfa67981.webp"
+    "site": "hvp-0031-2",
+    "referencia": true,
+    "credito": {
+     "autor": "Kuriosatempel",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Boss_RC-2_Loop_Station.jpg",
+     "licenca": "CC BY-SA 4.0",
+     "termos": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
    }
   ],
   "pos": -68,

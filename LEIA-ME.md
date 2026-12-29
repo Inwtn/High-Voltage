@@ -54,7 +54,7 @@ Os arquivos da raiz (`construir.mjs`, `servir.mjs`, `no-github.mjs`) só dão a 
 
 Isso basta para uma guitarra. Para as outras peças e para os filtros:
 
-- **Foto sem fundo de cada peça:** `site/recortes/<codigo>.webp` e `<codigo>-p.webp` (até 460 px de altura; nas guitarras, até 1100). Sem ele, entra a primeira foto.
+- **Foto sem fundo de cada peça:** `site/recortes/<codigo>.webp` e `<codigo>-p.webp` (nas guitarras, até 2100 px de altura e 920 px; nas outras peças, até 1200 px de largura e o dobro do tamanho na vitrine). Sem ele, entra a primeira foto.
 - **Cor no filtro:** uma entrada em `dados/cores.json`, com a família da cor.
 - **Pedal no montador:** a largura em milímetros em `dados/pedais.json`.
 
@@ -64,13 +64,14 @@ Isso basta para uma guitarra. Para as outras peças e para os filtros:
 
 ### Guitarra que gira e aproxima
 
-Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Quem desenha é `site/modulos/giro/`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.
+Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Parada de frente, o que se vê é a própria foto do recorte; ao girar, a frente do volume é pintada com essa mesma foto. `frente.webp` só cobre as laterais e o que a foto não mostra. Quem desenha é `site/modulos/giro/`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.
 
 - Girar: arrastar com o mouse ou com o dedo, ou as setas do teclado.
 - Zoom: roda do mouse (com a página no topo), dois dedos no celular, clique duplo, os botões + e − ou as teclas + − 0. Com zoom, arrastar para cima ou para baixo desliza pela guitarra, e Shift + arrastar leva para qualquer lado.
 - A Ibanez HVG-0036 e a Gibson ES-225T HVG-0002 giram só até os lados: falta a foto de trás.
 - Na ES-225T, a foto de corpo inteiro da loja corta o braço. O recorte dela foi montado com quatro fotos da própria guitarra: corpo, encontro do braço, começo do braço e mão. As casas 6 a 10 não aparecem em nenhuma foto e foram completadas com a madeira das casas vizinhas. Com uma foto dela inteira, de frente, vale trocar.
 - Uma guitarra nova entra no site com a foto parada. O volume dela é montado à parte, a partir das fotos, e não sai do painel.
+- Trocar no painel a foto de uma guitarra que já gira: se a proporção mudar, o volume deixa de usar a foto nova e gira com a textura dele, até ser refeito.
 
 As duas faces vêm das fotos da loja. A espessura, a lateral e o relevo das peças de metal são aproximados, e o pedaço da mão que o suporte cobria foi completado.
 

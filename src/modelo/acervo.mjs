@@ -118,6 +118,8 @@ export function carregarAcervo({ SITE, DADOS }) {
   const vendidas = ler('vendidas.json', []).map(dados => ({ ...montarPeca(dados, contexto), vendida: true }));
   const daCategoria = categoria => pecas.filter(peca => peca.categoria === categoria);
   const parede = montarParede(daCategoria('guitarras'), cores);
+  const emOrdemDeVitrine = () => ORDEM_DAS_CATEGORIAS.flatMap(categoria => daCategoria(categoria).sort((a, b) =>
+    (categoria === 'guitarras' ? 0 : Boolean(b.preco) - Boolean(a.preco)) || a.pos - b.pos));
 
   return {
     loja,
@@ -128,8 +130,7 @@ export function carregarAcervo({ SITE, DADOS }) {
     daCategoria,
     achar: codigo => pecas.find(peca => peca.codigo === codigo),
 
-    emOrdemDeVitrine: () => ORDEM_DAS_CATEGORIAS.flatMap(categoria => daCategoria(categoria).sort((a, b) =>
-      (categoria === 'guitarras' ? 0 : Boolean(b.preco) - Boolean(a.preco)) || a.pos - b.pos)),
+    emOrdemDeVitrine,
 
     parecidasCom: peca => daCategoria(peca.categoria)
       .filter(outra => outra !== peca)
@@ -139,9 +140,12 @@ export function carregarAcervo({ SITE, DADOS }) {
       .map(({ outra }) => outra),
 
     vizinhasDe(peca) {
-      const lugar = parede.indexOf(peca);
-      if (lugar < 0) return null;
-      return { anterior: parede.at(lugar - 1), proxima: parede[(lugar + 1) % parede.length] };
+      const fila = peca.categoria === 'guitarras'
+        ? parede
+        : emOrdemDeVitrine().filter(outra => outra.categoria === peca.categoria);
+      const lugar = fila.indexOf(peca);
+      if (lugar < 0 || fila.length < 3) return null;
+      return { anterior: fila.at(lugar - 1), proxima: fila[(lugar + 1) % fila.length] };
     },
 
     /** Todo código já impresso em etiqueta, com a peça atual ou null se ela saiu. */

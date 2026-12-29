@@ -3,6 +3,8 @@ import { criar } from '/modulos/dom.js';
 // O próprio navegador diminui e converte as fotos antes de enviar.
 
 const LADO_MAXIMO = 1600;
+const LADO_MAXIMO_DO_RECORTE = 2100;
+const DENSIDADE_DA_VITRINE = 2;
 const ALTURA_PEQUENA = 640;
 const QUALIDADE = { foto: .84, fotoPequena: .76, recortePequeno: .8 };
 const OPACIDADE_MINIMA = 20;
@@ -36,7 +38,7 @@ async function paraBase64(tela, qualidade) {
   return btoa(texto);
 }
 
-const escalaMaxima = ({ width, height }) => Math.min(1, LADO_MAXIMO / Math.max(width, height));
+const escalaMaxima = ({ width, height }, lado = LADO_MAXIMO) => Math.min(1, lado / Math.max(width, height));
 
 export async function prepararFoto(arquivo) {
   const imagem = await abrir(arquivo);
@@ -87,21 +89,23 @@ function analisar(tela) {
   };
 }
 
+/** A vitrine é o tamanho na tela; a imagem pequena tem o dobro, para as telas de alta densidade. */
 function escalasDoRecorte(categoria, { largura, altura }) {
-  if (categoria === 'guitarras') return [1100 / altura, 460 / altura];
-  return [900 / largura, (categoria === 'pedais' ? 300 : 420) / largura];
+  if (categoria === 'guitarras') return { inteira: 2100 / altura, vitrine: 460 / altura };
+  return { inteira: 1200 / largura, vitrine: (categoria === 'pedais' ? 300 : 420) / largura };
 }
 
 export async function prepararRecorte(arquivo, categoria) {
   const imagem = await abrir(arquivo);
-  const tela = reduzir(imagem, escalaMaxima(imagem));
+  const tela = reduzir(imagem, escalaMaxima(imagem, LADO_MAXIMO_DO_RECORTE));
   const { area, rgb } = analisar(tela);
-  const [grande, pequena] = escalasDoRecorte(categoria, area).map(escala => reduzir(tela, Math.min(1, escala), area));
+  const { inteira, vitrine } = escalasDoRecorte(categoria, area);
+  const cortar = escala => reduzir(tela, Math.min(1, escala), area);
   return {
-    grande: await paraBase64(grande, QUALIDADE.foto),
-    pequena: await paraBase64(pequena, QUALIDADE.recortePequeno),
-    w: pequena.width,
-    h: pequena.height,
+    grande: await paraBase64(cortar(inteira), QUALIDADE.foto),
+    pequena: await paraBase64(cortar(vitrine * DENSIDADE_DA_VITRINE), QUALIDADE.recortePequeno),
+    w: Math.round(area.largura * vitrine),
+    h: Math.round(area.altura * vitrine),
     rgb,
   };
 }

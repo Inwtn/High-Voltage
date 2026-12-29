@@ -127,7 +127,7 @@ Contraste medido sobre o fundo: `--tinta` 15,63:1, `--titulo` 13,10:1, `--cinza`
 - Margem lateral: `--lado`, de 16px a 44px. Topo fixo: `--topo`, 76px; 66px no celular.
 - **Estúdio:** a cena começa logo abaixo do topo, para o letreiro nunca ser cortado, e o piso escurece até a cor da página, sem linha de corte. No celular há uma imagem própria, em pé.
 - **Página inicial, abaixo do estúdio:** só fotos reais da loja, no máximo no tamanho em que continuam nítidas.
-- **Acervo:** grade automática, peças com no mínimo 310px, proporção 4:5, sem moldura de cartão.
+- **Acervo:** até quatro peças por linha, sem moldura de cartão. Nome, detalhe e preço formam um bloco só, à esquerda da guitarra ou em cima dos outros produtos, para o preço nunca encostar na peça vizinha. Em coluna estreita, a guitarra desce para baixo do texto. O filtro é mais discreto que as peças.
 - **Produto:** texto à esquerda, peça à direita, vizinhas da parede nas bordas. No celular a peça sobe e o preço fica numa barra fixa embaixo.
 - Texto corrido vai até 62 caracteres por linha.
 - Quebras principais: 1119px (menu recolhe), 900px (uma coluna), 699px (cena do estúdio em pé), 640px (celular).
@@ -155,13 +155,15 @@ Sombra de verdade fica nos objetos: placa de latão, botão giratório e pedal n
 | Chavinha | `.sep`, `CHAVINHA` | Separar uma peça. Para cima e com luz acesa: separada. Usa `aria-pressed` |
 | Botão giratório | `.ordem`, `seletor()` | Escolha entre 3 ou 4 opções. Cada opção é um radio de verdade |
 | Peça | `.peca` | Item do acervo. Guitarra em pé; o resto centralizado |
-| Palco | `.palco` | Topo da página de produto |
+| Palco | `.palco` | Topo da página de produto. Termina antes do fim da tela, para a descrição aparecer embaixo |
+| Vizinhas | `.lado` | Peça anterior e próxima da mesma categoria, uma de cada lado do palco |
+| Sobre a peça | `.sobre` | Descrição, ficha e fotos reais juntas. A grade mostra 1, 3, 4 ou 6 fotos; o resto abre na foto ampliada. Foto de referência do modelo entra inteira e a página diz que é de referência; a foto da própria peça fica ao lado |
 | Giro | `modulos/giro/` | Guitarra em 3D. Sem WebGL ou sem arquivos, fica a foto |
 | Aba | `.abas` | Categoria. Traço vermelho de 4px na ativa |
 | Campo | `.campo` | Rótulo em cima, borda de 2px, 48px de altura |
 | Link de ação | `.lk` | Ação secundária, sublinhada, 44px de altura |
 
-**Movimento.** Curva padrão `--mola`, `cubic-bezier(.2,.8,.2,1)`. Resposta ao toque entre .1s e .35s; giro do botão em .42s. Entre páginas, a peça clicada vira a peça da página seguinte (`transicao.js`). Todo movimento novo precisa respeitar `prefers-reduced-motion`.
+**Movimento.** Curva padrão `--mola`, `cubic-bezier(.2,.8,.2,1)`. Resposta ao toque entre .1s e .35s; giro do botão em .42s. Entre páginas, a peça clicada vira a peça da página seguinte (`transicao.js`). Entre vizinhas a parede anda: a peça atual vai para o lado, a escolhida chega balançando no gancho e a luz acende nela. Miniatura nunca aparece ampliada: a página só troca com a foto grande carregada (`fotoPronta`). Todo movimento novo precisa respeitar `prefers-reduced-motion`.
 
 **Acessibilidade.** Foco visível de 3px, alvo de toque de 44px (exceção atual: o × do pedal, com 32px), link para pular ao conteúdo e controles que funcionam pelo teclado. O desenho do controle fica por cima de um `input` ou `button` real.
 

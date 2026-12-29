@@ -705,6 +705,13 @@ legend {
 .topo {
   view-transition-name: topo;
 }
+.barra {
+  view-transition-name: barra;
+}
+::view-transition-group(topo),
+::view-transition-group(barra) {
+  z-index: 4;
+}
 ::view-transition-group(*) {
   animation-duration: 0.46s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -752,14 +759,131 @@ html:active-view-transition-type(volta)::view-transition-old(fundo) {
 html:active-view-transition-type(volta)::view-transition-new(fundo) {
   animation: surge 0.16s 0.3s both;
 }
-html:has(.zoom[open]) .topo {
+html:has(.zoom[open]) :is(.topo, .barra) {
   view-transition-name: none;
 }
 html:active-view-transition-type(ida)::view-transition-old(root) {
-  animation: none;
+  animation: surge 0.16s reverse both;
 }
 html:active-view-transition-type(ida)::view-transition-new(root) {
   animation: surge 0.18s 0.3s both;
+}
+/* só a foto grande aparece durante a troca: a miniatura ampliada ficaria borrada */
+::view-transition-image-pair(peca),
+::view-transition-image-pair(sai) {
+  isolation: auto;
+}
+::view-transition-old(peca),
+::view-transition-new(peca),
+::view-transition-old(sai),
+::view-transition-new(sai) {
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(ida, anterior, proxima)::view-transition-new(peca),
+html:active-view-transition-type(volta)::view-transition-old(peca),
+::view-transition-old(sai) {
+  animation: none;
+}
+html:active-view-transition-type(ida, anterior, proxima)::view-transition-old(peca),
+html:active-view-transition-type(volta)::view-transition-new(peca),
+::view-transition-new(sai) {
+  display: none;
+}
+html:active-view-transition-type(ida, anterior, proxima)::view-transition-old(peca):only-child,
+html:active-view-transition-type(volta)::view-transition-new(peca):only-child,
+::view-transition-new(sai):only-child {
+  display: block;
+  animation: surge 0.2s reverse both;
+}
+
+/* a guitarra 3D espera a troca acabar, senão apareceria uma segunda atrás da que está chegando */
+html:active-view-transition-type(ida, volta, anterior, proxima) :is(.giro, .giro__txt, .giro__zum) {
+  visibility: hidden;
+}
+
+/* entre vizinhas a parede anda: a peça balança no gancho até parar, a luz acende nela e o texto vem do mesmo lado */
+html:active-view-transition-type(proxima) {
+  --rumo: 1;
+}
+html:active-view-transition-type(anterior) {
+  --rumo: -1;
+}
+html:active-view-transition-type(anterior, proxima) .palco__img::before {
+  view-transition-name: luz;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-group(*) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-group(peca) {
+  z-index: 2;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-group(texto) {
+  z-index: 3;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-image-pair(peca),
+html:active-view-transition-type(anterior, proxima)::view-transition-image-pair(sai) {
+  transform-origin: 50% 0;
+  animation: balanca 1.15s ease-in-out both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-old(sai) {
+  animation: escurece 0.7s both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-new(luz) {
+  animation: acende 0.7s 0.3s both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-old(velha) {
+  animation: sai-de-lado 0.3s ease-in both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-new(nova) {
+  animation: entra-de-lado 0.5s 0.3s var(--mola) both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-old(texto) {
+  animation: sai-de-lado 0.2s ease-in both;
+}
+html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) {
+  animation: entra-de-lado 0.5s 0.4s var(--mola) both;
+}
+@keyframes balanca {
+  25% {
+    rotate: calc(var(--rumo) * -7deg);
+  }
+  58% {
+    rotate: calc(var(--rumo) * 4deg);
+  }
+  80% {
+    rotate: calc(var(--rumo) * -1.5deg);
+  }
+}
+@keyframes escurece {
+  to {
+    opacity: 0.75;
+  }
+}
+@keyframes acende {
+  from {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  55% {
+    opacity: 0.45;
+  }
+}
+@keyframes sai-de-lado {
+  to {
+    opacity: 0;
+    translate: calc(var(--rumo) * -60px) 0;
+  }
+}
+@keyframes entra-de-lado {
+  from {
+    opacity: 0;
+    translate: calc(var(--rumo) * 90px) 0;
+  }
 }
 ::view-transition-group(foto) {
   animation-duration: 0.36s;
@@ -953,130 +1077,130 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   text-transform: uppercase;
 }
 
-/* peças em grade */
+/* peças em grade: nome, detalhe e preço ficam juntos, ao lado da guitarra ou em cima dos outros produtos */
 .grade {
+  --vao: clamp(20px, 2.4vw, 44px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  padding: 0 calc(var(--lado) - 18px);
+  grid-template-columns: repeat(auto-fill, minmax(max(320px, 22%), 1fr));
+  gap: clamp(48px, 4vw, 72px) var(--vao);
+  padding: 0 var(--lado);
 }
 .grade--4 {
   grid-template-columns: repeat(4, 1fr);
 }
-.grade--amps {
-  grid-template-columns: repeat(3, 1fr);
+.peca {
+  container-type: inline-size;
 }
 .peca a {
-  container-type: inline-size;
   position: relative;
-  display: block;
-  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
   text-decoration: none;
 }
 .peca a::before {
-  inset: 14% 0 -5%;
-}
-.peca--guitarras a::before {
-  inset: 8% 0 -7% 16%;
+  inset: 22% 0 -8%;
 }
 .peca img {
-  position: absolute;
-  transition:
-    transform 0.35s var(--mola),
-    translate 0.35s var(--mola);
-}
-.peca--guitarras img {
-  height: 92%;
-  width: 46%;
-  max-width: none;
-  bottom: 4%;
-  right: 3%;
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-.peca--guitarras a:hover img {
-  translate: 0 -8px;
-}
-.peca--guitarras .peca__txt {
-  width: calc(51% - 18px);
-}
-.peca--pedais img,
-.peca--amplificadores img,
-.peca--acessorios img {
-  left: 50%;
-  top: 57%;
-  transform: translate(-50%, -50%);
+  position: relative;
   width: auto;
-  max-width: 66%;
-  max-height: 50%;
+  max-width: 68%;
+  height: 62cqi;
+  margin: auto auto 0;
+  object-fit: contain;
+  transition: translate 0.35s var(--mola);
 }
 .peca--amplificadores img {
-  max-width: 80%;
+  max-width: 84%;
 }
-.peca--pedais a:hover img,
-.peca--amplificadores a:hover img,
-.peca--acessorios a:hover img {
-  transform: translate(-50%, -50%) scale(1.07);
+.peca a:hover img {
+  translate: 0 -8px;
 }
-.peca--guitarras.alta img {
-  width: 62%;
+.peca--guitarras a {
+  flex-direction: row;
+  gap: 0;
+}
+.peca--guitarras a::before {
+  inset: 4% max(-8%, -1 * var(--lado)) -4% 42%;
+}
+.peca--guitarras img {
+  flex: 0 0 50%;
+  width: 50%;
+  max-width: none;
+  height: 108cqi;
+  margin: 0;
+  object-position: 50% 100%;
 }
 .peca__txt {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  left: 18px;
-  top: 16px;
-  width: 56%;
-  font-size: 15px;
+  flex: 1;
+  min-width: 0;
+  color: var(--cinza);
+  font-size: 16px;
   line-height: 1.35;
 }
-.peca__txt span {
-  display: block;
+.peca:not(.peca--guitarras) .peca__txt {
+  flex: none;
+}
+.peca__txt span + span::before {
+  content: ", ";
 }
 .peca__txt b {
-  text-wrap: balance;
   display: block;
+  margin-bottom: 8px;
+  color: var(--tinta);
+  font-size: clamp(18px, 6cqi, 25px);
   font-weight: 750;
-  font-size: clamp(18px, 7cqw, 23px);
-  line-height: 1.08;
-  margin-bottom: 7px;
+  line-height: 1.1;
   overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.peca__preco {
+  display: block;
+  margin-top: 14px;
+  color: var(--tinta);
+  font-size: clamp(17px, 5cqi, 21px);
 }
 .peca a:hover::before,
 .lado:hover::before,
 #prat button:hover::before {
   opacity: 1;
 }
-.peca:not(.peca--guitarras) .peca__txt {
-  width: auto;
-  right: 18px;
-}
-.peca__preco {
-  position: absolute;
-  z-index: 1;
-  left: 18px;
-  bottom: 14px;
-  font-size: 19px;
-}
 .peca a:focus-visible {
-  outline-offset: -5px;
+  outline-offset: 8px;
+}
+/* coluna estreita: o texto sobe e a guitarra fica embaixo, inteira */
+@container (max-width: 299px) {
+  .peca img {
+    max-width: 86%;
+    height: 84cqi;
+  }
+  .peca--guitarras a {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .peca--guitarras a::before {
+    inset: 30% 0 -4%;
+  }
+  .peca--guitarras .peca__txt {
+    flex: none;
+  }
+  .peca--guitarras img {
+    flex: none;
+    width: 100%;
+    height: 130cqi;
+    margin-top: auto;
+  }
+  .peca__txt {
+    font-size: 15px;
+  }
+  .peca__txt span + span {
+    display: none;
+  }
 }
 
-/* peça nova, ainda sem recorte: entra a foto inteira */
-.peca img.foto.foto.foto {
-  inset: auto 0 0;
-  width: 100%;
-  height: 72%;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  transform: none;
-}
-.peca a:has(img.foto) .peca__preco {
-  background: var(--papel);
-  left: 0;
-  bottom: 0;
-  padding: 8px 18px;
-}
 .palco__img img.foto.foto.foto {
   inset: 0;
   width: 100%;
@@ -1089,7 +1213,7 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
 
 /* acervo */
 .acervo__topo {
-  padding: 24px var(--lado) 0;
+  padding: 32px var(--lado) 0;
 }
 .acervo__topo h1 {
   margin-bottom: 18px;
@@ -1233,6 +1357,43 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
 .ligados button:hover {
   background: var(--verm);
 }
+/* no acervo a peça aparece mais que o filtro */
+@media (min-width: 901px) {
+  .acervo .campos {
+    flex-wrap: nowrap;
+    margin-top: 22px;
+  }
+  .acervo .campo {
+    flex: 0 1 220px;
+  }
+  .acervo .campo--busca {
+    flex-basis: 420px;
+  }
+  .acervo .campo:has([name="ordem"]) {
+    margin-left: auto;
+  }
+}
+@media (max-width: 900px) {
+  .acervo .campo--busca {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 374px) {
+  .acervo .campo:not(.campo--busca) {
+    flex-basis: calc(50% - 8px);
+  }
+}
+.acervo .campo > span {
+  color: var(--cinza);
+}
+.acervo .campo :is(input, select) {
+  border: 1px solid #77705f;
+  border-radius: 4px;
+  background: var(--chumbo);
+}
+.acervo .campo :is(input, select):hover {
+  border-color: var(--tinta);
+}
 .vazio {
   padding: 20px var(--lado) 80px;
 }
@@ -1241,7 +1402,7 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
 .palco {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  min-height: min(calc(100svh - var(--topo)), 860px);
+  min-height: min(calc(100svh - var(--topo) - 84px), 860px);
 }
 .palco__txt {
   padding: clamp(20px, 3vw, 44px) 0 clamp(28px, 4vw, 56px) var(--lado);
@@ -1313,12 +1474,15 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
 .giro.pega {
   cursor: grabbing;
 }
+.palco__img:not(.girando) :is(.giro__txt, .giro__zum) {
+  visibility: hidden;
+}
 .girando .giro {
   opacity: 1;
   pointer-events: auto;
 }
 .girando > img {
-  opacity: 0;
+  opacity: var(--repouso, 0);
 }
 .giro__txt {
   position: absolute;
@@ -1407,10 +1571,10 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   cursor: pointer;
 }
 /* as vizinhas de parede, uma de cada lado */
-.palco--guitarras:has(.lado) {
+.palco:has(.lado) {
   padding: 0 clamp(44px, 7vw, 104px);
 }
-.palco--guitarras:has(.lado) .palco__txt {
+.palco:has(.lado) .palco__txt {
   padding-left: clamp(20px, 3vw, 48px);
 }
 .palco {
@@ -1422,9 +1586,6 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   position: absolute;
   inset: 3% 0 -8%;
   background: var(--luz);
-}
-.palco__img img {
-  background: center/contain no-repeat;
 }
 .lado {
   position: absolute;
@@ -1480,10 +1641,6 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
 .lado:focus-visible img {
   opacity: 1;
 }
-.lado:hover img,
-.lado:focus-visible img {
-  opacity: 1;
-}
 .palco:not(.palco--guitarras) .palco__img img {
   bottom: auto;
   top: 50%;
@@ -1492,55 +1649,106 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   max-height: 78%;
   max-width: 82%;
 }
-.fotos {
-  padding-top: 6px;
+.palco__desce {
+  margin-top: 8px;
 }
-.fotos__trilho {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
+.sobre {
+  --foto: 4 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 40px clamp(32px, 5vw, 88px);
+  padding: 32px var(--lado) clamp(48px, 6vw, 88px);
 }
-.fotos__trilho button {
-  flex: none;
+.sobre--guitarras {
+  --foto: 3 / 4;
+}
+.sobre--acessorios {
+  --foto: 1;
+}
+.sobre h2 {
+  margin-bottom: 22px;
+}
+.sobre h3 {
+  margin: 40px 0 14px;
+  font-size: 22px;
+}
+.sobre__txt > p {
+  max-width: 62ch;
+  font-size: 18px;
+}
+.sobre__txt h2 + p {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.45;
+}
+.fotos__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fotos button {
+  position: relative;
+  aspect-ratio: var(--foto);
   padding: 0;
   border: 0;
   background: var(--chumbo);
-  scroll-snap-align: start;
+  overflow: hidden;
   cursor: zoom-in;
 }
-.fotos img {
-  height: min(64vh, 560px);
-  width: auto;
-  max-width: none;
+.fotos button:first-child {
+  grid-area: span 2 / span 2;
 }
-.fotos__nota .lk {
+:is(.fotos--1, .fotos--2, .fotos--4) button:first-child {
+  grid-column: 1 / -1;
+}
+/* foto única ou de referência entra inteira, sem corte e sem esticar demais */
+.fotos.fotos--inteiras button {
+  grid-area: auto;
+  aspect-ratio: auto;
+  background: none;
+}
+.fotos.fotos--inteiras img {
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  object-position: 0 100%;
+}
+.fotos--inteiras .fotos__grade {
+  grid-template-columns: 1fr;
+  max-width: 560px;
+}
+.fotos--inteiras.fotos--2 .fotos__grade {
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: 24px;
+}
+.fotos button[hidden] {
+  display: none;
+}
+.fotos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.25s;
+}
+.fotos button:hover img {
+  filter: brightness(1.12);
+}
+.fotos__mais {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0d0d0ba6;
   color: var(--tinta);
-  margin-left: 6px;
+  font-size: 20px;
+  font-weight: 700;
 }
 .fotos__nota {
-  padding: 12px var(--lado) 0;
-  font-size: 15px;
+  max-width: 62ch;
+  margin: 14px 0 0;
   color: var(--cinza);
-  margin: 0;
-}
-.leitura {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  gap: 40px clamp(32px, 6vw, 100px);
-  padding: clamp(40px, 5vw, 76px) var(--lado);
-  max-width: 1500px;
-}
-.leitura h2 {
-  margin-bottom: 22px;
-}
-.estado p {
-  max-width: 62ch;
-  font-size: 18px;
-}
-.historia p {
-  max-width: 62ch;
-  font-size: 18px;
+  font-size: 15px;
 }
 table {
   width: 100%;
@@ -1974,8 +2182,8 @@ html:has(.zoom[open]) {
   .rodape__grade {
     grid-template-columns: 1fr 1fr;
   }
-  .grade--4,
-  .grade--amps {
+  .grade,
+  .grade--4 {
     grid-template-columns: repeat(2, 1fr);
   }
   .palco {
@@ -1998,25 +2206,26 @@ html:has(.zoom[open]) {
   .palco__img::before {
     inset: 3% 0 0;
   }
-  .palco--guitarras:has(.lado) .palco__img::before {
-    inset: 3% 44px 0;
+  .palco:has(.lado) .palco__img::before {
+    inset: 3% 52px 0;
   }
-  .palco--guitarras:has(.lado) {
+  .palco:has(.lado) {
     padding: 0;
   }
-  .palco--guitarras:has(.lado) .palco__img img {
-    max-width: calc(100% - 100px);
+  .palco:has(.lado) .palco__img img {
+    max-width: calc(100% - 112px);
   }
-  .palco--guitarras.alta:has(.lado) .palco__img img {
-    width: calc(100% - 100px);
+  .palco.alta:has(.lado) .palco__img img {
+    width: calc(100% - 112px);
     height: auto;
     max-height: 92%;
   }
-  .palco--guitarras:has(.lado) .palco__txt {
+  .palco:has(.lado) .palco__txt {
     padding-left: var(--lado);
     z-index: 3;
   }
   .lado {
+    width: 52px;
     bottom: auto;
     height: min(58svh, 520px);
   }
@@ -2082,8 +2291,19 @@ html:has(.zoom[open]) {
   .barra .btn::after {
     right: 11px;
   }
-  .fotos img {
-    height: 420px;
+  /* no celular as fotos vêm logo depois da descrição, antes da ficha */
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sobre__txt {
+    display: contents;
+  }
+  .fotos {
+    margin-top: 20px;
+  }
+  .ficha {
+    order: 1;
   }
 }
 @media (max-width: 640px) {
@@ -2091,51 +2311,7 @@ html:has(.zoom[open]) {
     min-height: 0;
   }
   .grade {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 0 4px;
-  }
-  .peca a {
-    aspect-ratio: 3/5;
-  }
-  .peca .peca__txt {
-    left: 12px;
-    top: 12px;
-    width: auto;
-    right: 12px;
-    font-size: 14px;
-  }
-  .peca__txt b {
-    font-size: 18px;
-  }
-  .peca--guitarras .peca__txt span + span {
-    display: none;
-  }
-  .peca--guitarras a {
-    aspect-ratio: 10/21;
-  }
-  .peca--guitarras img,
-  .peca--guitarras.alta img {
-    height: calc(100% - 172px);
-    bottom: 44px;
-    width: calc(100% - 20px);
-    right: 10px;
-  }
-  .peca--amplificadores .peca__txt span + span,
-  .peca--pedais .peca__txt span + span {
-    display: none;
-  }
-  .peca:not(.peca--guitarras) a {
-    aspect-ratio: 10/19;
-  }
-  .peca:not(.peca--guitarras) img {
-    top: 65%;
-    max-height: 42%;
-  }
-  .peca__preco {
-    left: 12px;
-    bottom: 9px;
-    font-size: 16px;
-    z-index: 2;
+    gap: 44px 22px;
   }
   .campo {
     flex-basis: 28%;
@@ -2173,9 +2349,6 @@ html:has(.zoom[open]) {
   .campo--busca {
     flex-basis: 100%;
   }
-  .grade--amps .peca a {
-    aspect-ratio: 4/5;
-  }
   .rodape__grade {
     grid-template-columns: 1fr;
   }
@@ -2211,37 +2384,9 @@ html:has(.zoom[open]) {
   }
 }
 @media (max-width: 360px) {
-  .peca__txt b {
-    font-size: 17px;
-  }
   .mesa .ordem span {
     font-size: 15px;
     padding: 0 5px;
-  }
-  .peca__preco {
-    font-size: 14.5px;
-  }
-  .peca:not(.peca--guitarras) a {
-    aspect-ratio: 10/21;
-  }
-  .peca:not(.peca--guitarras) img {
-    top: 67%;
-    max-height: 39%;
-  }
-}
-@media (min-width: 641px) and (max-width: 1330px) {
-  .grade--4 .peca--guitarras a {
-    aspect-ratio: 1/2;
-  }
-  .grade--4 .peca--guitarras .peca__txt {
-    width: auto;
-    right: 18px;
-  }
-  .grade--4 .peca--guitarras img {
-    width: calc(100% - 30px);
-    right: 15px;
-    height: calc(100% - 190px);
-    bottom: 52px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

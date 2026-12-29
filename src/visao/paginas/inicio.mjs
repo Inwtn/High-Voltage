@@ -7,9 +7,9 @@ import { nomeDaFoto } from '../../modelo/peca.mjs';
 const CATALOGO = 'Explorar catálogo completo';
 const EM_PE = [960, 1280];
 const PASSOS = [
-  ['Separe', 'Abra o catálogo e toque em “Separar para tocar” nas guitarras, pedais e amplificadores que quer conhecer.'],
-  ['Escolha o dia', 'Marque o dia e o horário em que você pode vir.'],
-  ['Combine', 'Mande a lista pelo WhatsApp. A visita fica marcada quando a loja responder.'],
+  ['Separe o que quer tocar', 'No catálogo, toque em “Separar para tocar” em cada peça.'],
+  ['Escolha o dia e a hora', 'Diga quando fica bom para você.'],
+  ['Mande pelo WhatsApp', 'A mensagem já vai escrita. A visita fica marcada quando a loja responder.'],
 ];
 
 const botao = (url, texto, classe = '') => `<a class="btn${classe}" href="${url}">${texto}</a>`;
@@ -18,8 +18,8 @@ const retrato = (foto, alt, medida, classe = '') =>
 
 const estudio = acervo => `
 <section class="estudio" aria-labelledby="t-estudio">${cenaDoEstudio(acervo)}
-<div class="estudio__txt">${cartaz(acervo.letras, 'h1', 'Entre no estúdio', { altura: .42, linhas: 2, teto: 40, id: 't-estudio' })}
-<p>Guitarras Custom Shop e vintage, amplificadores valvulados e luthieria na mesma loja. Em Pinheiros, desde ${acervo.loja.desde}.</p>
+<div class="estudio__txt">${cartaz(acervo.letras, 'h1', 'Guitarras vintage e Custom Shop', { altura: .55, linhas: 3, teto: 40, id: 't-estudio' })}
+<p>Pedais, amplificadores valvulados e luthieria no mesmo lugar. Loja em Pinheiros, São Paulo, desde ${acervo.loja.desde}.</p>
 <div class="acoes">${botao('catalogo.html', CATALOGO)}${botao('visita.html', 'Marcar uma visita', ' btn--linha')}</div></div></section>`;
 
 const ambiente = (letras, { id, classe = '', titulo, altura = .5, fotos, texto, acoes }) =>
@@ -38,11 +38,11 @@ const luthieria = ({ loja, letras }) => ambiente(letras, {
 const venda = ({ letras }) => ambiente(letras, {
   id: 'venda',
   classe: ' ambiente--vira',
-  titulo: 'Sua guitarra está parada?',
+  titulo: 'Quer vender sua guitarra?',
   fotos: retrato('fotos/hvg-0031-1', 'Telecaster dentro do estojo de pelúcia vermelha, com a parede de guitarras da loja ao fundo', EM_PE)
     + retrato('fotos/hvg-0037-1', 'Les Paul no estojo aberto, dentro da loja', EM_PE, ' retrato--menor'),
-  texto: '<p>A loja compra e recebe em consignação. Conte a marca, o modelo e o estado.</p>',
-  acoes: botao('vender.html', 'Oferecer a minha'),
+  texto: '<p>A gente compra ou vende para você em consignação. É só dizer a marca, o modelo e o estado dela.</p>',
+  acoes: botao('vender.html', 'Vender minha guitarra'),
 });
 
 function aLoja({ loja, letras }) {
@@ -60,7 +60,7 @@ function aLoja({ loja, letras }) {
 }
 
 const fecho = ({ loja }) =>
-  `<section class="fecho" aria-label="Catálogo">${botao('catalogo.html', CATALOGO)}<p>Pix com ${Math.round(loja.descontoPix * 100)}% de desconto ou cartão em até ${loja.parcelas}x sem juros.</p><small>A cena do topo é um cenário em 3D com instrumentos do catálogo. As outras fotos são da loja.</small></section>`;
+  `<section class="fecho" aria-label="Catálogo">${botao('catalogo.html', CATALOGO)}<p>${Math.round(loja.descontoPix * 100)}% de desconto no Pix ou até ${loja.parcelas}x sem juros no cartão.</p><small>A cena do topo é um cenário em 3D com instrumentos do catálogo. As outras fotos são da loja.</small></section>`;
 
 const dadosDaLoja = ({ horario: { semana, sabado }, ...loja }) => ({
   '@context': 'https://schema.org',

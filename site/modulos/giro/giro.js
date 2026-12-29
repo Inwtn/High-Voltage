@@ -21,6 +21,15 @@ async function buscarMalha() {
   return lerMalha(await new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
+async function abrirFoto() {
+  await foto.decode();
+  return createImageBitmap(foto, { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' });
+}
+
+// se a foto da peça for trocada por outra de proporção diferente, o volume segue com a textura dele
+const encaixa = ({ larguraDaFoto, alturaDaFoto }, { width, height }) =>
+  Math.abs(width * alturaDaFoto / (height * larguraDaFoto) - 1) < .01;
+
 async function buscarImagem(arquivo) {
   const imagem = await (await buscar(arquivo)).blob();
   return createImageBitmap(imagem, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
@@ -31,7 +40,6 @@ class Visor {
   #quadroPedido = 0;
   #quadroAnterior = 0;
   #visivel = true;
-  #usado = false;
 
   async montar() {
     this.tela = criar('canvas', { class: 'giro' });
@@ -39,7 +47,8 @@ class Visor {
       antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power',
     });
     if (!gl) return;
-    const [malha, ...imagens] = await Promise.all([buscarMalha(), buscarImagem('frente.webp'), buscarImagem('verso.webp')]);
+    const [malha, ...imagens] = await Promise.all([buscarMalha(), buscarImagem('frente.webp'), buscarImagem('verso.webp'), abrirFoto()]);
+    malha.fotoEncaixa = encaixa(malha, imagens.at(-1));
     this.malha = malha;
     this.camera = new Camera(malha);
     this.cena = criarCena(gl, malha, imagens, { bracoCortado: casa.closest('.alta') });
@@ -49,9 +58,6 @@ class Visor {
     this.medir();
     this.desenhar();
     casa.classList.add('girando');
-    if (calmo || this.#usado) return;
-    this.camera.inicioDaAbertura = performance.now() + 350;
-    this.acordar();
   }
 
   #criarControles() {
@@ -127,6 +133,7 @@ class Visor {
 
   desenhar() {
     this.cena.desenhar(this.camera);
+    casa.style.setProperty('--repouso', this.camera.repouso);
     if (!this.outroLado) return;
     const texto = this.camera.deCostas ? 'Ver a frente' : 'Ver o verso';
     if (this.outroLado.textContent !== texto) this.outroLado.textContent = texto;
@@ -138,7 +145,7 @@ class Visor {
       this.#quadroPedido = 0;
       const segundos = Math.min(.05, (agora - this.#quadroAnterior) / 1000 || .016);
       this.#quadroAnterior = agora;
-      const continua = this.camera.avancar(agora, segundos);
+      const continua = this.camera.avancar(segundos);
       this.desenhar();
       if (continua) this.acordar();
     });
@@ -157,7 +164,6 @@ class Visor {
     this.mais.disabled = zoomAlvo >= ZOOM_MAXIMO - .01;
     this.menos.disabled = zoomAlvo <= 1;
     if (zoomAlvo > 1) {
-      this.camera.inicioDaAbertura = 0;
       this.#dispensarDica();
     }
   }
@@ -168,7 +174,6 @@ class Visor {
   }
 
   #dispensarDica() {
-    this.#usado = true;
     this.dica.classList.add('ja');
   }
 
