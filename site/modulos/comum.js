@@ -1,0 +1,111 @@
+import { $, $$ } from './dom.js';
+import { agoraEmSaoPaulo, calmo, loja, SUAVE } from './base.js';
+import { separadas } from './separadas.js';
+
+function ligarMenu() {
+  const topo = $('.topo');
+  const botao = $('.topo__menu');
+  botao.addEventListener('click', () => botao.setAttribute('aria-expanded', topo.classList.toggle('aberto')));
+  $$('.topo nav a').forEach(link => link.addEventListener('click', () => {
+    topo.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+function mostrarSeparadas() {
+  const quantas = separadas.todas().length;
+  $$('[data-conta]').forEach(conta => {
+    conta.textContent = quantas;
+    conta.parentElement.classList.toggle('tem', quantas > 0);
+  });
+  $$('[data-sep]').forEach(botao => {
+    const { sep: codigo, antes, depois } = botao.dataset;
+    const separada = separadas.tem(codigo);
+    botao.setAttribute('aria-pressed', separada);
+    $('span', botao).textContent = separada ? depois : antes;
+  });
+}
+
+const centro = area => ({ x: area.left + area.width / 2, y: area.top + area.height / 2 });
+
+function voarAteOTopo(botao) {
+  const conta = $('.topo [data-conta]');
+  const foto = $('.palco__img img, .perto__foto img', botao.closest('.palco, .perto') || document);
+  if (calmo || !conta || !foto) return;
+  const de = foto.getBoundingClientRect();
+  if (de.bottom < 0 || de.top > innerHeight) return;
+  const [saida, chegada] = [centro(de), centro(conta.getBoundingClientRect())];
+  const trajeto = `translate(${chegada.x - saida.x}px,${chegada.y - saida.y}px)`;
+
+  const copia = foto.cloneNode();
+  copia.removeAttribute('loading');
+  copia.alt = '';
+  copia.setAttribute('aria-hidden', 'true');
+  copia.style.cssText = `position:fixed;z-index:60;left:${de.left}px;top:${de.top}px;width:${de.width}px;height:${de.height}px;max-width:none;max-height:none;margin:0;transform:none;pointer-events:none;object-fit:contain`;
+  document.body.append(copia);
+  copia.animate([
+    { transform: 'none', opacity: 1 },
+    { opacity: 1, offset: .75 },
+    { transform: `${trajeto} scale(${Math.min(.12, 60 / de.height)})`, opacity: 0 },
+  ], { duration: 620, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.finally(() => {
+    copia.remove();
+    conta.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }],
+      { duration: 260, easing: SUAVE },
+    );
+  });
+}
+
+function ligarBotoesDeSeparar() {
+  document.addEventListener('click', evento => {
+    const botao = evento.target.closest('[data-sep]');
+    if (!botao) return;
+    const { sep: c, nome: n, preco, url: u, img: i } = botao.dataset;
+    if (separadas.tem(c)) return separadas.tirar(c);
+    voarAteOTopo(botao);
+    separadas.incluir({ c, n, p: Number(preco) || 0, u, i });
+  });
+}
+
+function textoDeHoje() {
+  const { semana, sabado } = loja;
+  const sempre = `Segunda a sexta, ${semana.abre}h às ${semana.fecha}h. Sábado, ${sabado.abre}h às ${sabado.fecha}h.`;
+  const agora = agoraEmSaoPaulo();
+  const { abre, fecha } = loja.horarioDoDia(agora.getDay());
+  if (agora.getDay() === 0) return `Domingo não abre. ${sempre}`;
+  if (agora.getHours() < abre) return `Hoje abre às ${abre}h e vai até ${fecha}h.`;
+  return agora.getHours() < fecha ? `Hoje até ${fecha}h.` : `Já fechou por hoje. ${sempre}`;
+}
+
+function mostrarHorarioDeHoje() {
+  const hoje = $('[data-hoje]');
+  if (hoje) hoje.textContent = `${textoDeHoje()} Em feriado, confirme no WhatsApp.`;
+}
+
+/** Clicar no ponteiro do botão giratório passa para a próxima opção. */
+function ligarBotoesGiratorios() {
+  $$('.knob__pega').forEach(ponteiro => ponteiro.addEventListener('click', () => {
+    const opcoes = $$('input', ponteiro.closest('.ordem'));
+    opcoes[(opcoes.findIndex(opcao => opcao.checked) + 1) % opcoes.length].click();
+  }));
+}
+
+/** A foto grande começa a baixar quando o dedo ou o mouse encosta na peça. */
+function adiantarFotosGrandes() {
+  const pedidas = new Set();
+  const adiantar = ({ target }) => {
+    const imagem = target.closest?.('.vaga,.peca a,.lado')?.querySelector('img');
+    const grande = imagem?.src.replace(/-p\.webp$/, '.webp');
+    if (!grande || pedidas.has(grande)) return;
+    pedidas.add(grande);
+    new Image().src = grande;
+  };
+  for (const tipo of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(tipo, adiantar, { passive: true });
+}
+
+ligarMenu();
+ligarBotoesDeSeparar();
+mostrarHorarioDeHoje();
+ligarBotoesGiratorios();
+adiantarFotosGrandes();
+separadas.aoMudar(mostrarSeparadas);

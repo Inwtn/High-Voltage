@@ -35,6 +35,17 @@ Abra `dados/produtos.json`, ache a peça pelo `codigo`, mude `preco` e rode `nod
 
 `node construir.mjs` refaz as páginas em `site/`. `node servir.mjs` mostra o site em http://localhost:4173.
 
+### Como o código se divide
+
+- `src/modelo/`: os dados e as regras. Não conhece HTML nem HTTP.
+- `src/visao/`: transforma os dados em HTML. Cada página é uma função em `paginas/`.
+- `src/controle/`: liga os dois. `gerador.mjs` escreve o site, `servidor.mjs` atende os pedidos e `painel.mjs` tem as ações do painel.
+- `src/publicacao/`: o envio para o GitHub.
+- `site/modulos/`: o que roda no navegador, um arquivo por assunto. `dom.js` serve ao site e ao painel.
+- `painel/`: a tela do painel, um arquivo por parte.
+
+Os arquivos da raiz (`construir.mjs`, `servir.mjs`, `no-github.mjs`) só dão a partida. As páginas precisam do servidor: abertas direto da pasta, com dois cliques, os scripts não rodam.
+
 ### Pôr uma peça nova sem o painel
 
 1. Copie o bloco de uma peça parecida em `dados/produtos.json` e troque os dados. `codigo` e `slug` não podem repetir. Quanto menor o `pos`, mais no começo a peça aparece em Novidades.
@@ -53,7 +64,7 @@ Isso basta para uma guitarra. Para as outras peças e para os filtros:
 
 ### Guitarra que gira e aproxima
 
-Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Quem desenha é `site/giro.js`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.
+Na página da peça, a guitarra gira quando existe a pasta `site/giro/<codigo>/` com três arquivos: `frente.webp`, `verso.webp` e `malha.bin` (o volume, compactado). Quem desenha é `site/modulos/giro/`. Sem a pasta, ou num navegador sem WebGL, fica a foto parada. Todas as 36 guitarras de hoje têm.
 
 - Girar: arrastar com o mouse ou com o dedo, ou as setas do teclado.
 - Zoom: roda do mouse (com a página no topo), dois dedos no celular, clique duplo, os botões + e − ou as teclas + − 0. Com zoom, arrastar para cima ou para baixo desliza pela guitarra, e Shift + arrastar leva para qualquer lado.
@@ -65,11 +76,11 @@ As duas faces vêm das fotos da loja. A espessura, a lateral e o relevo das peç
 
 ### Como o Publicar funciona
 
-`publicar.mjs` faz um commit só no repositório de `dados/publicar.json`. `sincronizar.mjs` junta os dois painéis. `no-github.mjs` roda dentro do GitHub, no lugar do gerador antigo, quando alguém salva uma peça em `/admin/`.
+`src/publicacao/publicador.mjs` faz um commit só no repositório de `dados/publicar.json`. `src/modelo/sincronizacao.mjs` junta os dois painéis. `no-github.mjs` roda dentro do GitHub, no lugar do gerador antigo, quando alguém salva uma peça em `/admin/`.
 
 ### Visual
 
-Tudo fica em `site/estilo.css`; as cores estão nas primeiras linhas. Os títulos usam a Rye (da Sorkin Type), com sombra vinho; todo o resto usa a Rokkitt (de Vernon Adams). As duas vieram do Google Fonts, são livres para uso comercial (SIL Open Font License) e ficam em `site/fontes/`. O painel continua com a Special Gothic (`sg.woff2`). `dados/letras.json` guarda a largura de cada letra da Rye: é com isso que o gerador deixa as linhas de um título com a mesma largura. Para um título maior ou menor, mude `--larg`; a cor da letra é `--titulo` e a da sombra é `--somb`. Os controles imitam um amplificador e são feitos em `construir.mjs`: `seletor()` é o botão giratório (aceita 3 ou 4 opções) e `chave` é a chavinha do "Separar para tocar"; a placa de latão dos botões é só estilo (`.btn`).
+O visual do site fica em `site/estilo.css`, e o que ele divide com o painel, em `site/global.css`; as cores estão nas primeiras linhas. Os títulos usam a Rye (da Sorkin Type), com sombra vinho; todo o resto usa a Rokkitt (de Vernon Adams). As duas vieram do Google Fonts, são livres para uso comercial (SIL Open Font License) e ficam em `site/fontes/`. O painel continua com a Special Gothic (`sg.woff2`). `dados/letras.json` guarda a largura de cada letra da Rye: é com isso que o gerador deixa as linhas de um título com a mesma largura. Para um título maior ou menor, mude `--larg`; a cor da letra é `--titulo` e a da sombra é `--somb`. Os controles imitam um amplificador e são feitos em `src/visao/`: `seletor()`, em `componentes.mjs`, é o botão giratório (aceita 3 ou 4 opções) e `CHAVINHA`, em `desenhos.mjs`, é a chavinha do "Separar para tocar"; a placa de latão dos botões é só estilo (`.btn`).
 
 A parede da página inicial tem cerca de nove guitarras por fila. Cada guitarra ganha o espaço da largura dela, com um respiro entre elas, e aparece inteira; para isso ela precisa da foto sem fundo, que se põe pelo painel. Sem ela, entra a foto normal, também sem corte.
 
