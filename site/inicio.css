@@ -1,0 +1,473 @@
+/* Botões da Home: lisos, sem enfeite. Cheio para a ação principal, contorno para a segunda. */
+.btn:where(:not(.topo__tudo)) {
+  min-height: 60px;
+  padding: 14px 30px;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--tinta);
+  color: #0d0d0b;
+  box-shadow: none;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.btn:where(:not(.topo__tudo))::before,
+.btn:where(:not(.topo__tudo))::after {
+  display: none;
+}
+.btn:where(:not(.topo__tudo)):hover {
+  filter: none;
+  border-color: #fff;
+  background: #fff;
+}
+.btn:where(:not(.topo__tudo)):active {
+  translate: none;
+  filter: none;
+  border-color: #cfc6b2;
+  background: #cfc6b2;
+}
+.btn--linha {
+  border-color: #ece6d88c;
+  background: #0d0d0b99;
+  color: var(--tinta);
+}
+.btn--linha:is(:hover, :active) {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: #0d0d0b;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.estudio {
+  position: relative;
+  --tela: clamp(540px, calc(100svh - var(--topo)), 1300px);
+  height: max(var(--tela), 54vw);
+}
+/* o piso escurece até a cor da página: não existe linha entre o estúdio e o que vem depois */
+.estudio__quadro::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(#0d0d0b00, #0d0d0b4d 35%, #0d0d0bc2 70%, #0d0d0b 97%);
+  pointer-events: none;
+}
+.estudio__quadro {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+.estudio__cena {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: max(100cqw, 177.78cqh);
+  aspect-ratio: 16 / 9;
+}
+.estudio__cena :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.estudio__cena canvas {
+  opacity: 0;
+}
+.estudio__cena canvas.pronta {
+  opacity: 1;
+}
+/* as luzes acendem quando a página abre */
+.estudio__cena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #070605;
+  opacity: 0;
+  pointer-events: none;
+  animation: acender 1.7s linear;
+}
+@keyframes acender {
+  0% {
+    opacity: 0.86;
+  }
+  14% {
+    opacity: 0.84;
+  }
+  17% {
+    opacity: 0.45;
+  }
+  22% {
+    opacity: 0.74;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  44% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.46;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.estudio__txt {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--lado) * 1.4);
+  top: calc(var(--tela) * 0.54);
+  translate: 0 -50%;
+  width: min(33vw, 560px);
+}
+.estudio__txt p {
+  margin: 26px 0 32px;
+  max-width: 34ch;
+  font-size: clamp(19px, 1.45vw, 24px);
+  line-height: 1.4;
+  text-shadow: 0 1px 12px #000;
+}
+@media (min-width: 1100px) {
+  .estudio__txt .btn {
+    width: min(100%, 340px);
+    padding-inline: 16px;
+  }
+}
+
+.ponto {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--l);
+  height: var(--a);
+  color: var(--tinta);
+  text-decoration: none;
+}
+.ponto span {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(100% + 18px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 270px;
+  padding: 10px 18px 12px;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: #0d0d0b;
+  font-size: 19px;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.ponto--chao span {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.ponto b {
+  display: block;
+  font-weight: 750;
+}
+.ponto:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.ponto:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+/* fotos reais, cada uma no máximo no tamanho em que continua nítida */
+.ambiente {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  max-width: 1640px;
+  margin-inline: auto;
+  padding: clamp(40px, 4vw, 76px) calc(var(--lado) * 1.4);
+}
+#luthieria {
+  position: relative;
+  padding-top: 0;
+}
+.ambiente--vira {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.ambiente--vira .par {
+  order: 1;
+}
+.par {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(14px, 1.6vw, 28px);
+}
+.retrato {
+  display: block;
+  min-width: 0;
+  flex: 0 1 480px;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.retrato--larga {
+  flex: 0 1 800px;
+}
+.retrato--menor {
+  flex: 0 1 330px;
+  margin-top: clamp(48px, 9vw, 170px);
+}
+.ambiente .cartaz {
+  --larg: 480px;
+}
+.ambiente p {
+  margin: 24px 0 32px;
+  max-width: 40ch;
+  font-size: clamp(19px, 1.45vw, 23px);
+  line-height: 1.45;
+}
+.endereco {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+.endereco p {
+  margin-block: 24px 0;
+}
+.endereco .hoje {
+  margin-top: 4px;
+  font-weight: 700;
+}
+.endereco h3 {
+  margin: 34px 0 14px;
+  font-size: 25px;
+  font-weight: 750;
+}
+.endereco ol {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.endereco li {
+  position: relative;
+  max-width: 54ch;
+  padding-left: 46px;
+  font-size: 19px;
+  line-height: 1.4;
+  counter-increment: passo;
+}
+.endereco li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -3px;
+  color: var(--titulo);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+.endereco li b {
+  display: block;
+  font-size: 21px;
+}
+.fecho {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: 20px var(--lado) clamp(72px, 8vw, 120px);
+  text-align: center;
+}
+.fecho .btn {
+  min-height: 72px;
+  padding-inline: 48px;
+  font-size: 23px;
+}
+.fecho p {
+  margin: 0;
+  font-size: 20px;
+}
+.fecho small {
+  max-width: 60ch;
+  color: var(--cinza);
+  font-size: 17px;
+}
+
+/* a luz acende em cada foto quando ela chega, e as duas andam em ritmos diferentes com a rolagem */
+.revela .retrato {
+  filter: brightness(0.1);
+  transition: filter 1.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.revela .retrato--menor {
+  transition-delay: 0.3s;
+}
+.revela .chegou .retrato {
+  filter: none;
+}
+@supports (animation-timeline: view()) {
+  .revela .retrato {
+    animation: flutuar linear both;
+    animation-timeline: view();
+  }
+  .revela .retrato--menor {
+    --passo: 70px;
+  }
+  @media (max-width: 900px) {
+    .revela .retrato {
+      animation: none;
+    }
+  }
+}
+@keyframes flutuar {
+  from {
+    translate: 0 var(--passo, 24px);
+  }
+  to {
+    translate: 0 calc(var(--passo, 24px) * -1);
+  }
+}
+.revela :is(.ambiente__txt > *, .fecho > *) {
+  opacity: 0;
+  transition: opacity 0.8s 0.35s;
+}
+.revela .ambiente__txt > :nth-child(n + 2) {
+  transition-delay: 0.55s;
+}
+.revela .ambiente__txt > .acoes {
+  transition-delay: 0.75s;
+}
+.revela .chegou .ambiente__txt > *,
+.revela .fecho.chegou > * {
+  opacity: 1;
+}
+
+.atalho {
+  position: fixed;
+  z-index: 30;
+  right: var(--lado);
+  bottom: 24px;
+  min-height: 52px;
+  padding: 10px 24px;
+  font-size: 18px;
+  box-shadow: 0 6px 24px #000a;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s,
+    background-color 0.15s;
+}
+.atalho.visivel {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* janela mais quadrada: a cena fica em cima e o texto embaixo */
+@media (max-width: 900px), (max-aspect-ratio: 7/5) {
+  .estudio {
+    height: auto;
+  }
+  .estudio__quadro {
+    position: relative;
+    inset: auto;
+    height: min(62vw, 60svh);
+  }
+  .estudio__txt {
+    position: relative;
+    left: 0;
+    top: 0;
+    translate: none;
+    width: auto;
+    padding: 30px var(--lado) 52px;
+  }
+  .estudio__txt .cartaz {
+    --larg: min(100%, 420px);
+  }
+  .estudio__txt p {
+    max-width: 52ch;
+    margin: 18px 0 24px;
+  }
+}
+@media (max-width: 900px) {
+  .ambiente,
+  .ambiente--vira {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ambiente--vira .par {
+    order: 0;
+  }
+  .ambiente {
+    gap: 28px;
+    padding: 36px var(--lado) 56px;
+  }
+  .par {
+    justify-content: flex-start;
+  }
+  .atalho {
+    bottom: 16px;
+  }
+}
+@media (max-width: 699px) {
+  .atalho {
+    inset-inline: var(--lado);
+  }
+  .estudio__quadro {
+    height: min(133.33vw, 46svh);
+  }
+  .estudio__cena {
+    right: 50%;
+    translate: 50% 0;
+    width: max(100cqw, 75cqh);
+    aspect-ratio: 3 / 4;
+  }
+  .ponto {
+    left: var(--cx);
+    top: var(--cy);
+    width: var(--cl);
+    height: var(--ca);
+  }
+  .ponto--largo {
+    display: none;
+  }
+  .estudio__txt {
+    padding: 18px var(--lado) 48px;
+  }
+  .estudio__txt .cartaz {
+    --larg: min(100%, 250px);
+  }
+  .estudio__txt p {
+    margin: 12px 0 18px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .acoes .btn,
+  .fecho .btn {
+    width: 100%;
+    padding-inline: 16px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 699px) and (max-height: 640px) {
+  .estudio__quadro {
+    height: 37svh;
+  }
+  .estudio__cena {
+    translate: 50% -8%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estudio__cena::after {
+    animation: none;
+  }
+}

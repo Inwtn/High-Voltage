@@ -81,12 +81,12 @@ const liga = async () => {
 };
 
 const cenas = {
-  async parede() {
-    await dorme(1600); await legenda('Gire o botão e a parede se arruma');
-    for (const n of [1, 2, 3, 0]) { await clica(pg.locator('.ordem label').nth(n), n === 1 ? 1100 : 520); await dorme(1150); }
+  async estudio() {
+    await dorme(2600); await legenda('Mexa o mouse e o estúdio acompanha');
+    for (const x of [1300, 260]) { await move(x, 330, 1300); await dorme(500); }
     await legenda('Passe o mouse e a guitarra acende');
-    for (const n of [4, 6, 8]) { await aponta(pg.locator('.vaga').nth(n), 650, .5, .6); await dorme(650); }
-    await legenda(''); await abrePagina(pg.locator('.vaga[href*="les-paul-59"]').first(), 700);
+    for (const n of [0, 1, 3]) { await aponta(pg.locator('.ponto').nth(n), 650, .5, .6); await dorme(900); }
+    await legenda(''); await abrePagina(pg.locator('.ponto[href*="les-paul-59"]'), 700);
   },
   async guitarra() {
     await pg.locator('.palco__img.girando').waitFor({ timeout: 15000 }); await dorme(900); await legenda('Arraste e veja de todos os lados', 'lado');
@@ -99,7 +99,7 @@ const cenas = {
     await legenda('Gostou? Separe para tocar na loja', 'lado'); await clica(pg.locator('.palco__txt .sep'), 800); await dorme(1800); await legenda('');
   },
   async catalogo() {
-    await abrePagina(pg.locator('#menu a', { hasText: 'Guitarras' }).first(), 800); await dorme(900); await legenda('Filtre por cor, marca ou preço');
+    await clica(pg.locator('.topo__cat summary'), 800); await dorme(500); await abrePagina(pg.locator('#menu a', { hasText: 'Guitarras' }).first(), 600); await dorme(900); await legenda('Filtre por cor, marca ou preço');
     for (const c of ['Azul', 'Natural']) { await clica(pg.locator('.amostras label', { hasText: c }), 700); await dorme(1200); }
     await legenda('');
   },
@@ -118,10 +118,9 @@ const cenas = {
     await pg.route('**/__celular', r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!DOCTYPE html><title>No celular</title><style>@font-face{font-family:Rokkitt;src:url(/fontes/rokkitt.woff2);font-weight:100 900}
       body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0b}iframe{width:390px;height:min(760px,100vh - 60px);border:9px solid #2b2824;border-radius:42px;background:#0d0d0b;box-shadow:0 0 0 2px #4a453d}</style><iframe src="/"></iframe>` }));
     await pg.goto(SITE + '__celular'); const quadro = () => pg.frames().find(f => f !== pg.mainFrame()), f = pg.frameLocator('iframe');
-    await f.locator('.vaga').first().waitFor(); await semBarra(f); await dorme(1200); await legenda('No celular também', 'meio');
-    await rola(620, 1700, quadro()); await dorme(500);
-    const v = f.locator('.vaga[href*="gretsch-chet"]').first(); await v.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await dorme(1000);
-    await clica(v, 700); await f.locator('.palco__img.girando').waitFor({ timeout: 15000 }); await semBarra(f); await dorme(500);
+    await f.locator('.estudio').waitFor(); await semBarra(f); await dorme(1200); await legenda('No celular também', 'meio');
+    await rola(900, 1900, quadro()); await dorme(900); await rola(0, 1300, quadro()); await dorme(500);
+    await clica(f.locator('.ponto').nth(2), 700); await f.locator('.palco__img.girando').waitFor({ timeout: 15000 }); await semBarra(f); await dorme(500);
     await aponta(f.locator('canvas.giro'), 500, .42, .6); await arrasta(130, 0, 1200); await arrasta(-190, 0, 1500); await dorme(700);
     await rola(330, 1200, quadro()); await dorme(1200); await legenda('');
   },

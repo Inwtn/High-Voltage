@@ -32,10 +32,17 @@
     rgb(217 205 189/0.012) 92%,
     transparent
   );
-  --topo: 64px;
+  --topo: 76px;
+  --piloto: radial-gradient(circle at 36% 30%, #7d2a20, #2f0d09 70%);
+  --piloto-acesa: radial-gradient(circle at 36% 30%, #ffe3cf, #ff4a26 50%, #b81606);
   --mola: cubic-bezier(0.2, 0.8, 0.2, 1);
   --lado: clamp(16px, 3vw, 44px);
   color-scheme: dark;
+}
+@media (max-width: 640px) {
+  :root {
+    --topo: 66px;
+  }
 }
 .cartaz-claro {
   --titulo: #1a1713;
@@ -77,7 +84,6 @@ h2 {
   text-wrap: balance;
 }
 /* a letra de cartaz fica só nos títulos; nomes, menu, botões e preços vão na Rokkitt */
-.vaga__tag,
 .lado__tag,
 .peca__preco,
 .dias b,
@@ -121,9 +127,6 @@ h2 {
   }
   .cartaz {
     --larg: min(400px, 84%);
-  }
-  .parede__topo h1 {
-    --larg: min(330px, 84%);
   }
 }
 p {
@@ -195,21 +198,33 @@ legend {
   text-decoration: none;
   cursor: pointer;
 }
-/* placa de latão escovado presa com dois parafusos, como a do painel do amplificador */
+/* placa de latão escovado presa com dois parafusos; tem espessura e afunda ao apertar */
 .btn {
   --chapa: #dcc083, #c6a361 45%, #ae8a48;
   --fenda: #2a2010;
   --paraf: #f3e6c4, #8d7038;
+  --lateral: #6a5026;
+  --base: #171005;
+  min-height: 56px;
+  padding: 12px 42px;
+  border-radius: 4px;
+  background:
+    linear-gradient(105deg, #0000 38%, #fffbe880 50%, #0000 62%) 130% 0 / 260% 100% no-repeat,
+    repeating-linear-gradient(0deg, #ffffff12 0 1px, #0000 1px 3px),
+    linear-gradient(180deg, var(--chapa));
   color: #1a1408;
-  border-radius: 3px;
-  background: repeating-linear-gradient(0deg, #ffffff0d 0 1px, #0000 1px 3px), linear-gradient(180deg, var(--chapa));
   box-shadow:
-    inset 0 1px 0 #fff3cf99,
-    inset 0 -1px 0 #0006,
-    0 2px 6px #0009;
+    inset 0 1px 0 #fff6d8cc,
+    inset 0 -1px 0 #0005,
+    0 5px 0 var(--lateral),
+    0 5px 0 1.5px var(--base),
+    0 14px 20px -4px #000c;
+  font-size: 19px;
+  white-space: nowrap;
   transition:
-    filter 0.15s,
-    translate 0.1s;
+    translate 0.16s,
+    box-shadow 0.16s,
+    background-position 0.55s var(--mola);
 }
 .btn::before,
 .btn::after {
@@ -226,11 +241,11 @@ legend {
   box-shadow: 0 0 0 1px #0005;
 }
 .btn::before {
-  left: 12px;
+  left: 14px;
   --r: 35deg;
 }
 .btn::after {
-  right: 12px;
+  right: 14px;
   --r: 110deg;
 }
 .btn svg {
@@ -239,24 +254,40 @@ legend {
   flex: none;
 }
 .btn:hover {
-  filter: brightness(1.1);
+  background-position:
+    -40% 0,
+    0 0,
+    0 0;
 }
 .btn:active {
-  translate: 0 1px;
-  filter: brightness(0.94);
+  translate: 0 4px;
+  box-shadow:
+    inset 0 2px 4px #0006,
+    inset 0 -1px 0 #fff3,
+    0 1px 0 var(--lateral),
+    0 1px 0 1.5px var(--base),
+    0 3px 6px -2px #000c;
 }
 /* no papel creme a chapa é preta */
 .cartaz-claro .btn {
-  --chapa: #38342f, #211e1b 45%, #141210;
+  --chapa: #3d3833, #25211d 45%, #171412;
   --fenda: #0d0d0b;
-  --paraf: #e9e4da, #77716a;
+  --lateral: #0b0a08;
+  --base: #57482c;
   color: #ece6d8;
   box-shadow:
-    inset 0 1px 0 #fff3,
-    0 2px 5px #0005;
+    inset 0 1px 0 #ffffff2e,
+    inset 0 0 0 1px #c6a36140,
+    0 5px 0 var(--lateral),
+    0 5px 0 1.5px var(--base),
+    0 14px 20px -4px #000a;
 }
-.cartaz-claro .btn:hover {
-  filter: brightness(1.35);
+.cartaz-claro .btn:active {
+  box-shadow:
+    inset 0 2px 5px #000a,
+    inset 0 0 0 1px #c6a36140,
+    0 1px 0 var(--lateral),
+    0 1px 0 1.5px var(--base);
 }
 /* chavinha de metal: para cima, está separada, e a luz acende */
 .sep {
@@ -320,7 +351,7 @@ legend {
   align-items: center;
 }
 
-/* topo */
+/* cabeçalho: painel de amplificador, com uma luz piloto em cada item */
 .topo {
   position: sticky;
   top: 0;
@@ -328,9 +359,13 @@ legend {
   height: var(--topo);
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
   padding: 0 var(--lado);
-  background: var(--papel);
+  background: linear-gradient(#24211d, #15130f 70%, #100f0d);
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    inset 0 -2px 0 #8d7038,
+    0 10px 26px #0009;
 }
 .topo__logo {
   display: flex;
@@ -343,92 +378,81 @@ legend {
 }
 .topo nav {
   display: flex;
-  gap: 4px 20px;
   flex: 1;
-  font-weight: 600;
-  font-size: 17px;
+  align-items: center;
+  gap: 4px;
+  font-size: 19px;
+  font-weight: 650;
 }
 .topo nav a {
   text-decoration: none;
-  padding: 10px 0;
   white-space: nowrap;
 }
-.topo nav a:hover,
-.topo nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.4em;
-}
-.topo__sep {
-  margin-left: auto;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 17px;
-  white-space: nowrap;
+.topo nav > a,
+.topo summary {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  user-select: none;
 }
-.topo__sep b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 6px;
-  background: var(--tinta);
-  color: var(--papel);
-  font-size: 15px;
-}
-.topo__sep.tem b {
-  background: var(--verm);
-  color: #fff;
-}
-.topo__menu {
+.topo summary::-webkit-details-marker {
   display: none;
-  order: 3;
-  min-height: 44px;
-  background: none;
-  border: 0;
-  font-weight: 600;
-  font-size: 17px;
-  padding: 0;
 }
-@media (max-width: 1279px) {
-  .topo__menu {
-    display: block;
-  }
-  .topo nav {
-    display: none;
-    position: absolute;
-    inset: var(--topo) 0 auto;
-    background: var(--papel);
-    flex-direction: column;
-    gap: 0;
-    padding: 4px var(--lado) 20px;
-    border-bottom: 2px solid var(--tinta);
-  }
-  .topo.aberto nav {
-    display: flex;
-  }
-  .topo nav a {
-    font-size: 21px;
-    padding: 11px 0;
-  }
-  .topo {
-    gap: 20px;
-  }
+.topo nav > a::before,
+.topo summary::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--piloto);
+  box-shadow: 0 0 0 2px #8b857b;
+  transition: box-shadow 0.18s;
 }
-
-.topo__zap {
+.topo nav > a:is(:hover, :focus-visible, [aria-current])::before,
+.topo summary:is(:hover, :focus-visible)::before,
+.topo__cat:is([open],
+:has([aria-current])) summary::before {
+  background: var(--piloto-acesa);
+  box-shadow:
+    0 0 0 2px #c9c4b9,
+    0 0 14px 3px #ff3d2088;
+}
+.topo nav > a[aria-current]::after,
+.topo__cat:has([aria-current]) summary::after {
+  content: "";
+  position: absolute;
+  inset: auto 16px 6px 38px;
+  height: 3px;
+  background: #c6a361;
+}
+.topo__seta {
+  width: 13px;
+  height: 9px;
+  transition: rotate 0.2s;
+}
+.topo__cat[open] .topo__seta {
+  rotate: 180deg;
+}
+.topo__zap,
+.topo__sep {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
+  font-size: 18px;
   font-weight: 600;
-  font-size: 17px;
   text-decoration: none;
   white-space: nowrap;
+}
+.topo__zap {
+  margin-left: auto;
 }
 .topo__zap svg {
   width: 24px;
@@ -439,11 +463,218 @@ legend {
   text-decoration-thickness: 3px;
   text-underline-offset: 0.4em;
 }
-.topo__zap + .topo__sep {
-  margin-left: 0;
+.topo__sep b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: #0a0908;
+  color: #ffb066;
+  box-shadow:
+    inset 0 2px 4px #000,
+    0 1px 0 #ffffff24;
+  font-size: 17px;
 }
-.topo__zap {
-  margin-left: auto;
+.topo__sep.tem b {
+  background: var(--verm);
+  color: #fff;
+}
+.topo__painel {
+  position: absolute;
+  inset: var(--topo) 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.15fr 0.9fr auto;
+  align-items: end;
+  gap: 8px 20px;
+  padding: 26px var(--lado) 34px;
+  background: linear-gradient(#15130f, #0d0d0b 40%);
+  box-shadow:
+    inset 0 -2px 0 #8d7038,
+    0 30px 50px #000c;
+}
+.topo__painel > a:not(.btn) {
+  display: grid;
+  justify-items: center;
+  padding: 0 8px 8px;
+  text-align: center;
+}
+.topo__painel a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+.topo__fotos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 216px;
+  background: var(--luz);
+}
+.topo__fotos img {
+  width: auto;
+  max-width: 100%;
+  max-height: 200px;
+  transition: translate 0.25s var(--mola);
+}
+.topo__fotos img:nth-child(2) {
+  transition-delay: 0.03s;
+}
+.topo__painel a:nth-child(2) img {
+  max-height: 136px;
+}
+.topo__painel a:is(:nth-child(3),
+:nth-child(4)) img {
+  max-height: 164px;
+}
+.topo__painel a:is(:hover, :focus-visible) img {
+  translate: 0 -8px;
+}
+.topo__painel b {
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.topo__painel a:is(:hover, [aria-current]) b {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+.topo__painel small {
+  font-size: 17px;
+  color: var(--cinza);
+}
+.topo__painel .topo__tudo {
+  align-self: center;
+  padding: 12px 38px;
+}
+.topo__menu {
+  display: none;
+  order: 3;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(#3d3833, #211e1b);
+  color: var(--tinta);
+  box-shadow:
+    inset 0 1px 0 #ffffff2e,
+    0 0 0 1px #0a0908,
+    0 2px 0 1px #57482c;
+  font-size: 17px;
+  font-weight: 600;
+}
+.topo__menu:active {
+  translate: 0 2px;
+  box-shadow:
+    inset 0 2px 5px #000a,
+    0 0 0 1px #57482c;
+}
+@media (max-width: 1279px) {
+  .topo__painel .topo__tudo {
+    font-size: 21px;
+  }
+}
+@media (min-width: 1120px) and (max-width: 1320px) {
+  .topo {
+    gap: 18px;
+  }
+  .topo nav > a,
+  .topo summary {
+    padding: 0 11px;
+    font-size: 18px;
+  }
+  .topo__zap span {
+    display: none;
+  }
+}
+@media (max-width: 1119px) {
+  .topo__menu {
+    display: block;
+  }
+  .topo nav {
+    display: none;
+    position: absolute;
+    flex-direction: column;
+    inset: var(--topo) 0 auto;
+    align-items: stretch;
+    max-height: calc(100dvh - var(--topo));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px var(--lado) 26px;
+    background: linear-gradient(#15130f, #0d0d0b 160px);
+    box-shadow: 0 30px 50px #000c;
+  }
+  .topo.aberto nav {
+    display: flex;
+  }
+  .topo summary {
+    display: none;
+  }
+  .topo__painel {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 0 18px;
+    background: none;
+    box-shadow: none;
+  }
+  .topo__fotos {
+    height: 118px;
+    gap: 6px;
+  }
+  .topo__painel a:nth-child(n) img {
+    max-height: 104px;
+  }
+  .topo__tudo {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  .topo nav > a {
+    min-height: 58px;
+    padding: 0 6px;
+    font-size: 21px;
+    border-top: 1px solid var(--linha);
+  }
+}
+@media (max-width: 640px) {
+  .topo {
+    gap: 14px;
+  }
+  .topo__logo img {
+    width: 122px;
+    height: 36px;
+  }
+  .topo__zap {
+    min-width: 48px;
+    justify-content: center;
+  }
+  .topo__zap span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .topo__sep {
+    font-size: 0;
+    gap: 0;
+  }
+  .topo__sep:not(.tem) {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .topo {
+    padding: 0 12px;
+  }
+  .topo__logo img {
+    width: 104px;
+    height: 31px;
+  }
 }
 .aviso-topo {
   margin: 0;
@@ -673,48 +904,6 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   outline-offset: 2px;
 }
 
-/* a parede */
-.parede__topo {
-  display: grid;
-  grid-template-columns: 1fr 316px;
-  gap: 12px 32px;
-  padding: 18px var(--lado) 26px;
-}
-.parede__topo h1 {
-  --larg: clamp(480px, 43vw, 680px);
-  align-self: end;
-}
-.parede__topo .ordem {
-  grid-area: 1/2 / span 2;
-}
-.parede__topo p {
-  text-wrap: balance;
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.35;
-}
-/* cada guitarra inteira, na sua vaga: a largura da vaga é a da guitarra, e o que sobra da fila vira respiro entre elas */
-.filas {
-  --alt: 20vw;
-  padding: 0 calc(var(--lado) + 0.6vw) 26px;
-}
-.fila {
-  display: flex;
-  justify-content: space-between;
-}
-.fila:not(:has(> :nth-child(7))) {
-  justify-content: center;
-  gap: 3vw;
-}
-.fila + .fila {
-  margin-top: 34px;
-}
-.vaga {
-  flex: 0 1 calc(var(--a) * var(--alt));
-  position: relative;
-  text-decoration: none;
-}
-.vaga::before,
 .peca a::before,
 .lado::before,
 #prat button::before {
@@ -725,61 +914,6 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   opacity: 0.85;
   transition: opacity 0.3s;
 }
-.vaga::before {
-  inset: 8% -1.4vw -14px;
-}
-.vaga img {
-  position: relative;
-  width: 100%;
-  height: var(--alt);
-  object-fit: contain;
-  object-position: 50% 100%;
-  transition:
-    filter 0.3s,
-    translate 0.3s var(--mola);
-  pointer-events: none;
-}
-.vaga__tag {
-  display: block;
-  height: 52px;
-  padding-top: 8px;
-  margin: 0 -1.2vw;
-  text-align: center;
-  font-size: clamp(15px, 1.25vw, 19px);
-  white-space: nowrap;
-}
-.vaga__txt {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  height: 52px;
-  padding-top: 6px;
-  text-align: center;
-  white-space: nowrap;
-  font-size: 15px;
-  line-height: 1.3;
-  opacity: 0;
-  visibility: hidden;
-}
-.vaga__txt b {
-  display: block;
-  font-size: 17px;
-  font-weight: 750;
-  line-height: 1.2;
-}
-.vaga:nth-child(-n + 3) .vaga__txt {
-  left: 0;
-  translate: none;
-  text-align: left;
-}
-.vaga:nth-last-child(-n + 3) .vaga__txt {
-  left: auto;
-  right: 0;
-  translate: none;
-  text-align: right;
-}
 /* foto sem a mão da guitarra: o braço some no escuro em vez de terminar num corte */
 .alta img:not(.foto) {
   -webkit-mask-image: linear-gradient(transparent, #000 24%);
@@ -789,186 +923,7 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
   -webkit-mask-image: none;
   mask-image: none;
 }
-@media (min-width: 1000px) and (hover: hover) {
-  /* aponta uma guitarra: o foco acende nela e o resto do palco apaga */
-  .vaga:focus-visible {
-    outline-offset: -3px;
-  }
-  .vaga:hover img,
-  .vaga:focus-visible img {
-    translate: 0 -8px;
-  }
-  .fila:has(.vaga:hover) .vaga__tag,
-  .fila:has(.vaga:focus-visible) .vaga__tag {
-    opacity: 0;
-  }
-  .vaga:hover .vaga__txt,
-  .vaga:focus-visible .vaga__txt {
-    opacity: 1;
-    visibility: visible;
-  }
-  .fila:has(.vaga:hover) .vaga:not(:hover) .vaga__txt {
-    opacity: 0;
-  }
-  .filas:has(.vaga:hover) .vaga:not(:hover) img {
-    filter: brightness(0.35);
-  }
-  .filas:has(.vaga:hover) .vaga:not(:hover)::before {
-    opacity: 0.12;
-  }
-  .vaga:hover::before,
-  .vaga:focus-visible::before {
-    opacity: 1;
-  }
-}
-@media (max-width: 999px) {
-  .filas {
-    --alt: 36vw;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px 3vw;
-  }
-  .fila {
-    display: contents;
-  }
-  .vaga__txt {
-    display: none;
-  }
-}
-@media (max-width: 640px) {
-  .filas {
-    --alt: 48vw;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px 5vw;
-    padding: 0 var(--lado) 16px;
-  }
-  .vaga__tag {
-    height: 40px;
-    font-size: 15.5px;
-  }
-  .vaga::before {
-    inset: 0 0 40px;
-  }
-  .parede__topo {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .parede__topo .ordem {
-    grid-area: auto;
-    justify-self: center;
-    margin-top: 8px;
-  }
-}
 
-/* uma de perto */
-.perto {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-}
-.perto--pe {
-  grid-template-columns: auto 1fr;
-}
-.perto__foto img {
-  width: 100%;
-  height: auto;
-}
-.perto--pe .perto__foto img {
-  width: auto;
-  height: min(94svh, 900px);
-  max-width: 50vw;
-  object-fit: contain;
-}
-.perto__txt {
-  padding: clamp(32px, 5vw, 84px) var(--lado) clamp(32px, 5vw, 84px) clamp(20px, 4vw, 64px);
-  align-self: center;
-  max-width: 620px;
-}
-.perto__txt h2 {
-  margin-bottom: 26px;
-}
-.perto__preco {
-  font-weight: 800;
-  font-size: clamp(28px, 2.5vw, 38px);
-  line-height: 1.1;
-}
-.perto__preco small {
-  display: block;
-  font:
-    500 16px/1.5 "Rokkitt",
-    Georgia,
-    serif;
-  margin-top: 6px;
-}
-
-/* chamada do board */
-.chamada-board {
-  padding: clamp(40px, 6vw, 88px) 0 0;
-  overflow: hidden;
-}
-.chamada-board__txt {
-  padding: 0 var(--lado);
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 18px 64px;
-}
-.chamada-board__txt h2 {
-  grid-row: span 2;
-}
-.chamada-board__txt p {
-  margin: 0;
-  max-width: 36ch;
-  align-self: end;
-  font-size: 20px;
-  line-height: 1.4;
-}
-.chamada-board__txt .acoes {
-  align-self: start;
-}
-.vitrine {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(8px, 1.6vw, 26px);
-  margin: clamp(32px, 4vw, 56px) auto 0;
-  padding: clamp(20px, 3vw, 40px) var(--lado);
-  background: repeating-linear-gradient(#1b1a19 0 46px, #2a2826 46px 54px);
-}
-.vitrine img {
-  width: calc(var(--mm) * 0.112vw);
-  max-width: calc(var(--mm) * 1.9px);
-  flex: none;
-}
-
-.faixa-amps {
-  padding-top: clamp(40px, 6vw, 88px);
-}
-.faixa-amps h2 {
-  padding: 0 var(--lado) 24px;
-}
-
-/* loja */
-.loja {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  align-items: center;
-}
-.loja__foto {
-  width: 100%;
-  filter: grayscale(1) contrast(1.25);
-}
-.loja__txt {
-  align-self: center;
-  padding: clamp(32px, 5vw, 84px) var(--lado) clamp(32px, 5vw, 84px) clamp(20px, 5vw, 84px);
-  max-width: 720px;
-}
-.loja h2 {
-  margin-bottom: 30px;
-}
-.loja .hoje {
-  font-weight: 600;
-  font-size: 19px;
-}
 /* moldura dupla, a mesma do logo */
 .moldura {
   box-shadow:
@@ -976,26 +931,6 @@ html:active-view-transition-type(ida)::view-transition-new(root) {
     inset 0 0 0 17px var(--tinta),
     inset 0 0 0 22px var(--papel),
     inset 0 0 0 24px var(--tinta);
-}
-.vende {
-  padding: clamp(52px, 5.4vw, 84px) clamp(44px, 5vw, 84px);
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 18px 64px;
-}
-.vende h2 {
-  grid-row: span 2;
-}
-.vende p {
-  margin: 0;
-  align-self: end;
-  font-size: 20px;
-  line-height: 1.4;
-  max-width: 36ch;
-}
-.vende .btn {
-  justify-self: start;
-  align-self: start;
 }
 .rodape {
   padding: clamp(36px, 4vw, 60px) var(--lado);
@@ -2023,31 +1958,15 @@ html:has(.zoom[open]) {
 }
 
 @media (max-width: 900px) {
-  .perto,
-  .loja,
   .visita__grade,
   .vender__grade,
   .palco {
     grid-template-columns: 1fr;
   }
-  .chamada-board__txt,
-  .vende {
-    grid-template-columns: 1fr;
-  }
-  .chamada-board__txt h2,
-  .vende h2 {
-    grid-row: auto;
-  }
-  .vende .btn {
-    justify-self: start;
-  }
-  .perto__txt,
-  .loja__txt,
   .vender__grade section {
     padding-left: var(--lado);
     padding-right: var(--lado);
   }
-  .vende,
   .visita form {
     padding-left: 40px;
     padding-right: 40px;
@@ -2155,41 +2074,19 @@ html:has(.zoom[open]) {
     font-size: 14px;
   }
   .barra .btn {
-    padding: 8px 30px;
+    padding: 8px 32px;
   }
-  .vitrine {
-    justify-content: flex-start;
+  .barra .btn::before {
+    left: 11px;
   }
-  .vitrine img {
-    width: calc(var(--mm) * 0.95px);
+  .barra .btn::after {
+    right: 11px;
   }
   .fotos img {
     height: 420px;
   }
 }
 @media (max-width: 640px) {
-  .topo {
-    gap: 14px;
-  }
-  .topo__sep,
-  .topo__menu {
-    font-size: 15.5px;
-  }
-  .topo__logo img {
-    width: 108px;
-    height: 32px;
-  }
-  .topo__zap span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .topo__zap {
-    min-width: 32px;
-    justify-content: center;
-  }
   .acervo__conta {
     min-height: 0;
   }
@@ -2345,23 +2242,6 @@ html:has(.zoom[open]) {
     right: 15px;
     height: calc(100% - 190px);
     bottom: 52px;
-  }
-}
-@media (max-width: 374px) {
-  .topo {
-    gap: 10px;
-    padding: 0 12px;
-  }
-  .topo__logo img {
-    width: 98px;
-    height: 29px;
-  }
-  .topo__sep:not(.tem) {
-    display: none;
-  }
-  .topo__sep,
-  .topo__menu {
-    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

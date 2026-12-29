@@ -10,7 +10,7 @@ Dê dois cliques em **Abrir painel.bat**. O navegador abre o painel e a janela p
 - **Vendeu:** clique em Vendida. A peça sai da página inicial e do catálogo, e a página dela continua no ar como "Vendida".
 - **Peça nova:** clique em Nova peça, ponha uma foto e o modelo. O resto pode vir depois. Foto de guitarra aparece inteira, sem corte: tire em pé, com a mão e o corpo dentro do quadro.
 - **O que falta:** o filtro mostra as peças sem preço, sem ano, sem texto ou com foto provisória.
-- **Loja:** aviso no topo, destaque da página inicial, horário, WhatsApp, desconto do Pix e parcelas.
+- **Loja:** aviso no topo, peça que aparece ao compartilhar a página inicial, horário, WhatsApp, desconto do Pix e parcelas.
 
 Errou? Há um "Desfazer" depois de mudar preço ou marcar como vendida. As 30 últimas versões de cada arquivo ficam em `dados/copias/`.
 
@@ -82,7 +82,9 @@ As duas faces vêm das fotos da loja. A espessura, a lateral e o relevo das peç
 
 O visual do site fica em `site/estilo.css`, e o que ele divide com o painel, em `site/global.css`; as cores estão nas primeiras linhas. Os títulos usam a Rye (da Sorkin Type), com sombra vinho; todo o resto usa a Rokkitt (de Vernon Adams). As duas vieram do Google Fonts, são livres para uso comercial (SIL Open Font License) e ficam em `site/fontes/`. O painel continua com a Special Gothic (`sg.woff2`). `dados/letras.json` guarda a largura de cada letra da Rye: é com isso que o gerador deixa as linhas de um título com a mesma largura. Para um título maior ou menor, mude `--larg`; a cor da letra é `--titulo` e a da sombra é `--somb`. Os controles imitam um amplificador e são feitos em `src/visao/`: `seletor()`, em `componentes.mjs`, é o botão giratório (aceita 3 ou 4 opções) e `CHAVINHA`, em `desenhos.mjs`, é a chavinha do "Separar para tocar"; a placa de latão dos botões é só estilo (`.btn`).
 
-A parede da página inicial tem cerca de nove guitarras por fila. Cada guitarra ganha o espaço da largura dela, com um respiro entre elas, e aparece inteira; para isso ela precisa da foto sem fundo, que se põe pelo painel. Sem ela, entra a foto normal, também sem corte.
+A página inicial abre com um estúdio em 3D, já pronto em imagem, com cinco guitarras, amplificadores e pedais do catálogo. Os arquivos ficam em `site/estudio/`: `pc` e `cel` são a cena no computador e no celular; `atras`, `camadas` e `ganho` guardam o que existe atrás dos objetos, a distância de cada um e a luz, e é com eles que `site/modulos/estudio.js` move o fundo com o mouse e acende o instrumento apontado. Sem WebGL, fica a imagem parada.
+
+O nome e o preço vêm de `dados/produtos.json`. Quando uma guitarra da cena é vendida, o link dela some, mas ela continua na imagem: para tirar é preciso gerar a cena de novo, e as posições em `src/visao/estudio.mjs` mudam junto. As outras fotos da página são da loja, escolhidas em `src/visao/paginas/inicio.mjs`.
 
 O logo do topo (`site/logo-linha.webp`) é o HV vermelho da loja, tirado de `site/logo.png`, que é pequeno (320 px). Se houver o arquivo original, vale trocar.
 

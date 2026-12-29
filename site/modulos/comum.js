@@ -2,14 +2,39 @@ import { $, $$ } from './dom.js';
 import { agoraEmSaoPaulo, calmo, loja, SUAVE } from './base.js';
 import { separadas } from './separadas.js';
 
+/** No computador o catálogo abre num painel; no menu recolhido ele já vem aberto. */
 function ligarMenu() {
   const topo = $('.topo');
   const botao = $('.topo__menu');
-  botao.addEventListener('click', () => botao.setAttribute('aria-expanded', topo.classList.toggle('aberto')));
-  $$('.topo nav a').forEach(link => link.addEventListener('click', () => {
-    topo.classList.remove('aberto');
-    botao.setAttribute('aria-expanded', 'false');
-  }));
+  const catalogo = $('.topo__cat');
+  const recolhido = matchMedia('(max-width: 1119px)');
+
+  const abrirMenu = aberto => {
+    topo.classList.toggle('aberto', aberto);
+    botao.setAttribute('aria-expanded', aberto);
+    botao.textContent = aberto ? 'Fechar' : 'Menu';
+  };
+  const ajustar = () => { catalogo.open = recolhido.matches; };
+  const fecharCatalogo = () => { if (!recolhido.matches) catalogo.open = false; };
+
+  ajustar();
+  recolhido.addEventListener('change', ajustar);
+  botao.addEventListener('click', () => abrirMenu(!topo.classList.contains('aberto')));
+  $$('.topo nav a').forEach(link => link.addEventListener('click', () => abrirMenu(false)));
+  document.addEventListener('click', ({ target }) => { if (!catalogo.contains(target)) fecharCatalogo(); });
+  catalogo.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !catalogo.contains(relatedTarget)) fecharCatalogo();
+  });
+  document.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape') return;
+    if (topo.classList.contains('aberto')) {
+      abrirMenu(false);
+      botao.focus();
+    } else if (catalogo.open && !recolhido.matches) {
+      fecharCatalogo();
+      $('summary', catalogo).focus();
+    }
+  });
 }
 
 function mostrarSeparadas() {
@@ -30,7 +55,7 @@ const centro = area => ({ x: area.left + area.width / 2, y: area.top + area.heig
 
 function voarAteOTopo(botao) {
   const conta = $('.topo [data-conta]');
-  const foto = $('.palco__img img, .perto__foto img', botao.closest('.palco, .perto') || document);
+  const foto = $('.palco__img img', botao.closest('.palco') || document);
   if (calmo || !conta || !foto) return;
   const de = foto.getBoundingClientRect();
   if (de.bottom < 0 || de.top > innerHeight) return;
@@ -94,7 +119,7 @@ function ligarBotoesGiratorios() {
 function adiantarFotosGrandes() {
   const pedidas = new Set();
   const adiantar = ({ target }) => {
-    const imagem = target.closest?.('.vaga,.peca a,.lado')?.querySelector('img');
+    const imagem = target.closest?.('.peca a,.lado')?.querySelector('img');
     const grande = imagem?.src.replace(/-p\.webp$/, '.webp');
     if (!grande || pedidas.has(grande)) return;
     pedidas.add(grande);

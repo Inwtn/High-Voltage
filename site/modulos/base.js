@@ -36,15 +36,3 @@ export function guardar(chave, valor) {
     localStorage.setItem(chave, JSON.stringify(valor));
   } catch { /* segue sem guardar */ }
 }
-
-function marcarVisita() {
-  try {
-    const jaEntrou = sessionStorage.getItem('hv-entrou');
-    sessionStorage.setItem('hv-entrou', '1');
-    return !jaEntrou;
-  } catch {
-    return false;
-  }
-}
-
-export const primeiraVisita = marcarVisita();

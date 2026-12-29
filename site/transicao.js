@@ -2,7 +2,7 @@
    Navegador sem suporte (ou com movimento reduzido) troca de página normalmente. */
 (() => {
   if (!('onpagereveal' in window)) return;
-  const PECAS = '.vaga,.peca a,.lado';
+  const PECAS = '.peca a,.lado';
   let clicada = null;
   const limpa = u => {
     const x = new URL(u, location.href);
