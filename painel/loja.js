@@ -48,8 +48,8 @@ export function mostrarLoja() {
   $('#f-loja').replaceChildren(
     parte('Aviso no topo do site', campo('Aviso', aviso, 'Ex.: Fechado de 24/12 a 02/01. Vazio, não aparece.')),
     parte('Peça em destaque na página inicial', criar('div', { class: 'grade' },
-      campo('Peça', peca, 'Aparece grande, logo depois da parede. Sem peça, essa parte some.', true),
-      campo('Título', titulo, null, true),
+      campo('Peça', peca, 'A foto dela aparece quando alguém compartilha a página inicial.', true),
+      campo('Título', titulo, 'Guardado com a peça. A página inicial de hoje não mostra o título nem o texto.', true),
       campo('Texto', texto))),
     parte('Atendimento', criar('div', { class: 'grade' },
       camposDeHorario('Segunda a sexta', semana),

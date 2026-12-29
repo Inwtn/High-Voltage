@@ -1,17 +1,20 @@
-import { ICONE_WHATSAPP } from './desenhos.mjs';
+import { ICONE_WHATSAPP, SETA } from './desenhos.mjs';
 import { horarios, linkDoWhatsapp } from './formato.mjs';
 import { esc, jsonNoHtml, linkExterno, lista } from './html.mjs';
 
 const CUMPRIMENTO = 'Olá, High Voltage! Vim pelo site.';
 
+const CATEGORIAS = [
+  { id: 'guitarras', nome: 'Guitarras', recortes: ['hvg-0002', 'hvg-0023', 'hvg-0046'] },
+  { id: 'pedais', nome: 'Pedais', recortes: ['hvp-0023', 'hvp-0026'] },
+  { id: 'amplificadores', nome: 'Amplificadores', recortes: ['hva-0002'] },
+  { id: 'acessorios', nome: 'Cordas', recortes: ['hvx-0001'] },
+];
+
 const MENU = [
-  ['catalogo.html?cat=guitarras', 'Guitarras', 'guitarras'],
-  ['catalogo.html?cat=pedais', 'Pedais', 'pedais'],
-  ['catalogo.html?cat=amplificadores', 'Amplificadores', 'amplificadores'],
-  ['catalogo.html?cat=acessorios', 'Cordas', 'acessorios'],
   ['pedalboard.html', 'Monte seu board', 'board'],
   ['vender.html', 'Venda a sua', 'vender'],
-  ['#loja', 'A loja', 'loja'],
+  ['./#loja', 'A loja', 'loja'],
 ];
 
 const roteiro = (raiz, nome) => `<script type="module" src="${raiz}modulos/${nome}.js" blocking="render"></script>`;
@@ -29,14 +32,15 @@ function cabeca(loja, { arquivo, titulo, descricao, imagem, dados, raiz, modulos
 ${dados ? `<script type="application/ld+json">${jsonNoHtml(dados)}</script>` : ''}${adiantar(raiz, 'dom')}${adiantar(raiz, 'base')}${adiantar(raiz, 'separadas')}${lista(['comum', ...modulos], nome => roteiro(raiz, nome))}${extras}`;
 }
 
-function topo(loja, { raiz, atual }) {
-  const item = ([destino, texto, id]) => {
-    const url = destino.startsWith('#') ? `${raiz || './'}${destino}` : `${raiz}${destino}`;
-    return `<a href="${url}"${id === atual ? ' aria-current="page"' : ''}>${texto}</a>`;
+function topo({ loja, daCategoria }, { raiz, atual }) {
+  const item = ([destino, texto, id]) => `<a href="${raiz}${destino}"${id === atual ? ' aria-current="page"' : ''}>${texto}</a>`;
+  const categoria = ({ id, nome, recortes }) => {
+    const fotos = lista(recortes, recorte => `<img src="${raiz}recortes/${recorte}-p.webp" alt="" loading="lazy">`);
+    return item([`catalogo.html?cat=${id}`, `<span class="topo__fotos">${fotos}</span><b>${nome}</b><small>${daCategoria(id).length} na loja</small>`, id]);
   };
   return `<header class="topo"><a class="topo__logo" href="${raiz || './'}"><img src="${raiz}logo-linha.webp" alt="High Voltage Custom Shop, página inicial" width="149" height="44"></a>
 <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Principal">${lista(MENU, item)}</nav>
+<nav id="menu" aria-label="Principal"><details class="topo__cat"><summary>Catálogo ${SETA}</summary><div class="topo__painel">${lista(CATEGORIAS, categoria)}<a class="btn topo__tudo" href="${raiz}catalogo.html">Explorar catálogo completo</a></div></details>${lista(MENU, item)}</nav>
 <a class="topo__zap" href="${linkDoWhatsapp(loja, CUMPRIMENTO)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${ICONE_WHATSAPP}<span>WhatsApp</span></a><a class="topo__sep" href="${raiz}visita.html">Separadas <b data-conta>0</b></a></header>`;
 }
 
@@ -50,17 +54,18 @@ function rodape(loja) {
 </div></footer>`;
 }
 
-const PADRAO = { raiz: '', atual: '', classe: '', modulos: [], esperar: '', extras: '' };
+const PADRAO = { raiz: '', atual: '', classe: '', modulos: [], esperar: '', extras: '', depois: '' };
 
 /** Põe o conteúdo de uma página dentro da moldura comum do site. */
-export function emoldurar(loja, definicao) {
+export function emoldurar(acervo, definicao) {
+  const { loja } = acervo;
   const pagina = { ...PADRAO, ...definicao };
   const horas = [...loja.horario.semana, ...loja.horario.sabado].join('-');
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head>${cabeca(loja, pagina)}</head>
 <body class="${pagina.classe}" data-raiz="${pagina.raiz}" data-zap="${loja.whatsapp}" data-horas="${horas}" data-pix="${loja.descontoPix}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-${loja.aviso ? `<p class="aviso-topo">${esc(loja.aviso)}</p>` : ''}${topo(loja, pagina)}
-<main id="conteudo">${pagina.corpo}</main>
+${loja.aviso ? `<p class="aviso-topo">${esc(loja.aviso)}</p>` : ''}${topo(acervo, pagina)}
+<main id="conteudo">${pagina.corpo}</main>${pagina.depois}
 ${rodape(loja)}</body></html>`;
 }

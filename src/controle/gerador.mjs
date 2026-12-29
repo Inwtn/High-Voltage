@@ -35,7 +35,7 @@ export function gerarSite({ SITE, DADOS }) {
     ...PAGINAS.map(pagina => pagina(acervo)),
     ...produtos.map(peca => paginaDoProduto(acervo, peca)),
   ];
-  for (const pagina of paginas) gravar(pagina.arquivo, emoldurar(acervo.loja, pagina));
+  for (const pagina of paginas) gravar(pagina.arquivo, emoldurar(acervo, pagina));
   for (const [codigo, peca] of acervo.etiquetas()) gravar(`p/${codigo}/index.html`, paginaDaEtiqueta(peca));
   gravar('sitemap.xml', mapaDoSite(acervo));
   gravar('robots.txt', robots(acervo));

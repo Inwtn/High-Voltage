@@ -30,10 +30,10 @@ export function cartaoDaPeca(peca, raiz = '') {
   const busca = [titulo, sub, nome, codigo, tipo, familia, ano].filter(Boolean).join(' ').toLowerCase();
   const detalhe = [marca, categoria === 'guitarras' ? sub : tipo || sub].filter(Boolean).join(', ');
   return `<li class="peca peca--${categoria}${classeDoBraco(peca)}" data-cat="${categoria}" data-marca="${esc(marca)}" data-familia="${esc(familia || '')}" data-efeito="${esc(peca.efeito)}" data-origem="${esc(peca.origem)}" data-preco="${peca.preco || ''}" data-ano="${ano}" data-busca="${esc(busca)}">
-<a href="${raiz}${peca.url}"><span class="peca__txt"><b>${escComQuebra(peca.modelo)}</b><span>${esc(detalhe)}</span>${ano ? `<span>${ano}</span>` : ''}</span>${imagemDaPeca(peca, { raiz, atributos: 'loading="lazy" decoding="async"' })}<span class="peca__preco">${precoDe(peca)}</span></a></li>`;
+<a href="${raiz}${peca.url}"><span class="peca__txt"><b>${escComQuebra(peca.modelo)}</b><span>${esc(detalhe)}</span>${ano ? `<span>${ano}</span>` : ''}<strong class="peca__preco">${precoDe(peca)}</strong></span>${imagemDaPeca(peca, { raiz, atributos: 'loading="lazy" decoding="async"' })}</a></li>`;
 }
 
 export function vizinhaDaParede(peca, lado, raiz) {
-  const posicao = lado === 'ant' ? 'Anterior' : 'Próxima';
-  return `<a class="lado lado--${lado}${classeDoBraco(peca)}" href="${raiz}${peca.url}"><span class="so-leitor">${posicao} na parede: ${esc(peca.titulo)}</span>${imagemDaPeca(peca, { raiz, atributos: 'aria-hidden="true"' })}<span class="lado__tag" aria-hidden="true">${etiquetaDePreco(peca)}</span></a>`;
+  const posicao = lado === 'ant' ? 'Peça anterior' : 'Próxima peça';
+  return `<a class="lado lado--${lado}${classeDoBraco(peca)}" href="${raiz}${peca.url}"><span class="so-leitor">${posicao}: ${esc(peca.titulo)}</span>${imagemDaPeca(peca, { raiz, atributos: 'aria-hidden="true"' })}<span class="lado__tag" aria-hidden="true">${etiquetaDePreco(peca)}</span></a>`;
 }

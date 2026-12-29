@@ -1,15 +1,43 @@
 import { $, $$ } from './dom.js';
-import { agoraEmSaoPaulo, calmo, loja, SUAVE } from './base.js';
+import { agoraEmSaoPaulo, calmo, carregarFoto, fotoPronta, loja, SUAVE } from './base.js';
 import { separadas } from './separadas.js';
 
+/** No computador o catálogo abre num painel; no menu recolhido ele já vem aberto. */
 function ligarMenu() {
   const topo = $('.topo');
   const botao = $('.topo__menu');
-  botao.addEventListener('click', () => botao.setAttribute('aria-expanded', topo.classList.toggle('aberto')));
-  $$('.topo nav a').forEach(link => link.addEventListener('click', () => {
-    topo.classList.remove('aberto');
-    botao.setAttribute('aria-expanded', 'false');
-  }));
+  const catalogo = $('.topo__cat');
+  const recolhido = matchMedia('(max-width: 1119px)');
+
+  const abrirMenu = aberto => {
+    topo.classList.toggle('aberto', aberto);
+    botao.setAttribute('aria-expanded', aberto);
+    botao.textContent = aberto ? 'Fechar' : 'Menu';
+  };
+  const ajustar = () => { catalogo.open = recolhido.matches; };
+  const fecharCatalogo = () => { if (!recolhido.matches) catalogo.open = false; };
+
+  ajustar();
+  recolhido.addEventListener('change', ajustar);
+  botao.addEventListener('click', () => abrirMenu(!topo.classList.contains('aberto')));
+  $$('.topo nav a').forEach(link => link.addEventListener('click', () => abrirMenu(false)));
+  document.addEventListener('click', ({ target }) => { if (!catalogo.contains(target)) fecharCatalogo(); });
+  for (const tipo of ['pointerenter', 'focusin']) {
+    catalogo.addEventListener(tipo, () => $$('img', catalogo).forEach(foto => { foto.loading = 'eager'; }), { once: true });
+  }
+  catalogo.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !catalogo.contains(relatedTarget)) fecharCatalogo();
+  });
+  document.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape') return;
+    if (topo.classList.contains('aberto')) {
+      abrirMenu(false);
+      botao.focus();
+    } else if (catalogo.open && !recolhido.matches) {
+      fecharCatalogo();
+      $('summary', catalogo).focus();
+    }
+  });
 }
 
 function mostrarSeparadas() {
@@ -30,7 +58,7 @@ const centro = area => ({ x: area.left + area.width / 2, y: area.top + area.heig
 
 function voarAteOTopo(botao) {
   const conta = $('.topo [data-conta]');
-  const foto = $('.palco__img img, .perto__foto img', botao.closest('.palco, .perto') || document);
+  const foto = $('.palco__img img', botao.closest('.palco') || document);
   if (calmo || !conta || !foto) return;
   const de = foto.getBoundingClientRect();
   if (de.bottom < 0 || de.top > innerHeight) return;
@@ -90,22 +118,31 @@ function ligarBotoesGiratorios() {
   }));
 }
 
-/** A foto grande começa a baixar quando o dedo ou o mouse encosta na peça. */
-function adiantarFotosGrandes() {
-  const pedidas = new Set();
-  const adiantar = ({ target }) => {
-    const imagem = target.closest?.('.vaga,.peca a,.lado')?.querySelector('img');
-    const grande = imagem?.src.replace(/-p\.webp$/, '.webp');
-    if (!grande || pedidas.has(grande)) return;
-    pedidas.add(grande);
-    new Image().src = grande;
-  };
-  for (const tipo of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(tipo, adiantar, { passive: true });
+const PECAS = '.peca a,.lado';
+const fotoDoDestino = link => $('img', link).src.replace(/-p\.webp$/, '.webp');
+const abreAqui = ({ button, metaKey, ctrlKey, shiftKey, altKey, defaultPrevented }) =>
+  !(button || metaKey || ctrlKey || shiftKey || altKey || defaultPrevented);
+
+/** A foto grande baixa quando o mouse ou o dedo encosta na peça, e a página só troca com ela pronta. */
+function trocarComAFotoPronta() {
+  const peca = ({ target }) => target.closest?.(PECAS);
+  const adiantar = link => { if (link) carregarFoto(fotoDoDestino(link)); };
+  for (const tipo of ['pointerover', 'pointerdown', 'focusin']) {
+    document.addEventListener(tipo, evento => adiantar(peca(evento)), { passive: true });
+  }
+  addEventListener('load', () => $$('.lado').forEach(adiantar), { once: true });
+  document.addEventListener('click', async evento => {
+    const link = peca(evento);
+    if (!link || !abreAqui(evento)) return;
+    evento.preventDefault();
+    await fotoPronta(fotoDoDestino(link));
+    location.href = link.href;
+  });
 }
 
 ligarMenu();
 ligarBotoesDeSeparar();
 mostrarHorarioDeHoje();
 ligarBotoesGiratorios();
-adiantarFotosGrandes();
+trocarComAFotoPronta();
 separadas.aoMudar(mostrarSeparadas);

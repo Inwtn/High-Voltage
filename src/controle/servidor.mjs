@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -77,10 +78,10 @@ function enviarArquivo(resposta, pasta, rota) {
   fs.readFile(longo(arquivo), (erro, conteudo) => {
     if (erro) return encerrar(resposta, 404, {}, '404');
     const extensao = path.extname(arquivo).slice(1);
-    encerrar(resposta, 200, {
-      'content-type': TIPOS[extensao] || 'application/octet-stream',
-      'cache-control': podeGuardar(arquivo, extensao) ? 'max-age=600' : 'no-cache',
-    }, conteudo);
+    const etag = `"${createHash('sha1').update(conteudo).digest('base64url')}"`;
+    const cabecalhos = { etag, 'cache-control': podeGuardar(arquivo, extensao) ? 'max-age=600' : 'no-cache' };
+    if (resposta.req.headers['if-none-match'] === etag) return encerrar(resposta, 304, cabecalhos);
+    encerrar(resposta, 200, { 'content-type': TIPOS[extensao] || 'application/octet-stream', ...cabecalhos }, conteudo);
   });
 }
 

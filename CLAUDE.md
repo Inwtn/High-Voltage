@@ -15,10 +15,11 @@ Não há testes automáticos. Depois de mudar algo, rode o gerador e confira no 
 |---|---|
 | Dados e regras | `src/modelo/` |
 | Estrutura das páginas | `src/visao/` |
-| Visual | `site/estilo.css`; base comum ao painel em `site/global.css` |
+| Visual | `site/estilo.css`; página inicial em `site/inicio.css`; base comum ao painel em `site/global.css` |
+| Cena da página inicial | `src/visao/estudio.mjs`, `site/modulos/estudio.js`, imagens em `site/estudio/` |
 | Comportamento | `site/modulos/`, `site/transicao.js` |
 | Peças, preços | `dados/produtos.json` |
-| Horário, WhatsApp, destaque da página inicial | `dados/loja.json` |
+| Horário, WhatsApp, foto de compartilhamento | `dados/loja.json` |
 | Painel | `painel/` (tela), `src/controle/` (servidor) |
 | Publicação | `src/publicacao/`, `src/modelo/sincronizacao.mjs`, `no-github.mjs` |
 

@@ -1,7 +1,7 @@
 import { FRAGMENTO, VERTICE } from './shaders.js';
 
 const BYTES_POR_VERTICE = 20;
-const UNIFORMES = ['uR', 'uPivo', 'uTela', 'uD', 'uEsc', 'uCorte', 'uF', 'uV'];
+const UNIFORMES = ['uR', 'uTela', 'uD', 'uEsc', 'uCorte', 'uF', 'uV', 'uP', 'uFoto', 'uTemFoto', 'uRepouso'];
 
 function compilar(gl, tipo, texto) {
   const shader = gl.createShader(tipo);
@@ -62,16 +62,25 @@ function matrizDeGiro(giro, inclinacao) {
   return [cg, si * sg, -ci * sg, 0, ci, si, sg, -si * cg, ci * cg];
 }
 
-export function criarCena(gl, malha, [frente, verso], { bracoCortado }) {
+export function criarCena(gl, malha, [frente, verso, foto], { bracoCortado }) {
   const programa = criarPrograma(gl);
   const uniforme = Object.fromEntries(UNIFORMES.map(nome => [nome, gl.getUniformLocation(programa, nome)]));
   carregarVertices(gl, malha);
   carregarTextura(gl, frente, 0);
   carregarTextura(gl, verso, 1);
+  carregarTextura(gl, foto, 2);
 
   gl.uniform1i(uniforme.uF, 0);
   gl.uniform1i(uniforme.uV, 1);
-  gl.uniform3fv(uniforme.uPivo, malha.pivo);
+  gl.uniform1i(uniforme.uP, 2);
+  gl.uniform1f(uniforme.uTemFoto, malha.fotoEncaixa ? 1 : 0);
+  gl.uniform4f(
+    uniforme.uFoto,
+    1 / malha.larguraDaFoto,
+    -1 / malha.alturaDaFoto,
+    .5 + malha.desvioX / malha.larguraDaFoto,
+    .5 - malha.desvioY / malha.alturaDaFoto,
+  );
   gl.uniform1f(uniforme.uD, malha.distancia);
   gl.uniform1f(uniforme.uEsc, malha.escala);
   if (bracoCortado) {
@@ -87,7 +96,7 @@ export function criarCena(gl, malha, [frente, verso], { bracoCortado }) {
       if (canvas.width !== largura || canvas.height !== altura) Object.assign(canvas, { width: largura, height: altura });
       gl.viewport(0, 0, largura, altura);
     },
-    desenhar({ quadro, x, y, zoom, giro, inclinacao }) {
+    desenhar({ quadro, x, y, zoom, giro, inclinacao, repouso }) {
       const escala = quadro.escala * zoom;
       gl.uniform4f(
         uniforme.uTela,
@@ -96,6 +105,7 @@ export function criarCena(gl, malha, [frente, verso], { bracoCortado }) {
         escala * 2 / quadro.largura,
         escala * 2 / quadro.altura,
       );
+      gl.uniform1f(uniforme.uRepouso, repouso);
       gl.uniformMatrix3fv(uniforme.uR, false, matrizDeGiro(giro, inclinacao));
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, malha.totalDeIndices, gl.UNSIGNED_SHORT, 0);

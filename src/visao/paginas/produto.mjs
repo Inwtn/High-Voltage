@@ -36,6 +36,15 @@ function preco(peca, { parcelas }) {
   return `<b>${reais(peca.preco)}</b><p>${reais(peca.pix)} à vista no Pix<br>ou ${parcelas}x de ${reaisComCentavos(peca.preco / parcelas)} sem juros</p>`;
 }
 
+const temFotoDoModelo = fotos => fotos.some(foto => foto.referencia);
+
+function chamadaDasFotos({ fotoDeReferencia, categoria, fotos }) {
+  if (fotoDeReferencia) return 'Ver a descrição';
+  if (fotos.length < 2) return 'Ver a descrição e a foto';
+  if (categoria === 'acessorios' || temFotoDoModelo(fotos)) return 'Ver a descrição e as fotos';
+  return `Ver a descrição e as ${fotos.length} fotos reais`;
+}
+
 function palco(peca, { loja, letras, vizinhasDe }, comprar) {
   const doCatalogo = `${RAIZ}catalogo.html?cat=${peca.categoria}`;
   const daMarca = `${RAIZ}catalogo.html?marca=${encodeURIComponent(peca.marca)}`;
@@ -44,18 +53,31 @@ function palco(peca, { loja, letras, vizinhasDe }, comprar) {
   const titulo = peca.modelo.replace(/\/(?=\S)/g, '/ ');
   const imagem = imagemDaPeca(peca, {
     raiz: RAIZ,
-    atributos: `fetchpriority="high" style="background-image:url(${RAIZ}${peca.imagem}-p.webp)"`,
+    atributos: 'fetchpriority="high" decoding="sync"',
     grande: true,
   });
   return `<section class="palco palco--${peca.categoria}${classeDoBraco(peca)}"><div class="palco__txt"><p class="palco__volta"><a href="${doCatalogo}">${NOME_DA_CATEGORIA[peca.categoria]}</a>${peca.marca ? ` / <a href="${daMarca}">${esc(peca.marca)}</a>` : ''}</p>
 ${cartaz(letras, 'h1', titulo, { altura: .56 })}<p class="palco__sub">${esc([peca.sub, peca.ano, peca.origem].filter(Boolean).join(', ') || peca.tipo || '')}</p>
 <div class="palco__preco">${preco(peca, loja)}</div>
 <div class="acoes">${linkExterno(comprar, `${ICONE_WHATSAPP}${textoDoBotao(peca)}`, 'btn')}${peca.vendida ? `<a class="lk" href="${doCatalogo}">Ver o que tem na loja</a>` : botaoSeparar(peca)}</div>
-<p class="palco__obs">${entrega ? `${esc(entrega.replace(' · ', ', '))}.<br>` : ''}Código ${peca.codigo}</p></div>
+<p class="palco__obs">${entrega ? `${esc(entrega.replace(' · ', ', '))}.<br>` : ''}Código ${peca.codigo}${peca.fotoDeReferencia || temFotoDoModelo(peca.fotos) ? '. Foto de referência' : ''}</p>
+<a class="palco__desce lk" href="#sobre">${chamadaDasFotos(peca)}</a></div>
 <div class="palco__img"${peca.giro ? ` data-giro="${RAIZ}${peca.giro.pasta}"` : ''}>${imagem}</div>${vizinhas ? vizinhaDaParede(vizinhas.anterior, 'ant', RAIZ) + vizinhaDaParede(vizinhas.proxima, 'prox', RAIZ) : ''}</section><i id="palco-fim" hidden></i>`;
 }
 
+function creditoDaFoto({ credito }) {
+  if (!credito) return '';
+  const { autor, pagina, licenca, termos } = credito;
+  return ` Foto de referência: ${linkExterno(pagina, esc(autor))}, recortada, licença ${linkExterno(termos, esc(licenca))}.`;
+}
+
 function origemDasFotos({ fotoDeReferencia, categoria, fotos }) {
+  if (temFotoDoModelo(fotos)) {
+    const daPeca = fotos.length > 1
+      ? 'A foto grande é de referência do modelo. A menor é desta peça, feita na loja.'
+      : 'Foto de referência do modelo. As fotos desta peça ainda serão feitas.';
+    return daPeca + creditoDaFoto(fotos[0]);
+  }
   if (fotoDeReferencia) return 'Foto de referência, recortada de uma foto geral. As fotos individuais deste pedal ainda serão feitas.';
   if (categoria === 'acessorios') return '';
   return fotos.length > 1 ? 'Fotos desta peça, feitas na loja. Toque para ampliar.' : 'Foto desta peça, feita na loja.';
@@ -68,13 +90,20 @@ function origemDoGiro({ giro }) {
     : ' O giro foi montado com essas fotos; a lateral é aproximada.';
 }
 
+/** Quantas fotos fecham a grade sem sobrar buraco: uma grande com duas ao lado, e mais uma fileira de três. */
+const naGrade = total => total >= 6 ? 6 : total === 4 ? 4 : Math.min(total, 3);
+
 function fotos(peca) {
   const total = peca.fotos.length;
-  const miniatura = (_, i) =>
-    `<button type="button" data-zoom="${RAIZ}${caminhoDaFoto(peca, i)}" aria-label="Ampliar foto ${i + 1} de ${total}"><img src="${RAIZ}${caminhoDaFoto(peca, i, '-p')}" alt="${esc(peca.titulo)}, foto ${i + 1}" loading="lazy" decoding="async" height="640"></button>`;
-  const varias = total > 1;
-  return `<section class="fotos" aria-label="Fotos">${varias ? `<div class="fotos__trilho">${lista(peca.fotos, miniatura)}</div>` : ''}
-<p class="fotos__nota">${origemDasFotos(peca)}${origemDoGiro(peca)}${varias ? '' : ` <button type="button" class="lk" data-zoom="${RAIZ}${caminhoDaFoto(peca, 0)}">Ver a foto inteira</button>`}</p></section>`;
+  const visiveis = naGrade(total);
+  const resto = total - visiveis;
+  const foto = (_, i) => {
+    const mais = resto > 0 && i === visiveis - 1 ? `<span class="fotos__mais">Mais ${resto} ${resto > 1 ? 'fotos' : 'foto'}</span>` : '';
+    return `<button type="button" data-zoom="${RAIZ}${caminhoDaFoto(peca, i)}" aria-label="Ampliar foto ${i + 1} de ${total}"${i < visiveis ? '' : ' hidden'}><img src="${RAIZ}${caminhoDaFoto(peca, i)}" alt="${esc(peca.titulo)}, foto ${i + 1}" loading="lazy">${mais}</button>`;
+  };
+  const inteiras = total === 1 || temFotoDoModelo(peca.fotos) ? ' fotos--inteiras' : '';
+  return `<div class="fotos fotos--${visiveis}${inteiras}"><div class="fotos__grade">${lista(peca.fotos, foto)}</div>
+<p class="fotos__nota">${origemDasFotos(peca)}${origemDoGiro(peca)}</p></div>`;
 }
 
 const paragrafos = textos => lista(textos, texto => `<p>${esc(texto)}</p>`);
@@ -87,14 +116,28 @@ function ficha({ ficha: grupos, fichaVazia }) {
     `<table>${grupos.length > 1 ? `<caption>${esc(grupo)}</caption>` : ''}<tbody>${lista(linhas, linha)}</tbody></table>`);
 }
 
-function leitura(peca, loja) {
+/** Sem texto da loja, a descrição só junta o que o cadastro já afirma. */
+function apresentacao(peca) {
+  if (peca.historia.length) return peca.historia;
+  const { nome, tipo, categoria, vendida } = peca;
+  const oQueE = categoria === 'pedais' && tipo ? `${nome}, pedal de ${tipo.toLowerCase()}` : nome;
+  return vendida
+    ? [`${oQueE}. Esta peça já saiu da loja.`]
+    : [`${oQueE}, à venda na loja de Pinheiros.`, 'Separe pelo site e venha conhecer na loja antes de decidir.'];
+}
+
+const sobre = (peca, loja) => `<section class="sobre sobre--${peca.categoria}" id="sobre"><div class="sobre__txt"><h2>${SOBRE[peca.categoria] || 'Sobre ele'}</h2>${paragrafos(apresentacao(peca))}
+${peca.estado ? `<h3>Estado</h3>${paragrafos(peca.estado.split(/\n+/))}` : ''}
+${detalhes(peca, loja)}</div>
+${fotos(peca)}</section>`;
+
+function detalhes(peca, loja) {
   const notas = peca.notas.filter(nota =>
     !ehFotoDeReferencia(nota) && !(peca.fichaVazia && nota.includes('completando a ficha')));
   const aviso = linkDoWhatsapp(loja, `Olá, High Voltage! Me avisem quando chegar algo parecido com: ${peca.nome}. Posso pagar até R$ ____. Autorizo guardar meu contato para esse aviso.`);
-  return `<div class="leitura">${peca.historia.length ? `<section class="historia"><h2>${SOBRE[peca.categoria] || 'Sobre ele'}</h2>${paragrafos(peca.historia)}</section>` : ''}
-${peca.estado ? `<section class="estado"><h2>Estado</h2>${paragrafos(peca.estado.split(/\n+/))}</section>` : ''}<section class="ficha"><h2>Ficha técnica</h2>${ficha(peca)}
+  return `<div class="ficha"><h3>Ficha técnica</h3>${ficha(peca)}
 ${lista(notas, nota => `<p class="aviso">${esc(nota.replace('◆ ', ''))}</p>`)}
-<p class="aviso">${linkExterno(aviso, 'Me avise quando chegar algo parecido')}</p></section></div>`;
+<p class="aviso">${linkExterno(aviso, 'Me avise quando chegar algo parecido')}</p></div>`;
 }
 
 const outras = (peca, { parecidasCom }) =>
@@ -127,7 +170,7 @@ const dadosDoProduto = (peca, loja) => ({
 
 function descricao(peca) {
   const valor = peca.preco ? `${reais(peca.preco)}, ou ${reais(peca.pix)} no Pix.` : 'Preço no WhatsApp.';
-  const conteudo = peca.fotoDeReferencia || peca.categoria === 'acessorios'
+  const conteudo = peca.fotoDeReferencia || temFotoDoModelo(peca.fotos) || peca.categoria === 'acessorios'
     ? 'Ficha técnica no site.'
     : 'Fotos da peça e ficha técnica.';
   return `${peca.nome}. ${valor} ${conteudo} Loja em Pinheiros, São Paulo.`;
@@ -149,8 +192,7 @@ export function paginaDoProduto(acervo, peca) {
     descricao: descricao(peca),
     dados: dadosDoProduto(peca, loja),
     corpo: `<article>${palco(peca, acervo, comprar)}
-${fotos(peca)}
-${leitura(peca, loja)}
+${sobre(peca, loja)}
 ${outras(peca, acervo)}</article>
 ${barraDoCelular(peca, comprar)}
 ${FOTO_AMPLIADA}`,

@@ -1,7 +1,6 @@
-import { $, $$, esperar } from './dom.js';
-import { calmo } from './base.js';
+import { $, $$ } from './dom.js';
+import { calmo, carregarFoto, fotoPronta } from './base.js';
 
-const ESPERA_MAXIMA_DA_FOTO = 250;
 const ALTURA_DA_BARRA = 60;
 
 const janela = $('.zoom');
@@ -10,13 +9,17 @@ const botoes = $$('[data-zoom]');
 let atual = 0;
 
 const miniatura = () => $('img', botoes[atual]);
+const naVolta = indice => (indice + botoes.length) % botoes.length;
+const enderecoDa = indice => botoes[naVolta(indice)].dataset.zoom;
 
-function mostrar(indice) {
-  atual = (indice + botoes.length) % botoes.length;
+async function mostrar(indice) {
+  atual = naVolta(indice);
+  await fotoPronta(enderecoDa(atual));
   foto.classList.remove('perto2');
-  foto.src = botoes[atual].dataset.zoom;
+  foto.src = enderecoDa(atual);
   foto.alt = miniatura()?.alt || $('h1').textContent;
   $('[data-pos]', janela).textContent = `${atual + 1} de ${botoes.length}`;
+  if (botoes.length > 1) [atual - 1, atual + 1].forEach(vizinha => carregarFoto(enderecoDa(vizinha)));
 }
 
 /** A miniatura cresce até virar a foto grande, e encolhe de volta ao fechar. */
@@ -35,12 +38,11 @@ async function transformar(de, para, mudar) {
   de.style.viewTransitionName = '';
 }
 
-function abrir(indice) {
-  atual = indice;
+async function abrir(indice) {
+  await mostrar(indice);
   transformar(miniatura(), foto, async () => {
-    mostrar(indice);
     janela.showModal();
-    await Promise.race([foto.decode().catch(() => {}), esperar(ESPERA_MAXIMA_DA_FOTO)]);
+    await fotoPronta(enderecoDa(indice));
   });
 }
 
@@ -82,9 +84,3 @@ foto.addEventListener('click', evento => {
 foto.addEventListener('pointermove', evento => {
   if (foto.classList.contains('perto2')) mirar(evento);
 });
-
-// a miniatura fica de fundo até a foto grande chegar
-const principal = $('.palco__img img');
-const tirarFundo = () => { principal.style.backgroundImage = 'none'; };
-if (principal.complete && principal.naturalWidth) tirarFundo();
-else principal.addEventListener('load', tirarFundo, { once: true });
