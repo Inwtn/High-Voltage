@@ -87,7 +87,9 @@ A página inicial abre com um estúdio em 3D, já pronto em imagem, com cinco gu
 
 O nome e o preço vêm de `dados/produtos.json`. Quando uma guitarra da cena é vendida, o link dela some, mas ela continua na imagem: para tirar é preciso gerar a cena de novo, e as posições em `src/visao/estudio.mjs` mudam junto. As outras fotos da página são da loja, escolhidas em `src/visao/paginas/inicio.mjs`.
 
-O logo do topo (`site/logo-linha.webp`) é o HV vermelho da loja, tirado de `site/logo.png`, que é pequeno (320 px). Se houver o arquivo original, vale trocar.
+O site tem dois temas. Ele abre no tema do computador ou do celular da pessoa, e a lâmpada do topo troca: acesa é o claro, apagada é o escuro. A escolha fica guardada naquele navegador; se a pessoa voltar para o mesmo tema do sistema, o site volta a seguir o sistema. Quem cuida disso é `site/tema.js`. As cores dos dois temas são os dois primeiros blocos de `site/estilo.css`; para mudar uma cor, mude nos dois. No claro, o estúdio da página inicial é a mesma imagem com a luz levantada por estilo, em `site/inicio.css`. A prévia abre sempre no escuro (`colorScheme`, em `previa/passeio.mjs`).
+
+O logo do topo (`site/logo-linha.webp`) é o HV vermelho da loja, tirado de `site/logo.png`, que é pequeno (320 px). No tema claro entra `site/logo-linha-claro.webp`, o mesmo desenho com as letras escuras. Se houver o arquivo original, vale trocar.
 
 ### O que é aproximado
 

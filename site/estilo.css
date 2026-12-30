@@ -12,48 +12,131 @@
 }
 /* As cores saem do logo: etiqueta de case de turnê, creme sobre preto. O latão do painel de amplificador fica para o que se clica;
    o vermelho, para a sombra dos títulos e os avisos.
-   --luz é o foco de palco atrás de cada peça; ela apaga antes de chegar na borda da caixa, para nunca terminar em corte reto. A classe .cartaz-claro inverte: papel creme, letra preta. */
+   --luz é o foco de palco atrás de cada peça; ela apaga antes de chegar na borda da caixa, para nunca terminar em corte reto.
+   São dois temas, como as duas caras de um amplificador: o escuro tem painel preto e chapa de latão; o claro, painel prateado e chapa preta.
+   tema.js põe data-tema no <html>. Fora destes dois blocos, use sempre a variável, para a cor valer nos dois. */
 :root {
-  --tit: "Rye", "Rokkitt", Rockwell, Georgia, serif;
   --titulo: #ddd3bf;
   --somb: #6b2119;
   --tinta: #ece6d8;
+  --realce: #fff;
+  --aperto: #cfc6b2;
   --papel: #0d0d0b;
   --cinza: #aaa397;
   --linha: #3b3833;
   --chumbo: #1a1917;
   --verm: #d3221a;
-  --luz: radial-gradient(
-    closest-side,
-    rgb(217 205 189/0.38),
-    rgb(217 205 189/0.27) 28%,
-    rgb(217 205 189/0.14) 55%,
-    rgb(217 205 189/0.05) 78%,
-    rgb(217 205 189/0.012) 92%,
-    transparent
-  );
+  --foco: 217 205 189;
+  --queda: #000c;
+  /* painel do topo */
+  --painel: #24211d, #15130f 70%, #100f0d;
+  --painel-fio: #8d7038;
+  --painel-brilho: #ffffff14;
+  --painel-queda: 0 10px 26px #0009;
+  --gaveta: #15130f;
+  --tecla: #3d3833, #211e1b;
+  --tecla-brilho: #ffffff2e;
+  --tecla-borda: #0a0908;
+  --tecla-base: #57482c;
+  /* chapa dos botões */
+  --chapa: #dcc083, #c6a361 45%, #ae8a48;
+  --chapa-tinta: #1a1408;
+  --chapa-brilho: inset 0 1px 0 #fff6d8cc, inset 0 -1px 0 #0005;
+  --chapa-aperto: inset 0 2px 4px #0006, inset 0 -1px 0 #fff3;
+  --fenda: #2a2010;
+  --paraf: #f3e6c4, #8d7038;
+  --lateral: #6a5026;
+  --base: #171005;
+  /* controles */
+  --aceso: #fff6dd;
+  --aceso-halo: 0 0 14px #ffb84788;
+  --apagado: #a39b8e;
+  --campo-borda: #77705f;
+  --vidro: rgb(13 13 11/0.78);
+  --vidro-cheio: #000;
+  --vidro-fio: rgb(255 255 255/0.18);
+  --vidro-fraco: rgb(255 255 255/0.35);
+  color-scheme: dark;
+}
+:root[data-tema="claro"],
+.cartaz-claro {
+  --titulo: #1a1713;
+  --somb: #b98a7c;
+  --tinta: #0d0d0b;
+  --realce: #000;
+  --aperto: #3d3833;
+  --papel: #faf9f6;
+  --cinza: #5f584d;
+  --linha: #d3cdc0;
+  --chumbo: #f0ede6;
+  --verm: #c41d16;
+  --foco: 128 110 82;
+  --queda: #2a22143d;
+  --painel: #fbfaf7, #e9e6df 70%, #dedad1;
+  --painel-fio: #b08d4c;
+  --painel-brilho: #fff;
+  --painel-queda: 0 8px 22px #2a221426;
+  --gaveta: #f0ede6;
+  --tecla: #fdfcfa, #d9d4c9;
+  --tecla-brilho: #fff;
+  --tecla-borda: #a59d8d;
+  --tecla-base: #8d8472;
+  --chapa: #3d3833, #25211d 45%, #171412;
+  --chapa-tinta: #ece6d8;
+  --chapa-brilho: inset 0 1px 0 #ffffff2e, inset 0 0 0 1px #c6a36140;
+  --chapa-aperto: inset 0 2px 5px #000a, inset 0 0 0 1px #c6a36140;
+  --fenda: #0d0d0b;
+  --lateral: #0b0a08;
+  --base: #57482c;
+  --aceso: #0d0d0b;
+  --aceso-halo: none;
+  --apagado: #6a6256;
+  --campo-borda: #8b8371;
+  --vidro: rgb(250 249 246/0.86);
+  --vidro-cheio: #fff;
+  --vidro-fio: rgb(18 17 14/0.2);
+  --vidro-fraco: rgb(18 17 14/0.4);
+  color-scheme: light;
+}
+/* desenho que só serve para um dos temas */
+:root:not([data-tema="claro"]) .no-claro,
+:root[data-tema="claro"] .no-escuro {
+  display: none;
+}
+/* bloco creme: no escuro, uma pausa clara; no claro, um papel mais quente que a página */
+.cartaz-claro,
+:root[data-tema="claro"] .cartaz-claro {
+  --papel: #ece6d8;
+  --cinza: #5b554c;
+  --linha: #b9b1a1;
+  --queda: #000a;
+  background: var(--papel);
+  color: var(--tinta);
+}
+:root {
+  --tit: "Rye", "Rokkitt", Rockwell, Georgia, serif;
   --topo: 76px;
   --piloto: radial-gradient(circle at 36% 30%, #7d2a20, #2f0d09 70%);
   --piloto-acesa: radial-gradient(circle at 36% 30%, #ffe3cf, #ff4a26 50%, #b81606);
   --mola: cubic-bezier(0.2, 0.8, 0.2, 1);
   --lado: clamp(16px, 3vw, 44px);
-  color-scheme: dark;
 }
 @media (max-width: 640px) {
   :root {
     --topo: 66px;
   }
 }
+:root,
 .cartaz-claro {
-  --titulo: #1a1713;
-  --somb: #b98a7c;
-  --tinta: #0d0d0b;
-  --papel: #ece6d8;
-  --cinza: #5b554c;
-  --linha: #b9b1a1;
-  background: var(--papel);
-  color: var(--tinta);
-  color-scheme: light;
+  --luz: radial-gradient(
+    closest-side,
+    rgb(var(--foco)/0.38),
+    rgb(var(--foco)/0.27) 28%,
+    rgb(var(--foco)/0.14) 55%,
+    rgb(var(--foco)/0.05) 78%,
+    rgb(var(--foco)/0.012) 92%,
+    transparent
+  );
 }
 
 html {
@@ -200,11 +283,6 @@ legend {
 }
 /* placa de latão escovado presa com dois parafusos; tem espessura e afunda ao apertar */
 .btn {
-  --chapa: #dcc083, #c6a361 45%, #ae8a48;
-  --fenda: #2a2010;
-  --paraf: #f3e6c4, #8d7038;
-  --lateral: #6a5026;
-  --base: #171005;
   min-height: 56px;
   padding: 12px 42px;
   border-radius: 4px;
@@ -212,13 +290,12 @@ legend {
     linear-gradient(105deg, #0000 38%, #fffbe880 50%, #0000 62%) 130% 0 / 260% 100% no-repeat,
     repeating-linear-gradient(0deg, #ffffff12 0 1px, #0000 1px 3px),
     linear-gradient(180deg, var(--chapa));
-  color: #1a1408;
+  color: var(--chapa-tinta);
   box-shadow:
-    inset 0 1px 0 #fff6d8cc,
-    inset 0 -1px 0 #0005,
+    var(--chapa-brilho),
     0 5px 0 var(--lateral),
     0 5px 0 1.5px var(--base),
-    0 14px 20px -4px #000c;
+    0 14px 20px -4px var(--queda);
   font-size: 19px;
   white-space: nowrap;
   transition:
@@ -262,32 +339,10 @@ legend {
 .btn:active {
   translate: 0 4px;
   box-shadow:
-    inset 0 2px 4px #0006,
-    inset 0 -1px 0 #fff3,
+    var(--chapa-aperto),
     0 1px 0 var(--lateral),
     0 1px 0 1.5px var(--base),
-    0 3px 6px -2px #000c;
-}
-/* no papel creme a chapa é preta */
-.cartaz-claro .btn {
-  --chapa: #3d3833, #25211d 45%, #171412;
-  --fenda: #0d0d0b;
-  --lateral: #0b0a08;
-  --base: #57482c;
-  color: #ece6d8;
-  box-shadow:
-    inset 0 1px 0 #ffffff2e,
-    inset 0 0 0 1px #c6a36140,
-    0 5px 0 var(--lateral),
-    0 5px 0 1.5px var(--base),
-    0 14px 20px -4px #000a;
-}
-.cartaz-claro .btn:active {
-  box-shadow:
-    inset 0 2px 5px #000a,
-    inset 0 0 0 1px #c6a36140,
-    0 1px 0 var(--lateral),
-    0 1px 0 1.5px var(--base);
+    0 3px 6px -2px var(--queda);
 }
 /* chavinha de metal: para cima, está separada, e a luz acende */
 .sep {
@@ -323,7 +378,7 @@ legend {
   text-underline-offset: 0.3em;
 }
 .sep[aria-pressed="true"] {
-  color: #fff6dd;
+  color: var(--aceso);
 }
 .sep[aria-pressed="true"] .chave__haste {
   transform: scaleY(-1);
@@ -361,11 +416,11 @@ legend {
   align-items: center;
   gap: 30px;
   padding: 0 var(--lado);
-  background: linear-gradient(#24211d, #15130f 70%, #100f0d);
+  background: linear-gradient(var(--painel));
   box-shadow:
-    inset 0 1px 0 #ffffff14,
-    inset 0 -2px 0 #8d7038,
-    0 10px 26px #0009;
+    inset 0 1px 0 var(--painel-brilho),
+    inset 0 -2px 0 var(--painel-fio),
+    var(--painel-queda);
 }
 .topo__logo {
   display: flex;
@@ -430,7 +485,7 @@ legend {
   position: absolute;
   inset: auto 16px 6px 38px;
   height: 3px;
-  background: #c6a361;
+  background: var(--painel-fio);
 }
 .topo__seta {
   width: 13px;
@@ -481,6 +536,83 @@ legend {
   background: var(--verm);
   color: #fff;
 }
+/* lâmpada do tema: apagada no escuro, acesa no claro */
+.luz {
+  position: relative;
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: var(--topo);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.luz__pendente {
+  display: block;
+  width: 40px;
+  height: 76px;
+  margin: calc(var(--topo) - 76px) auto 0;
+  overflow: visible;
+  transform-origin: 50% 0;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.luz__fio {
+  stroke: var(--cinza);
+  stroke-width: 1.6;
+}
+.luz__soquete {
+  fill: #a98545;
+  stroke: #4a3817;
+}
+.luz__soquete-friso {
+  stroke: #5d4720;
+}
+.luz__vidro {
+  fill: #d9cdbd1f;
+  stroke: #a79f92;
+  stroke-width: 1.4;
+}
+.luz__filamento {
+  stroke: #8a5a34;
+  stroke-width: 1.2;
+}
+.luz__brilho {
+  stroke: #ffffff70;
+  stroke-width: 1.6;
+}
+.luz:hover .luz__filamento {
+  stroke: #ff9b45;
+}
+:root[data-tema="claro"] .luz__vidro {
+  fill: #ffc95e;
+  stroke: #8f5d10;
+  filter: drop-shadow(0 0 7px #ffb52ecc);
+}
+:root[data-tema="claro"] .luz__filamento {
+  stroke: #fffbe9;
+  stroke-width: 1.7;
+}
+:root[data-tema="claro"] .luz__brilho {
+  stroke: #ffffffd9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luz:is(:hover, :focus-visible) .luz__pendente {
+    animation: pendula 1.6s ease-in-out;
+  }
+}
+@keyframes pendula {
+  20% {
+    rotate: 7deg;
+  }
+  48% {
+    rotate: -5deg;
+  }
+  72% {
+    rotate: 2.5deg;
+  }
+}
 .topo__painel {
   position: absolute;
   inset: var(--topo) 0 auto;
@@ -489,10 +621,10 @@ legend {
   align-items: end;
   gap: 8px 20px;
   padding: 26px var(--lado) 34px;
-  background: linear-gradient(#15130f, #0d0d0b 40%);
+  background: linear-gradient(var(--gaveta), var(--papel) 40%);
   box-shadow:
-    inset 0 -2px 0 #8d7038,
-    0 30px 50px #000c;
+    inset 0 -2px 0 var(--painel-fio),
+    0 30px 50px var(--queda);
 }
 .topo__painel > a:not(.btn) {
   display: grid;
@@ -558,20 +690,20 @@ legend {
   padding: 0 16px;
   border: 0;
   border-radius: 4px;
-  background: linear-gradient(#3d3833, #211e1b);
+  background: linear-gradient(var(--tecla));
   color: var(--tinta);
   box-shadow:
-    inset 0 1px 0 #ffffff2e,
-    0 0 0 1px #0a0908,
-    0 2px 0 1px #57482c;
+    inset 0 1px 0 var(--tecla-brilho),
+    0 0 0 1px var(--tecla-borda),
+    0 2px 0 1px var(--tecla-base);
   font-size: 17px;
   font-weight: 600;
 }
 .topo__menu:active {
   translate: 0 2px;
   box-shadow:
-    inset 0 2px 5px #000a,
-    0 0 0 1px #57482c;
+    inset 0 2px 5px var(--queda),
+    0 0 0 1px var(--tecla-base);
 }
 @media (max-width: 1279px) {
   .topo__painel .topo__tudo {
@@ -605,8 +737,8 @@ legend {
     overflow: auto;
     overscroll-behavior: contain;
     padding: 8px var(--lado) 26px;
-    background: linear-gradient(#15130f, #0d0d0b 160px);
-    box-shadow: 0 30px 50px #000c;
+    background: linear-gradient(var(--gaveta), var(--papel) 160px);
+    box-shadow: 0 30px 50px var(--queda);
   }
   .topo.aberto nav {
     display: flex;
@@ -666,14 +798,39 @@ legend {
   .topo__sep:not(.tem) {
     display: none;
   }
+  .topo__menu {
+    flex: none;
+  }
+  /* com o contador à mostra são cinco coisas no topo: todas chegam mais perto */
+  .topo:has(.tem) {
+    gap: 4px;
+  }
+  .topo:has(.tem) .topo__zap {
+    min-width: 44px;
+  }
+  .topo:has(.tem) .luz {
+    width: 40px;
+  }
 }
 @media (max-width: 374px) {
+  .topo__painel .topo__tudo {
+    padding-inline: 28px;
+    font-size: 18px;
+  }
   .topo {
     padding: 0 12px;
   }
   .topo__logo img {
     width: 104px;
     height: 31px;
+  }
+}
+@media (max-width: 345px) {
+  .topo:has(.tem) .topo__zap {
+    display: none;
+  }
+  .topo__sep.tem {
+    margin-left: auto;
   }
 }
 .aviso-topo {
@@ -796,6 +953,34 @@ html:active-view-transition-type(volta)::view-transition-new(peca):only-child,
 ::view-transition-new(sai):only-child {
   display: block;
   animation: surge 0.2s reverse both;
+}
+
+/* trocar de tema: a claridade sai da lâmpada e, ao apagar, volta para ela */
+html:active-view-transition-type(acende, apaga) :is(.topo, .barra) {
+  view-transition-name: none;
+}
+html:active-view-transition-type(acende, apaga)::view-transition-image-pair(root) {
+  isolation: auto;
+}
+html:active-view-transition-type(acende, apaga)::view-transition-old(root),
+html:active-view-transition-type(acende, apaga)::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(acende)::view-transition-new(root) {
+  animation: claridade 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+html:active-view-transition-type(apaga)::view-transition-old(root) {
+  z-index: 1;
+  animation: claridade 0.55s cubic-bezier(0.4, 0, 0.2, 1) reverse both;
+}
+@keyframes claridade {
+  from {
+    clip-path: circle(0 at var(--luz-x) var(--luz-y));
+  }
+  to {
+    clip-path: circle(var(--luz-r) at var(--luz-x) var(--luz-y));
+  }
 }
 
 /* a guitarra 3D espera a troca acabar, senão apareceria uma segunda atrás da que está chegando */
@@ -1005,7 +1190,7 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   font-weight: 750;
   font-size: 18px;
   line-height: 1.05;
-  color: #a39b8e;
+  color: var(--apagado);
   transition:
     color 0.2s,
     text-shadow 0.2s;
@@ -1018,8 +1203,8 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   color: var(--tinta);
 }
 .ordem input:checked + span {
-  color: #fff6dd;
-  text-shadow: 0 0 14px #ffb84788;
+  color: var(--aceso);
+  text-shadow: var(--aceso-halo);
 }
 .ordem input:focus-visible + span,
 .abas input:focus-visible + span,
@@ -1387,7 +1572,7 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   color: var(--cinza);
 }
 .acervo .campo :is(input, select) {
-  border: 1px solid #77705f;
+  border: 1px solid var(--campo-borda);
   border-radius: 4px;
   background: var(--chumbo);
 }
@@ -1518,7 +1703,7 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   height: 44px;
   padding: 0 0 3px;
   border: 0;
-  background: rgba(13, 13, 11, 0.78);
+  background: var(--vidro);
   color: inherit;
   font:
     400 27px/1 Arial,
@@ -1526,13 +1711,13 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   cursor: pointer;
 }
 .giro__zum button + button {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--vidro-fio);
 }
 .giro__zum button:hover {
-  background: #000;
+  background: var(--vidro-cheio);
 }
 .giro__zum button:disabled {
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--vidro-fraco);
   cursor: default;
 }
 .zum .giro {
@@ -1551,7 +1736,7 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   width: auto;
 }
 .zum .giro__txt button {
-  background: rgba(13, 13, 11, 0.78);
+  background: var(--vidro);
   padding: 11px 14px;
 }
 .palco:has(.zum) .lado {
@@ -1740,7 +1925,7 @@ html:active-view-transition-type(anterior, proxima)::view-transition-new(texto) 
   display: grid;
   place-items: center;
   background: #0d0d0ba6;
-  color: var(--tinta);
+  color: #ece6d8;
   font-size: 20px;
   font-weight: 700;
 }
@@ -1796,6 +1981,7 @@ html:has(.zoom[open]) {
   overflow: hidden;
 }
 .zoom {
+  --tinta: #ece6d8;
   color-scheme: dark;
   border: 0;
   padding: 0;
@@ -2053,6 +2239,7 @@ html:has(.zoom[open]) {
   text-align: center;
   margin: 0;
   padding: 20px;
+  color: #ece6d8;
   font-size: 18px;
 }
 .ped {
@@ -2244,7 +2431,7 @@ html:has(.zoom[open]) {
   }
   .giro__zum button + button {
     border-top: 0;
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 1px solid var(--vidro-fio);
   }
   .palco:has(.zum) .giro__zum {
     right: 58px;
@@ -2372,6 +2559,14 @@ html:has(.zoom[open]) {
   }
   #prat {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* celular estreito: o texto do botão quebra em duas linhas em vez de empurrar a página para o lado */
+@media (max-width: 374px) {
+  .visita form .btn,
+  .vender form .btn {
+    padding-inline: 32px;
+    white-space: normal;
   }
 }
 /* celular bem estreito: nome de quatro linhas não pode cair em cima do pedal */

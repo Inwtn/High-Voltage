@@ -14,12 +14,17 @@ colors:
   latao: "#c6a361"
   latao-escuro: "#ae8a48"
   tinta-latao: "#1a1408"
-  claro-papel: "#ece6d8"
+  claro-papel: "#faf9f6"
+  claro-chumbo: "#f0ede6"
+  claro-linha: "#d3cdc0"
+  claro-cinza: "#5f584d"
   claro-tinta: "#0d0d0b"
   claro-titulo: "#1a1713"
   claro-sombra-titulo: "#b98a7c"
-  claro-cinza: "#5b554c"
-  claro-linha: "#b9b1a1"
+  claro-vermelho: "#c41d16"
+  creme-papel: "#ece6d8"
+  creme-cinza: "#5b554c"
+  creme-linha: "#b9b1a1"
 typography:
   display:
     fontFamily: "Rye, Rokkitt, Rockwell, Georgia, serif"
@@ -82,36 +87,42 @@ Este documento descreve o que existe hoje em `site/estilo.css` e, na página ini
 - **Etiqueta de case de turnê:** creme sobre preto, tirado do logo.
 - **Painel de amplificador:** botão giratório, chavinha de metal com luz e placa de latão parafusada.
 
-O instrumento é o assunto. A interface fica escura e quieta para a madeira, o verniz e o metal aparecerem.
+O instrumento é o assunto. A interface fica quieta para a madeira, o verniz e o metal aparecerem.
+
+**Dois temas, como as duas caras de um amplificador.** O escuro é o de painel preto com chapa de latão. O claro é o de painel prateado com chapa preta, com a luz da loja acesa. O site abre no tema do sistema da pessoa, e a lâmpada do topo troca.
 
 Quatro perguntas para testar uma ideia nova:
 
-1. A guitarra continua sendo a coisa mais clara e colorida da tela?
+1. A guitarra continua sendo a coisa mais viva da tela, nos dois temas?
 2. O elemento existiria numa loja, num palco ou num amplificador?
 3. O controle físico faz o que aparenta, ou é só enfeite?
 4. Funciona no celular, com o dedo?
 
 ## Colors
 
-Use sempre a variável, não o hexadecimal.
+Use sempre a variável, não o hexadecimal: é ela que muda de um tema para o outro. Os dois temas são os dois primeiros blocos de `estilo.css`, com as mesmas variáveis. Cor nova entra nos dois.
 
-| Variável | Valor | Papel |
-|---|---|---|
-| `--papel` | `#0d0d0b` | Fundo de tudo |
-| `--chumbo` | `#1a1917` | Superfície um degrau acima: separadas, trilho de fotos |
-| `--linha` | `#3b3833` | Divisória de tabela |
-| `--cinza` | `#aaa397` | Texto de apoio |
-| `--tinta` | `#ece6d8` | Texto, borda de campo, foco do teclado |
-| `--titulo` | `#ddd3bf` | Letra dos títulos |
-| `--somb` | `#6b2119` | Sombra vinho dos títulos |
-| `--verm` | `#d3221a` | Avisos, aba ativa, contador com itens |
-| `--luz` | degradê radial | Foco de palco atrás da peça |
+| Variável | Escuro | Claro | Papel |
+|---|---|---|---|
+| `--papel` | `#0d0d0b` | `#faf9f6` | Fundo de tudo |
+| `--chumbo` | `#1a1917` | `#f0ede6` | Superfície um degrau acima: separadas, trilho de fotos |
+| `--linha` | `#3b3833` | `#d3cdc0` | Divisória de tabela |
+| `--cinza` | `#aaa397` | `#5f584d` | Texto de apoio |
+| `--tinta` | `#ece6d8` | `#0d0d0b` | Texto, borda de campo, foco do teclado |
+| `--titulo` | `#ddd3bf` | `#1a1713` | Letra dos títulos |
+| `--somb` | `#6b2119` | `#b98a7c` | Sombra vinho dos títulos |
+| `--verm` | `#d3221a` | `#c41d16` | Avisos, aba ativa, contador com itens |
+| `--foco` | `217 205 189` | `128 110 82` | Cor da `--luz`: foco de palco no escuro, sombra quente no claro, que separa a guitarra branca do fundo |
+| `--painel`, `--gaveta`, `--tecla` | preto | prateado | Topo, painel do catálogo e botão Menu |
+| `--chapa` e as que vêm com ela | latão | preta | Placa dos botões |
 
-- **Latão é ação.** O degradê `#dcc083`, `#c6a361`, `#ae8a48` aparece só no `.btn`. Na página inicial os botões são lisos: creme na ação principal, contorno na segunda. O latão fica no menu.
+- **A chapa é ação.** No escuro é de latão (`#dcc083`, `#c6a361`, `#ae8a48`); no claro e no bloco creme, preta com fio de latão. Aparece só no `.btn`. Na página inicial os botões são lisos: `--tinta` cheia na ação principal, contorno na segunda. A chapa fica no menu.
+- **O que é objeto não muda de cor com o tema:** prancha do pedalboard, botão giratório, chavinha, contador e foto ampliada.
+- **O estúdio** é a mesma imagem nos dois temas. No claro, uma camada `soft-light` levanta as sombras, como a luz da loja acesa. Onde o texto fica por cima dele, a letra é clara nos dois temas.
 - **Vermelho é sinal.** Use em pouca área. Sobre o fundo preto o contraste é 3,72:1, abaixo do mínimo para texto comum: serve para barra, borda e fundo com letra branca (5,23:1), não para texto pequeno.
-- **`.cartaz-claro` inverte a seção:** papel creme, letra preta, placa preta no botão. Marca uma pausa entre seções escuras, como o pedalboard e a oferta de compra.
+- **`.cartaz-claro` é o bloco creme:** papel creme, letra preta, chapa preta. No escuro marca uma pausa clara; no claro é um papel mais quente que a página. Hoje está no formulário da visita.
 
-Contraste medido sobre o fundo: `--tinta` 15,63:1, `--titulo` 13,10:1, `--cinza` 7,78:1. No claro, `--cinza` dá 5,92:1. Texto do botão sobre o latão: de 5,69:1, no tom mais escuro, a 7,68:1, no tom médio.
+Contraste medido sobre o fundo: `--tinta` 15,63:1, `--titulo` 13,10:1, `--cinza` 7,78:1. No claro, `--tinta` dá 18,5:1 e `--cinza`, 6,7:1. No bloco creme, `--cinza` dá 5,92:1. Texto do botão sobre o latão: de 5,69:1, no tom mais escuro, a 7,68:1, no tom médio.
 
 ## Typography
 
@@ -150,6 +161,7 @@ Sombra de verdade fica nos objetos: placa de latão, botão giratório e pedal n
 |---|---|---|
 | Placa de latão | `.btn` | Ação principal. Um brilho passa por ela com o mouse; afunda 4px ao apertar |
 | Botão liso | `.btn` em `inicio.css` | Só na página inicial. `.btn--linha` é a ação secundária |
+| Lâmpada | `.luz`, `LAMPADA`, `tema.js` | Troca o tema: acesa é o claro. É um `button` com `role="switch"`. A claridade sai dela e toma a página; ao apagar, volta |
 | Cabeçalho | `.topo`, `topo()` | Luz piloto acende no item apontado ou atual. Catálogo abre um painel com as categorias |
 | Estúdio | `estudio.mjs`, `modulos/estudio.js` | Cena do topo. Cada instrumento é um link com nome e preço |
 | Chavinha | `.sep`, `CHAVINHA` | Separar uma peça. Para cima e com luz acesa: separada. Usa `aria-pressed` |
@@ -177,6 +189,7 @@ Sombra de verdade fica nos objetos: placa de latão, botão giratório e pedal n
 - Reaproveite `.btn`, `.sep`, `seletor()` e `cartaz()` antes de criar outro controle.
 - Confira a seção também dentro de `.cartaz-claro`, se ela puder aparecer lá.
 - Teste em 375px de largura.
+- Confira nos dois temas.
 
 **Não faça**
 

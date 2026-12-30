@@ -1,4 +1,4 @@
-import { ICONE_WHATSAPP, SETA } from './desenhos.mjs';
+import { ICONE_WHATSAPP, LAMPADA, SETA } from './desenhos.mjs';
 import { horarios, linkDoWhatsapp } from './formato.mjs';
 import { esc, jsonNoHtml, linkExterno, lista } from './html.mjs';
 
@@ -28,9 +28,12 @@ function cabeca(loja, { arquivo, titulo, descricao, imagem, dados, raiz, modulos
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>${esc(titulo)}</title><meta name="description" content="${esc(descricao)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="pt_BR">${imagem ? `<meta property="og:image" content="${loja.dominio}/${imagem}">` : ''}
-<meta name="theme-color" content="#0d0d0b"><link rel="icon" href="${raiz}logo.png">${fonte(raiz, 'rye')}${fonte(raiz, 'rokkitt')}<link rel="stylesheet" href="${raiz}global.css"><link rel="stylesheet" href="${raiz}estilo.css"><script src="${raiz}transicao.js"></script>${esperar ? `<link rel="expect" href="#${esperar}" blocking="render">` : ''}
+<meta name="theme-color" content="#0d0d0b"><link rel="icon" href="${raiz}logo.png"><script src="${raiz}tema.js"></script>${fonte(raiz, 'rye')}${fonte(raiz, 'rokkitt')}<link rel="stylesheet" href="${raiz}global.css"><link rel="stylesheet" href="${raiz}estilo.css"><script src="${raiz}transicao.js"></script>${esperar ? `<link rel="expect" href="#${esperar}" blocking="render">` : ''}
 ${dados ? `<script type="application/ld+json">${jsonNoHtml(dados)}</script>` : ''}${adiantar(raiz, 'dom')}${adiantar(raiz, 'base')}${adiantar(raiz, 'separadas')}${lista(['comum', ...modulos], nome => roteiro(raiz, nome))}${extras}`;
 }
+
+const logo = (raiz, arquivo, tema) =>
+  `<img class="${tema}" src="${raiz}${arquivo}.webp" alt="High Voltage Custom Shop, página inicial" width="149" height="44">`;
 
 function topo({ loja, daCategoria }, { raiz, atual }) {
   const item = ([destino, texto, id]) => `<a href="${raiz}${destino}"${id === atual ? ' aria-current="page"' : ''}>${texto}</a>`;
@@ -38,10 +41,10 @@ function topo({ loja, daCategoria }, { raiz, atual }) {
     const fotos = lista(recortes, recorte => `<img src="${raiz}recortes/${recorte}-p.webp" alt="" loading="lazy">`);
     return item([`catalogo.html?cat=${id}`, `<span class="topo__fotos">${fotos}</span><b>${nome}</b><small>${daCategoria(id).length} na loja</small>`, id]);
   };
-  return `<header class="topo"><a class="topo__logo" href="${raiz || './'}"><img src="${raiz}logo-linha.webp" alt="High Voltage Custom Shop, página inicial" width="149" height="44"></a>
+  return `<header class="topo"><a class="topo__logo" href="${raiz || './'}">${logo(raiz, 'logo-linha', 'no-escuro')}${logo(raiz, 'logo-linha-claro', 'no-claro')}</a>
 <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Principal"><details class="topo__cat"><summary>Catálogo ${SETA}</summary><div class="topo__painel">${lista(CATEGORIAS, categoria)}<a class="btn topo__tudo" href="${raiz}catalogo.html">Explorar catálogo completo</a></div></details>${lista(MENU, item)}</nav>
-<a class="topo__zap" href="${linkDoWhatsapp(loja, CUMPRIMENTO)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${ICONE_WHATSAPP}<span>WhatsApp</span></a><a class="topo__sep" href="${raiz}visita.html">Separadas <b data-conta>0</b></a></header>`;
+<a class="topo__zap" href="${linkDoWhatsapp(loja, CUMPRIMENTO)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${ICONE_WHATSAPP}<span>WhatsApp</span></a><a class="topo__sep" href="${raiz}visita.html">Separadas <b data-conta>0</b></a><button class="luz" type="button" role="switch" aria-checked="false" aria-label="Tema claro">${LAMPADA}</button></header>`;
 }
 
 function rodape(loja) {

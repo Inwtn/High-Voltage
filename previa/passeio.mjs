@@ -21,7 +21,7 @@ if (!await noAr()) {
 /* ---------- navegador: Chrome, ou o Edge se não houver Chrome ---------- */
 const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'previa-')), extra = (process.env.PREVIA_CHROME || '').split(' ').filter(Boolean);
 const abre = channel => chromium.launchPersistentContext(perfil, {
-  channel, headless: GRAVAR, bypassCSP: true, locale: 'pt-BR', ignoreDefaultArgs: ['--enable-automation'],
+  channel, headless: GRAVAR, bypassCSP: true, locale: 'pt-BR', colorScheme: 'dark', ignoreDefaultArgs: ['--enable-automation'],
   viewport: null, args: [...(GRAVAR ? ['--window-size=1440,810', '--force-device-scale-factor=1.33333334'] : [`--app=${SITE}`, ...(extra.length ? extra : ['--start-maximized'])])], // gravando: tela de 1440 x 810 em Full HD
 });
 const nav = await abre('chrome').catch(() => abre('msedge')).catch(e => { console.error('Não achei o Chrome nem o Edge.', e.message.split('\n')[0]); servidor?.kill(); process.exit(1); });
@@ -57,7 +57,12 @@ const move = async (x, y, ms = 700) => { // anda como uma mão, sem pular
     await Promise.all([pg.mouse.move(X, Y), pg.evaluate(([a, b]) => window.__seta?.(a, b), [X, Y]).catch(() => {})]); await dorme(9);
   }
 };
-const lugar = async (l, fx = .5, fy = .5) => { const b = await l.boundingBox(); if (!b) throw new Error('não está na tela: ' + l); return [b.x + b.width * fx, b.y + b.height * fy]; };
+const lugar = async (l, fx = .5, fy = .5) => { // em tela baixa, mira no pedaço que aparece; se nada aparece, rola até ele
+  let b = await l.boundingBox(); if (!b) throw new Error('não está na tela: ' + l);
+  const alto = await pg.evaluate(() => innerHeight);
+  if (b.y > alto - 24) { await l.scrollIntoViewIfNeeded(); await dorme(500); b = await l.boundingBox(); }
+  const y = b.y + b.height * fy; return [b.x + b.width * fx, y < alto - 12 ? y : (Math.max(b.y, 0) + alto) / 2];
+};
 const aponta = async (l, ms, fx, fy) => { await l.waitFor({ state: 'visible', timeout: 8000 }); await move(...await lugar(l, fx, fy), ms); };
 const aperta = async () => { await pg.mouse.down(); await dorme(70); await pg.mouse.up(); };
 const clica = async (l, ms, fx, fy) => { await aponta(l, ms, fx, fy); await dorme(160); await aperta(); };
