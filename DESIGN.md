@@ -89,7 +89,7 @@ Este documento descreve o que existe hoje em `site/estilo.css` e, na página ini
 
 O instrumento é o assunto. A interface fica quieta para a madeira, o verniz e o metal aparecerem.
 
-**Dois temas, como as duas caras de um amplificador.** O escuro é o de painel preto com chapa de latão. O claro é o de painel prateado com chapa preta, com a luz da loja acesa. O site abre no tema do sistema da pessoa, e a lâmpada do topo troca.
+**Dois temas, como as duas caras de um amplificador.** O escuro é o de painel preto com chapa de latão. O claro é o de painel prateado com chapa preta, com a luz da loja acesa. O site abre no tema do sistema da pessoa, e a palheta do topo troca.
 
 Quatro perguntas para testar uma ideia nova:
 
@@ -161,7 +161,7 @@ Sombra de verdade fica nos objetos: placa de latão, botão giratório e pedal n
 |---|---|---|
 | Placa de latão | `.btn` | Ação principal. Um brilho passa por ela com o mouse; afunda 4px ao apertar |
 | Botão liso | `.btn` em `inicio.css` | Só na página inicial. `.btn--linha` é a ação secundária |
-| Lâmpada | `.luz`, `LAMPADA`, `tema.js` | Troca o tema: acesa é o claro. É um `button` com `role="switch"`. A claridade sai dela e toma a página; ao apagar, volta |
+| Palheta | `.palheta`, `PALHETA`, `tema.js` | Troca o tema e vira de lado. É um `button` com `role="switch"`. O claro sai dela e toma a página; na volta, se recolhe |
 | Cabeçalho | `.topo`, `topo()` | Luz piloto acende no item apontado ou atual. Catálogo abre um painel com as categorias |
 | Estúdio | `estudio.mjs`, `modulos/estudio.js` | Cena do topo. Cada instrumento é um link com nome e preço |
 | Chavinha | `.sep`, `CHAVINHA` | Separar uma peça. Para cima e com luz acesa: separada. Usa `aria-pressed` |

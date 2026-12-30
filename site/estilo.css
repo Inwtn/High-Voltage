@@ -536,81 +536,42 @@ legend {
   background: var(--verm);
   color: #fff;
 }
-/* lâmpada do tema: apagada no escuro, acesa no claro */
-.luz {
-  position: relative;
-  align-self: flex-start;
+/* palheta do tema: metade preta, metade creme; vira de lado a cada troca */
+.palheta {
+  display: grid;
+  place-items: center;
   flex: none;
   width: 44px;
-  height: var(--topo);
+  height: 48px;
   padding: 0;
   border: 0;
   background: none;
+  perspective: 240px;
 }
-.luz__pendente {
-  display: block;
-  width: 40px;
-  height: 76px;
-  margin: calc(var(--topo) - 76px) auto 0;
+.palheta__peca {
+  width: 36px;
+  height: 36px;
   overflow: visible;
-  transform-origin: 50% 0;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  transition: transform 0.6s var(--mola);
 }
-.luz__fio {
-  stroke: var(--cinza);
+.palheta__corpo {
+  stroke: var(--tinta);
   stroke-width: 1.6;
 }
-.luz__soquete {
-  fill: #a98545;
-  stroke: #4a3817;
-}
-.luz__soquete-friso {
-  stroke: #5d4720;
-}
-.luz__vidro {
-  fill: #d9cdbd1f;
-  stroke: #a79f92;
-  stroke-width: 1.4;
-}
-.luz__filamento {
-  stroke: #8a5a34;
-  stroke-width: 1.2;
-}
-.luz__brilho {
-  stroke: #ffffff70;
-  stroke-width: 1.6;
-}
-.luz:hover .luz__filamento {
-  stroke: #ff9b45;
-}
-:root[data-tema="claro"] .luz__vidro {
-  fill: #ffc95e;
-  stroke: #8f5d10;
-  filter: drop-shadow(0 0 7px #ffb52ecc);
-}
-:root[data-tema="claro"] .luz__filamento {
-  stroke: #fffbe9;
-  stroke-width: 1.7;
-}
-:root[data-tema="claro"] .luz__brilho {
-  stroke: #ffffffd9;
+:root[data-tema="claro"] .palheta__peca {
+  transform: rotateY(180deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .luz:is(:hover, :focus-visible) .luz__pendente {
-    animation: pendula 1.6s ease-in-out;
+  .palheta:hover .palheta__peca {
+    animation: palhetada 0.5s ease-in-out;
   }
 }
-@keyframes pendula {
-  20% {
-    rotate: 7deg;
+@keyframes palhetada {
+  30% {
+    rotate: -14deg;
   }
-  48% {
-    rotate: -5deg;
-  }
-  72% {
-    rotate: 2.5deg;
+  65% {
+    rotate: 9deg;
   }
 }
 .topo__painel {
@@ -808,7 +769,7 @@ legend {
   .topo:has(.tem) .topo__zap {
     min-width: 44px;
   }
-  .topo:has(.tem) .luz {
+  .topo:has(.tem) .palheta {
     width: 40px;
   }
 }
@@ -955,7 +916,7 @@ html:active-view-transition-type(volta)::view-transition-new(peca):only-child,
   animation: surge 0.2s reverse both;
 }
 
-/* trocar de tema: a claridade sai da lâmpada e, ao apagar, volta para ela */
+/* trocar de tema: o claro sai da palheta e, na volta, se recolhe nela */
 html:active-view-transition-type(acende, apaga) :is(.topo, .barra) {
   view-transition-name: none;
 }
@@ -976,10 +937,10 @@ html:active-view-transition-type(apaga)::view-transition-old(root) {
 }
 @keyframes claridade {
   from {
-    clip-path: circle(0 at var(--luz-x) var(--luz-y));
+    clip-path: circle(0 at var(--tema-x) var(--tema-y));
   }
   to {
-    clip-path: circle(var(--luz-r) at var(--luz-x) var(--luz-y));
+    clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y));
   }
 }
 

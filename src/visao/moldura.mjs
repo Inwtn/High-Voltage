@@ -1,4 +1,4 @@
-import { ICONE_WHATSAPP, LAMPADA, SETA } from './desenhos.mjs';
+import { ICONE_WHATSAPP, PALHETA, SETA } from './desenhos.mjs';
 import { horarios, linkDoWhatsapp } from './formato.mjs';
 import { esc, jsonNoHtml, linkExterno, lista } from './html.mjs';
 
@@ -44,7 +44,7 @@ function topo({ loja, daCategoria }, { raiz, atual }) {
   return `<header class="topo"><a class="topo__logo" href="${raiz || './'}">${logo(raiz, 'logo-linha', 'no-escuro')}${logo(raiz, 'logo-linha-claro', 'no-claro')}</a>
 <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Principal"><details class="topo__cat"><summary>Catálogo ${SETA}</summary><div class="topo__painel">${lista(CATEGORIAS, categoria)}<a class="btn topo__tudo" href="${raiz}catalogo.html">Explorar catálogo completo</a></div></details>${lista(MENU, item)}</nav>
-<a class="topo__zap" href="${linkDoWhatsapp(loja, CUMPRIMENTO)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${ICONE_WHATSAPP}<span>WhatsApp</span></a><a class="topo__sep" href="${raiz}visita.html">Separadas <b data-conta>0</b></a><button class="luz" type="button" role="switch" aria-checked="false" aria-label="Tema claro">${LAMPADA}</button></header>`;
+<a class="topo__zap" href="${linkDoWhatsapp(loja, CUMPRIMENTO)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${ICONE_WHATSAPP}<span>WhatsApp</span></a><a class="topo__sep" href="${raiz}visita.html">Separadas <b data-conta>0</b></a><button class="palheta" type="button" role="switch" aria-checked="false" aria-label="Tema claro">${PALHETA}</button></header>`;
 }
 
 function rodape(loja) {
